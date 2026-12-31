@@ -1,0 +1,1408 @@
+{
+  "municipio": "Rio Grande",
+  "uf": "RS",
+  "ibge": 4315602,
+  "atualizado_em": "2026-12-31T12:28:40+00:00",
+  "rreo": {
+    "2026-5": {
+      "ano": 2026,
+      "bimestre": 5,
+      "receita": 1094371585.81,
+      "previsao": 1423562233.36,
+      "dotacao": 1662488847.76,
+      "empenhada": 980022776.12,
+      "liquidada": 894650170.33,
+      "paga": 862536128.78,
+      "receita_menos_liquidada": 199721415.48
+    },
+    "2026-1": {
+      "ano": 2026,
+      "bimestre": 1,
+      "receita": 253875359.34,
+      "previsao": 1423562233.36,
+      "dotacao": 1424013315.69,
+      "empenhada": 165236631.63,
+      "liquidada": 134024873.74,
+      "paga": 118525286.88,
+      "receita_menos_liquidada": 119850485.6
+    },
+    "2026-2": {
+      "ano": 2026,
+      "bimestre": 2,
+      "receita": 463452523.88,
+      "previsao": 1423562233.36,
+      "dotacao": 1538931058.63,
+      "empenhada": 385219235.21,
+      "liquidada": 333297776.02,
+      "paga": 310602970.92,
+      "receita_menos_liquidada": 130154747.86
+    },
+    "2026-3": {
+      "ano": 2026,
+      "bimestre": 3,
+      "receita": 685740097.5,
+      "previsao": 1423562233.36,
+      "dotacao": 1597935327.33,
+      "empenhada": 584077047.92,
+      "liquidada": 517997986.47,
+      "paga": 489208084.59,
+      "receita_menos_liquidada": 167742111.03
+    },
+    "2026-4": {
+      "ano": 2026,
+      "bimestre": 4,
+      "receita": 898411119.61,
+      "previsao": 1423562233.36,
+      "dotacao": 1631074090.75,
+      "empenhada": 781383775.22,
+      "liquidada": 703647880.41,
+      "paga": 673098419.44,
+      "receita_menos_liquidada": 194763239.2
+    },
+    "2025-1": {
+      "ano": 2025,
+      "bimestre": 1,
+      "receita": 288917679.32,
+      "previsao": 1291817390.47,
+      "dotacao": 1331897286.6,
+      "empenhada": 167285711.94,
+      "liquidada": 129382466.6,
+      "paga": 111204313.32,
+      "receita_menos_liquidada": 159535212.72
+    },
+    "2025-2": {
+      "ano": 2025,
+      "bimestre": 2,
+      "receita": 513062702.9,
+      "previsao": 1291817390.47,
+      "dotacao": 1342952564.81,
+      "empenhada": 341275335.82,
+      "liquidada": 302980255.42,
+      "paga": 280786631.68,
+      "receita_menos_liquidada": 210082447.48
+    },
+    "2025-3": {
+      "ano": 2025,
+      "bimestre": 3,
+      "receita": 737813470.84,
+      "previsao": 1291817390.47,
+      "dotacao": 1375459396.57,
+      "empenhada": 532803106.73,
+      "liquidada": 491573925.24,
+      "paga": 470624536.74,
+      "receita_menos_liquidada": 246239545.6
+    },
+    "2025-4": {
+      "ano": 2025,
+      "bimestre": 4,
+      "receita": 968573734.08,
+      "previsao": 1291817390.47,
+      "dotacao": 1385503537.49,
+      "empenhada": 734422714.85,
+      "liquidada": 685909386.03,
+      "paga": 657100956.16,
+      "receita_menos_liquidada": 282664348.05
+    },
+    "2025-5": {
+      "ano": 2025,
+      "bimestre": 5,
+      "receita": 1178883934.57,
+      "previsao": 1291817390.47,
+      "dotacao": 1403766138.72,
+      "empenhada": 923928313.12,
+      "liquidada": 873154703.87,
+      "paga": 850188883.91,
+      "receita_menos_liquidada": 305729230.7
+    },
+    "2025-6": {
+      "ano": 2025,
+      "bimestre": 6,
+      "receita": 1437259528.18,
+      "previsao": 1291817390.47,
+      "dotacao": 1483612709.82,
+      "empenhada": 1169020154.69,
+      "liquidada": 1122845519.32,
+      "paga": 1081937742.54,
+      "receita_menos_liquidada": 314414008.86
+    },
+    "2020-6": {
+      "ano": 2020,
+      "bimestre": 6,
+      "receita": 744104225.41,
+      "previsao": 991981786.7,
+      "dotacao": 961165529.59,
+      "empenhada": 737702159.42,
+      "liquidada": 691880839.17,
+      "paga": 663362688.92,
+      "receita_menos_liquidada": 52223386.24
+    },
+    "2021-6": {
+      "ano": 2021,
+      "bimestre": 6,
+      "receita": 867631481.65,
+      "previsao": 963516322.87,
+      "dotacao": 980876409.59,
+      "empenhada": 784000587.35,
+      "liquidada": 727653113.45,
+      "paga": 689493069.27,
+      "receita_menos_liquidada": 139978368.2
+    },
+    "2022-6": {
+      "ano": 2022,
+      "bimestre": 6,
+      "receita": 979422043.68,
+      "previsao": 902268166.08,
+      "dotacao": 1039548936.64,
+      "empenhada": 924576359.61,
+      "liquidada": 867944277.71,
+      "paga": 840902875.23,
+      "receita_menos_liquidada": 111477765.97
+    },
+    "2023-6": {
+      "ano": 2023,
+      "bimestre": 6,
+      "receita": 1137561768.09,
+      "previsao": 942047330.9,
+      "dotacao": 1127702913.43,
+      "empenhada": 1018943997.73,
+      "liquidada": 969139794.39,
+      "paga": 930713534.4,
+      "receita_menos_liquidada": 168421973.7
+    },
+    "2024-6": {
+      "ano": 2024,
+      "bimestre": 6,
+      "receita": 1332344129.86,
+      "previsao": 1097066267.74,
+      "dotacao": 1353065174.42,
+      "empenhada": 1065264520.46,
+      "liquidada": 1010487113.42,
+      "paga": 957492541.6,
+      "receita_menos_liquidada": 321857016.44
+    }
+  },
+  "dca": {
+    "2025": {
+      "ano": 2025,
+      "receita_bruta": 1391477537.59,
+      "deducoes": 86156918.68,
+      "receita_liquida": 1305320618.91,
+      "empenhada": 1040793417.12,
+      "liquidada": 994629052.03,
+      "paga": 963423903.71,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 727597993.69
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 318784711.02
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 153071605.89
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 104523284.97
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 45374212.93
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 28833302.39
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 11902715.19
+        },
+        {
+          "nome": "Receita de Serviços",
+          "valor": 996421.59
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 393289.92
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 291125258.28,
+          "liquidada": 284638689.37,
+          "paga": 273692707.8
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 217830080.29,
+          "liquidada": 198508760,
+          "paga": 193993100.78
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 153741767.28,
+          "liquidada": 148829727.36,
+          "paga": 144532048.26
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 117425204.99,
+          "liquidada": 117425204.99,
+          "paga": 117425204.99
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 112206802.31,
+          "liquidada": 111378940.27,
+          "paga": 111300752.6
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 99920962.23,
+          "liquidada": 87504137.72,
+          "paga": 78170101.46
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 26809974.13,
+          "liquidada": 26191041.57,
+          "paga": 25408887.08
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 9900963.79,
+          "liquidada": 9335024.77,
+          "paga": 8890794.11
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 5516114.58,
+          "liquidada": 5291353.7,
+          "paga": 4833832.18
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 3703348.36,
+          "liquidada": 3267701.72,
+          "paga": 3240895.3
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 1516071.04,
+          "liquidada": 1315423.35,
+          "paga": 1251681.47
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 695584.4,
+          "liquidada": 691195.4,
+          "paga": 495327.53
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 378450.28,
+          "liquidada": 251826.51,
+          "paga": 188544.85
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 22835.16,
+          "liquidada": 25.3,
+          "paga": 25.3
+        }
+      ]
+    },
+    "2019": {
+      "ano": 2019,
+      "receita_bruta": 765301712.45,
+      "deducoes": 61739505.21,
+      "receita_liquida": 703562207.24,
+      "empenhada": 708327000.59,
+      "liquidada": 671883001.81,
+      "paga": 650248106.06,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 437033070.44
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 180557778.78
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 78186116.09
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 27059607.11
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 21286097.72
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 8365054.55
+        },
+        {
+          "nome": "Receita de Serviços",
+          "valor": 7382372.61
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 5163747.23
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 267867.92
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 198245187.17,
+          "liquidada": 195092345.58,
+          "paga": 187644655.47
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 127242097.86,
+          "liquidada": 125182380.29,
+          "paga": 122610516.51
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 122328833.65,
+          "liquidada": 116057347.09,
+          "paga": 113252184.91
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 71233051.73,
+          "liquidada": 71233051.73,
+          "paga": 71000324.1
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 67499504.93,
+          "liquidada": 67481305.6,
+          "paga": 62920859.06
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 64671387.93,
+          "liquidada": 47077463.08,
+          "paga": 44822396.23
+        },
+        {
+          "codigo": "17",
+          "nome": "Saneamento",
+          "empenhada": 19625735.6,
+          "liquidada": 14473289.41,
+          "paga": 13291218.86
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 19573334.54,
+          "liquidada": 19125670.42,
+          "paga": 19016292.48
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 5147736.44,
+          "liquidada": 4797460.08,
+          "paga": 4659471.56
+        },
+        {
+          "codigo": "26",
+          "nome": "Transporte",
+          "empenhada": 3520641.16,
+          "liquidada": 3520641.16,
+          "paga": 3301249.49
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 2615407.09,
+          "liquidada": 2341234.47,
+          "paga": 2312817.15
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 1620657.37,
+          "liquidada": 1480143.41,
+          "paga": 1453652
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 1426823.53,
+          "liquidada": 1196035.35,
+          "paga": 1188940.3
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 1304664.39,
+          "liquidada": 1033577.91,
+          "paga": 1031337.91
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 1143991.12,
+          "liquidada": 752357.81,
+          "paga": 733616.98
+        },
+        {
+          "codigo": "27",
+          "nome": "Desporto e Lazer",
+          "empenhada": 570297.76,
+          "liquidada": 510246.1,
+          "paga": 492346.1
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 333649.1,
+          "liquidada": 333649.1,
+          "paga": 333649.1
+        },
+        {
+          "codigo": "16",
+          "nome": "Habitação",
+          "empenhada": 139388.69,
+          "liquidada": 128692.69,
+          "paga": 116467.32
+        },
+        {
+          "codigo": "11",
+          "nome": "Trabalho",
+          "empenhada": 84610.53,
+          "liquidada": 66110.53,
+          "paga": 66110.53
+        }
+      ]
+    },
+    "2020": {
+      "ano": 2020,
+      "receita_bruta": 762826832.11,
+      "deducoes": 78004074.24,
+      "receita_liquida": 684822757.87,
+      "empenhada": 737702159.42,
+      "liquidada": 691880839.17,
+      "paga": 663362688.92,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 458091689.51
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 176979211.56
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 69937544.18
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 23609195.93
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 14312262.78
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 8078890.44
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 7617582.18
+        },
+        {
+          "nome": "Receita de Serviços",
+          "valor": 3895062.05
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 305393.48
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 194105461.29,
+          "liquidada": 188010403.37,
+          "paga": 177054536.81
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 143447640.48,
+          "liquidada": 133509745.24,
+          "paga": 129670665.49
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 136204030.96,
+          "liquidada": 129381257.67,
+          "paga": 123683657.44
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 79886242.44,
+          "liquidada": 79886242.44,
+          "paga": 79703099.19
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 70038882.38,
+          "liquidada": 52727440.13,
+          "paga": 47594127.06
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 60839161.36,
+          "liquidada": 60737526.71,
+          "paga": 60689266.76
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 18823421.15,
+          "liquidada": 18570033.87,
+          "paga": 18324040.99
+        },
+        {
+          "codigo": "17",
+          "nome": "Saneamento",
+          "empenhada": 15134359.32,
+          "liquidada": 12963780.9,
+          "paga": 12481843.96
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 8312427.78,
+          "liquidada": 7581951.39,
+          "paga": 6840005.29
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 2967351.27,
+          "liquidada": 1965804,
+          "paga": 1415712.61
+        },
+        {
+          "codigo": "26",
+          "nome": "Transporte",
+          "empenhada": 2093467.77,
+          "liquidada": 2035440.33,
+          "paga": 1974543.03
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 1303842.8,
+          "liquidada": 1096953.27,
+          "paga": 840140.87
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 1250777.58,
+          "liquidada": 1244617.58,
+          "paga": 1165417.58
+        },
+        {
+          "codigo": "27",
+          "nome": "Desporto e Lazer",
+          "empenhada": 1209845.27,
+          "liquidada": 683291.23,
+          "paga": 513883.33
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 781590.99,
+          "liquidada": 732327.37,
+          "paga": 705954.64
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 624655.09,
+          "liquidada": 590708.39,
+          "paga": 589111.39
+        },
+        {
+          "codigo": "16",
+          "nome": "Habitação",
+          "empenhada": 569630.21,
+          "liquidada": 60000,
+          "paga": 13367.2
+        },
+        {
+          "codigo": "11",
+          "nome": "Trabalho",
+          "empenhada": 58848.28,
+          "liquidada": 58848.28,
+          "paga": 58848.28
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 50523,
+          "liquidada": 44467,
+          "paga": 44467
+        }
+      ]
+    },
+    "2021": {
+      "ano": 2021,
+      "receita_bruta": 867175672.94,
+      "deducoes": 77552400.91,
+      "receita_liquida": 789623272.03,
+      "empenhada": 713696614.71,
+      "liquidada": 657569698.55,
+      "paga": 627109217.48,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 561107143.07
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 205399530.67
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 46788252.67
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 21703045.48
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 20631062.22
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 4943317.09
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 3636926.86
+        },
+        {
+          "nome": "Receita de Serviços",
+          "valor": 2855706.85
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 87104.36
+        },
+        {
+          "nome": "Outras Receitas de Capital",
+          "valor": 23583.67
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 209972594.73,
+          "liquidada": 183081660.4,
+          "paga": 164793771.97
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 146583452.19,
+          "liquidada": 137357543.33,
+          "paga": 135017048.44
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 119407296.22,
+          "liquidada": 114478665.79,
+          "paga": 110830320.92
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 82269506.04,
+          "liquidada": 82269506.04,
+          "paga": 82105437.4
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 61048792.8,
+          "liquidada": 60922059.44,
+          "paga": 61537056.59
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 59933789.55,
+          "liquidada": 49380571.72,
+          "paga": 44332436.38
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 17136531.66,
+          "liquidada": 17093976.51,
+          "paga": 16426240.37
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 5652838.73,
+          "liquidada": 5171652.9,
+          "paga": 4653649.79
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 2809881.75,
+          "liquidada": 1999160.78,
+          "paga": 1976581.81
+        },
+        {
+          "codigo": "17",
+          "nome": "Saneamento",
+          "empenhada": 2575644.91,
+          "liquidada": 1779548.41,
+          "paga": 1749647.5
+        },
+        {
+          "codigo": "27",
+          "nome": "Desporto e Lazer",
+          "empenhada": 2225762.34,
+          "liquidada": 184265.47,
+          "paga": 179265.47
+        },
+        {
+          "codigo": "26",
+          "nome": "Transporte",
+          "empenhada": 1753622.02,
+          "liquidada": 1753622.02,
+          "paga": 1729197.28
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 930597.11,
+          "liquidada": 740114.08,
+          "paga": 670883.86
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 872844.13,
+          "liquidada": 865155.85,
+          "paga": 663958.2
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 239823.61,
+          "liquidada": 226742.86,
+          "paga": 185374.15
+        },
+        {
+          "codigo": "11",
+          "nome": "Trabalho",
+          "empenhada": 134913.05,
+          "liquidada": 134913.05,
+          "paga": 134913.05
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 108098.28,
+          "liquidada": 103027.9,
+          "paga": 95922.3
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 27951,
+          "liquidada": 27512,
+          "paga": 27512
+        },
+        {
+          "codigo": "16",
+          "nome": "Habitação",
+          "empenhada": 12674.59,
+          "liquidada": 0,
+          "paga": 0
+        }
+      ]
+    },
+    "2022": {
+      "ano": 2022,
+      "receita_bruta": 983024949.31,
+      "deducoes": 96501263.24,
+      "receita_liquida": 886523686.07,
+      "empenhada": 838761509.36,
+      "liquidada": 782198524.41,
+      "paga": 761199922.85,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 579554587.32
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 212062381.22
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 105589227.67
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 32802468.51
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 28909282.47
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 12273875.25
+        },
+        {
+          "nome": "Outras Receitas de Capital",
+          "valor": 4460815.95
+        },
+        {
+          "nome": "Receita de Serviços",
+          "valor": 3725014.53
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 2748639.37
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 898657.02
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 216013500.76,
+          "liquidada": 200710564.59,
+          "paga": 195656165.62
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 176503508.87,
+          "liquidada": 165416714.68,
+          "paga": 161690371.39
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 140709086.15,
+          "liquidada": 133641284.28,
+          "paga": 127794527.35
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 115224301.63,
+          "liquidada": 96114976.88,
+          "paga": 91757883.56
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 85325395.5,
+          "liquidada": 85325395.5,
+          "paga": 85132466.89
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 67566177.71,
+          "liquidada": 67461177.7,
+          "paga": 67050187.4
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 18519216.04,
+          "liquidada": 18449007.04,
+          "paga": 18441749.23
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 6800366.74,
+          "liquidada": 6366066.7,
+          "paga": 5895257.23
+        },
+        {
+          "codigo": "27",
+          "nome": "Desporto e Lazer",
+          "empenhada": 3587241.16,
+          "liquidada": 2531797.47,
+          "paga": 1986058.98
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 3100864.53,
+          "liquidada": 1615305.42,
+          "paga": 1457171.52
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 2451058.81,
+          "liquidada": 1897665.33,
+          "paga": 1799652.83
+        },
+        {
+          "codigo": "26",
+          "nome": "Transporte",
+          "empenhada": 2290972.26,
+          "liquidada": 2286672.26,
+          "paga": 2189092.61
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 383530.62,
+          "liquidada": 183939.39,
+          "paga": 154057.93
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 183878.24,
+          "liquidada": 146995.73,
+          "paga": 145004.84
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 74880.45,
+          "liquidada": 26291.55,
+          "paga": 25605.58
+        },
+        {
+          "codigo": "11",
+          "nome": "Trabalho",
+          "empenhada": 20851.04,
+          "liquidada": 20851.04,
+          "paga": 20851.04
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 6678.85,
+          "liquidada": 3818.85,
+          "paga": 3818.85
+        }
+      ]
+    },
+    "2023": {
+      "ano": 2023,
+      "receita_bruta": 1127606615.96,
+      "deducoes": 80871410.63,
+      "receita_liquida": 1046735205.33,
+      "empenhada": 934266711.61,
+      "liquidada": 886315729.05,
+      "paga": 855598604.47,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 614876282.23
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 260757829.33
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 133474599.89
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 46257661.14
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 37389554.85
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 14624881.44
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 9918784.52
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 5585100.24
+        },
+        {
+          "nome": "Outras Receitas de Capital",
+          "valor": 4589558.39
+        },
+        {
+          "nome": "Receita de Serviços",
+          "valor": 132363.93
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 262266075.61,
+          "liquidada": 260125315.01,
+          "paga": 247133503.12
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 188288737.7,
+          "liquidada": 178925783.39,
+          "paga": 173935980.52
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 141561905.59,
+          "liquidada": 132247062.53,
+          "paga": 127847027.37
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 115312633.73,
+          "liquidada": 103897108.76,
+          "paga": 96920299.13
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 100102111.8,
+          "liquidada": 100102111.8,
+          "paga": 99873731.45
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 84618593.17,
+          "liquidada": 77186525.06,
+          "paga": 77181245.06
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 20657227.09,
+          "liquidada": 20513149.84,
+          "paga": 20495745.36
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 8684585.49,
+          "liquidada": 2789732.77,
+          "paga": 2759075.81
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 7213365.97,
+          "liquidada": 6467095.04,
+          "paga": 5978576.8
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 2093036.25,
+          "liquidada": 1346259.16,
+          "paga": 1284735.42
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 957306.36,
+          "liquidada": 887211.5,
+          "paga": 833856.02
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 760445.68,
+          "liquidada": 623636.69,
+          "paga": 549038.33
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 712746.79,
+          "liquidada": 183996.08,
+          "paga": 183996.08
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 511314.28,
+          "liquidada": 511314.28,
+          "paga": 112366.86
+        },
+        {
+          "codigo": "27",
+          "nome": "Desporto e Lazer",
+          "empenhada": 422378.44,
+          "liquidada": 405179.48,
+          "paga": 405179.48
+        },
+        {
+          "codigo": "11",
+          "nome": "Trabalho",
+          "empenhada": 73363.5,
+          "liquidada": 73363.5,
+          "paga": 73363.5
+        },
+        {
+          "codigo": "26",
+          "nome": "Transporte",
+          "empenhada": 30884.16,
+          "liquidada": 30884.16,
+          "paga": 30884.16
+        }
+      ]
+    },
+    "2024": {
+      "ano": 2024,
+      "receita_bruta": 1297938688.55,
+      "deducoes": 87468120.14,
+      "receita_liquida": 1210470568.41,
+      "empenhada": 949027443.4,
+      "liquidada": 894250036.36,
+      "paga": 849458105.96,
+      "receitas": [
+        {
+          "nome": "Transferências Correntes",
+          "valor": 710962322.17
+        },
+        {
+          "nome": "Impostos, Taxas e Contribuições de Melhoria",
+          "valor": 281572545.97
+        },
+        {
+          "nome": "Receita Patrimonial",
+          "valor": 146040818.65
+        },
+        {
+          "nome": "Outras Receitas Correntes",
+          "valor": 58104564.91
+        },
+        {
+          "nome": "Contribuições",
+          "valor": 41893463.36
+        },
+        {
+          "nome": "Operações de Crédito",
+          "valor": 34613793.58
+        },
+        {
+          "nome": "Transferências de Capital",
+          "valor": 24730085.21
+        },
+        {
+          "nome": "Alienação de Bens",
+          "valor": 21067.71
+        },
+        {
+          "nome": "Outras Receitas de Capital",
+          "valor": 26.99
+        }
+      ],
+      "funcoes": [
+        {
+          "codigo": "12",
+          "nome": "Educação",
+          "empenhada": 275107636.96,
+          "liquidada": 270381128.14,
+          "paga": 249533156.48
+        },
+        {
+          "codigo": "10",
+          "nome": "Saúde",
+          "empenhada": 190450897.71,
+          "liquidada": 180151532.91,
+          "paga": 172727198.44
+        },
+        {
+          "codigo": "04",
+          "nome": "Administração",
+          "empenhada": 139342164.36,
+          "liquidada": 135774187.53,
+          "paga": 130398254.28
+        },
+        {
+          "codigo": "15",
+          "nome": "Urbanismo",
+          "empenhada": 113850986.43,
+          "liquidada": 86241758,
+          "paga": 78900740.52
+        },
+        {
+          "codigo": "09",
+          "nome": "Previdência Social",
+          "empenhada": 106989320.69,
+          "liquidada": 106989320.69,
+          "paga": 106989320.69
+        },
+        {
+          "codigo": "28",
+          "nome": "Encargos Especiais",
+          "empenhada": 64743831.7,
+          "liquidada": 63413433.03,
+          "paga": 61966116.25
+        },
+        {
+          "codigo": "01",
+          "nome": "Legislativa",
+          "empenhada": 21864602.72,
+          "liquidada": 21819346.51,
+          "paga": 21783262.98
+        },
+        {
+          "codigo": "06",
+          "nome": "Segurança Pública",
+          "empenhada": 16280955.35,
+          "liquidada": 12370887.98,
+          "paga": 11050599.97
+        },
+        {
+          "codigo": "08",
+          "nome": "Assistência Social",
+          "empenhada": 10602178.28,
+          "liquidada": 9570066.45,
+          "paga": 9043110.56
+        },
+        {
+          "codigo": "14",
+          "nome": "Direitos da Cidadania",
+          "empenhada": 6036557.32,
+          "liquidada": 4528084.14,
+          "paga": 4207506.25
+        },
+        {
+          "codigo": "20",
+          "nome": "Agricultura",
+          "empenhada": 1285566.37,
+          "liquidada": 1201427.93,
+          "paga": 1104547.12
+        },
+        {
+          "codigo": "18",
+          "nome": "Gestão Ambiental",
+          "empenhada": 1170054.89,
+          "liquidada": 1088635.28,
+          "paga": 1063932.73
+        },
+        {
+          "codigo": "27",
+          "nome": "Desporto e Lazer",
+          "empenhada": 803175.15,
+          "liquidada": 549529.63,
+          "paga": 527937.79
+        },
+        {
+          "codigo": "13",
+          "nome": "Cultura",
+          "empenhada": 322648.08,
+          "liquidada": 0,
+          "paga": 0
+        },
+        {
+          "codigo": "23",
+          "nome": "Comércio e Serviços",
+          "empenhada": 176668.11,
+          "liquidada": 170498.86,
+          "paga": 162222.62
+        },
+        {
+          "codigo": "11",
+          "nome": "Trabalho",
+          "empenhada": 199.28,
+          "liquidada": 199.28,
+          "paga": 199.28
+        }
+      ]
+    }
+  },
+  "rgf": {
+    "2026-2": {
+      "ano": 2026,
+      "quadrimestre": 2,
+      "pessoal": 619559145.6,
+      "pessoal_pct": 54.47,
+      "rcl_ajustada": 1137395335.07,
+      "limite_pct": 54,
+      "prudencial_pct": 51.3,
+      "alerta_pct": 48.6,
+      "divida_liquida": -22737357.85
+    }
+  },
+  "avisos": [
+    "rreo 2017-6: ValueError: Esperado um registro único: {'cod_conta': 'DespesasPagasDemonstrativoSimplificadoBalancoOrcamentario'}; 0 encontrados",
+    "dca 2017: ValueError: Esperado um registro único: {'cod_conta': 'ReceitasExcetoIntraOrcamentarias', 'coluna': 'Receitas Brutas Realizadas'}; 0 encontrados",
+    "rreo 2018-6: ValueError: Esperado um registro único: {'cod_conta': 'DespesasPagasDemonstrativoSimplificadoBalancoOrcamentario'}; 0 encontrados",
+    "dca 2018: ValueError: Esperado um registro único: {'cod_conta': 'ReceitasExcetoIntraOrcamentarias', 'coluna': 'Receitas Brutas Realizadas'}; 0 encontrados",
+    "rreo 2019-6: ValueError: Esperado um registro único: {'cod_conta': 'DespesasPagasDemonstrativoSimplificadoBalancoOrcamentario'}; 0 encontrados"
+  ]
+}
