@@ -22,3 +22,29 @@
 @media(max-width:355px){.bar-label{align-items:flex-start;flex-wrap:wrap}.bar-label b{white-space:normal}}
 .hist-line{grid-template-columns:74px minmax(0,1fr) auto}.hist-line strong{display:flex;align-items:center;justify-content:flex-end;gap:5px;white-space:nowrap}.hist-line .info-btn{width:26px;height:26px;min-width:26px;min-height:26px;font-size:13px}.section-head p.with-help{margin:4px 0}
 @media(max-width:700px){.hist-line{grid-template-columns:60px minmax(0,1fr) auto;gap:5px}.hist-line strong{gap:3px}.hist-line .info-btn{width:31px;height:31px;min-width:31px;min-height:31px}}
+
+/* Abertura por natureza de despesa no próprio cartão anual. */
+.expense-function{display:grid;gap:6px;min-width:0}
+.expense-details{min-width:0;margin:2px 0 12px;border:1px solid #d5e5e5;border-radius:9px;background:#f8fbfb;overflow:hidden}
+.expense-details summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;cursor:pointer;color:#166b62;font-size:13px;font-weight:700;padding:11px 12px;min-height:44px}
+.expense-details summary::-webkit-details-marker{display:none}
+.expense-details summary:hover{background:#e8f5f2}
+.expense-details summary:focus-visible{outline:3px solid #346d9b;outline-offset:-3px}
+.detail-chevron{font-size:21px;line-height:1;transition:transform .15s}
+.expense-details[open] .detail-chevron{transform:rotate(180deg)}
+.expense-details[open] summary{background:#eaf5f2;border-bottom:1px solid #d5e5e5}
+.expense-detail-body{padding:13px;display:grid;gap:13px;min-width:0}
+.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.detail-total{display:grid;gap:4px}.detail-total small{font-size:12px;color:var(--muted)}
+.detail-total strong{font-size:clamp(18px,3vw,23px);letter-spacing:-.03em;overflow-wrap:anywhere;color:var(--ink)}
+.detail-match{font-size:12px;color:#146b60;font-weight:600}
+.detail-difference{display:grid;gap:5px;background:#fff1e3;border:1px solid #ead0b7;color:#795020;border-radius:7px;padding:9px;font-size:12px;line-height:1.45}
+.detail-items{display:grid;gap:14px}.detail-item{display:grid;gap:6px;min-width:0}
+.detail-item-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.detail-term{display:flex;align-items:center;gap:5px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.detail-item-head strong{text-align:right;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.detail-item-head strong small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.detail-track{height:7px}
+.card .detail-source{font-size:11px;line-height:1.55;margin:0;color:var(--muted)}
+.card .detail-unavailable{font-size:12px;margin:3px 0;color:var(--muted)}
+@media(max-width:420px){.expense-detail-body{padding:10px}.detail-term{font-size:12px}.detail-item-head{gap:5px}.detail-item-head strong{font-size:12px}}

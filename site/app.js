@@ -69,6 +69,22 @@ const glossary={
  'Previdência Social':['Despesas classificadas em previdência, como aposentadorias, pensões e outras obrigações previdenciárias registradas.','Não significa somente salários de servidores que estão na ativa.'],
  'Legislativa':['Despesas registradas na função Legislativa, ligada ao funcionamento da Câmara Municipal e às suas atividades.','O indicador não é o salário de um vereador: representa o conjunto de despesas classificadas nessa função.']
 };
+Object.assign(glossary,{
+ detalhe_pessoal:['Gastos classificados como pessoal e encargos sociais: remunerações, contribuições patronais, aposentadorias e pensões, quando registradas nessa área.','Não é apenas o dinheiro recebido pelos servidores. Também pode incluir encargos e benefícios previdenciários.'],
+ detalhe_materiais:['Compra de materiais de consumo usados no dia a dia dos serviços públicos.','Exemplos: produtos de limpeza, material de escritório, combustível, materiais de manutenção e outros insumos. A base não separa todos os itens comprados.'],
+ detalhe_servicos:['Contratação de serviços, consultorias, mão de obra terceirizada e outros serviços de pessoas físicas ou empresas, conforme o código contábil.','Exemplo: limpeza, vigilância, manutenção ou informática. Não é a folha de pagamento dos servidores.'],
+ detalhe_obras:['Despesas registradas no elemento obras e instalações.','Exemplo: construção ou reforma de escolas, postos de saúde ou outras instalações. Nem todo gasto relacionado a uma obra fica nesse elemento.'],
+ detalhe_equipamentos:['Compra de equipamentos e materiais permanentes, que têm uso duradouro.','Exemplo: computadores, máquinas, móveis e veículos.'],
+ detalhe_transferencias:['Recursos registrados como repasses, contribuições ou auxílios a outros governos, entidades, consórcios ou instituições, de acordo com a classificação contábil.','Exemplo: repasse para uma instituição executar uma atividade pública. O valor não identifica sozinho o uso final do dinheiro.'],
+ detalhe_distribuicao:['Compra de materiais, bens ou serviços para distribuição gratuita, conforme o elemento de despesa.','Exemplo: itens comprados para entregar à população. O total não identifica quais produtos foram adquiridos.'],
+ detalhe_beneficios:['Benefícios e auxílios identificados nos elementos contábeis, fora do grupo pessoal e encargos.','Exemplo: auxílio-alimentação, transporte ou benefícios a pessoas, conforme a classificação.'],
+ detalhe_divida:['Pagamentos e compromissos de juros, encargos e amortização do principal da dívida pública.','Amortizar é devolver parte do valor emprestado. O estágio escolhido indica se o valor foi reservado, conferido ou pago.'],
+ detalhe_viagens:['Diárias, passagens e despesas de locomoção previstas nesses elementos contábeis.','Exemplo: deslocamento de um servidor em atividade oficial. A categoria não informa quem viajou.'],
+ detalhe_investimentos_financeiros:['Gastos classificados como inversões financeiras, como aquisição de determinados ativos ou imóveis já em utilização, participação em empresas e outras operações previstas na classificação.','Não é o mesmo que obras e instalações nem o rendimento de aplicações financeiras.'],
+ detalhe_anteriores:['Despesas de exercícios anteriores reconhecidas no orçamento do ano selecionado, fora dos grupos de pessoal, dívida e inversões financeiras.','Exemplo: uma obrigação de um ano anterior reconhecida posteriormente, conforme as regras contábeis.'],
+ detalhe_outros:['Demais elementos da despesa não incluídos nas categorias simplificadas acima.','Podem incluir tributos, indenizações e outros gastos. Não significa despesa sem identificação na fonte oficial.'],
+ detalhe:['Mostra de que tipo são os gastos registrados dentro de cada área. A classificação usa os códigos de natureza e elemento de despesa dos balancetes do TCE-RS.','A soma dos tipos é o total do TCE-RS, sem operações internas entre os órgãos. Quando esse total difere do SICONFI, mostramos os dois valores separadamente.']
+});
 const topicFor={
  'Receitas realizadas':'receita','Receita':'receita','Despesas empenhadas':'empenhada','Empenhada':'empenhada','Despesa empenhada':'empenhada',
  'Despesas liquidadas':'liquidada','Liquidada':'liquidada','Despesa liquidada':'liquidada',
@@ -126,12 +142,27 @@ function timeline(){
  $('history').innerHTML=shownHistory.map(x=>'<div class="history-row">'+historyMandate(x)+[['Receita',x.receita,''],['Liquidada',x.liquidada,'blue']].map(([n,v,cls])=>'<div class="hist-line"><span>'+n+'</span><div class="track"><div class="fill '+cls+'" style="width:'+v/top*100+'%"></div></div><strong title="'+esc(fmt.format(v))+'">'+compact(v)+helpButton(n+' em '+x.ano,topicFor[n],fmt.format(v),'Até o '+b+'º bimestre de '+x.ano)+'</strong></div>').join('')+'</div>').join('');
 }
 function yearChanged(){let y=Number($('year').value);const periods=Object.values(data.rreo).filter(x=>x.ano===y).sort((a,b)=>b.bimestre-a.bimestre);options('period',periods.map(x=>[x.bimestre,x.bimestre+'º bimestre']),periods[0]?.bimestre);timeline()}
+function expenseDetail(x,a,stage){
+ const dataset=data.detalhamento?.[a.ano], f=dataset?.funcoes?.[x.codigo];
+ if(!dataset)return '<p class="detail-unavailable">Detalhamento ainda não coletado para este ano.</p>';
+ if(!f)return '<p class="detail-unavailable">Sem registros detalhados do TCE-RS para esta área.</p>';
+ const total=f.total[stage], gap=x[stage]-total;
+ const same=Math.abs(gap)<.005;
+ const rows=f.grupos.filter(g=>g[stage]!==0).sort((a,b)=>b[stage]-a[stage]);
+ const content=rows.length?rows.map(g=>{
+  const v=g[stage], share=total>0?pct(v/total*100):'—', width=total>0?Math.max(0,Math.min(100,v/total*100)):0;
+  return '<div class="detail-item"><div class="detail-item-head"><span class="detail-term">'+esc(g.nome)+helpButton(g.nome,'detalhe_'+g.id,fmt.format(v),stageNames[stage]+' · '+x.nome+' · '+a.ano)+'</span><strong title="'+esc(fmt.format(v))+'">'+esc(compact(v))+'<small>'+esc(share)+'</small></strong></div><div class="track detail-track" aria-hidden="true"><div class="fill" style="width:'+width+'%"></div></div></div>';
+ }).join(''):'<p class="detail-unavailable">Não há valores nessa etapa no arquivo detalhado.</p>';
+ const sources=dataset.fontes.map(f=>'<a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">'+esc(f.nome)+' (CSV)</a>').join(' · ');
+ const status=same?'<div class="detail-match">✓ O total confere com o número acima.</div>':'<div class="detail-difference"><b>Atenção: valores de fontes diferentes</b><span>Total SICONFI: '+esc(fmt.format(x[stage]))+'</span><span>Total TCE-RS: '+esc(fmt.format(total))+'</span><span>Diferença (SICONFI menos TCE-RS): '+esc(fmt.format(gap))+'</span><span>A distribuição abaixo mostra apenas os registros do TCE-RS, sem tentar repartir a diferença.</span></div>';
+ return '<details class="expense-details"><summary><span class="detail-summary-text">Ver tipos de gasto</span><span class="detail-chevron" aria-hidden="true">⌄</span></summary><div class="expense-detail-body"><div class="detail-heading"><span>'+esc(stageNames[stage]+' · '+x.nome+' · '+a.ano)+'</span>'+helpButton('Tipos de gasto','detalhe',fmt.format(total))+'</div><div class="detail-total"><small>Total detalhado no TCE-RS</small><strong>'+esc(fmt.format(total))+'</strong></div>'+status+'<div class="detail-items">'+content+'</div><p class="detail-source">Fonte: TCE-RS / SIAPC, balancete de dezembro, sem operações intraorçamentárias. Percentuais sobre o total detalhado. Categorias simplificadas; não são itens individuais. Coleta: '+esc(new Date(dataset.coletado_em).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'}))+'<br>'+sources+'</p></div></details>';
+}
 function annual(){const a=data.dca[$('annualYear').value];if(!a){$('annualKpis').textContent='Sem dados anuais validados.';return}const stage=$('stage').value;
  renderMandate('annualMandate',a.ano);
  $('annualKpis').innerHTML=kpi('Receita bruta realizada',a.receita_bruta,'Sem intraorçamentárias')+kpi('Deduções',a.deducoes,'Fundeb e outras deduções')+kpi('Receita líquida',a.receita_liquida,'Receita bruta menos deduções')+kpi('Despesa '+stageNames[stage].toLowerCase(),a[stage],'Sem intraorçamentárias');
  $('revenue').innerHTML=a.receitas.map(x=>bar(x.nome,x.valor,a.receita_bruta,'',compact(x.valor)+' · '+pct(100*x.valor/a.receita_bruta))).join('');
- $('expenseDesc').textContent=stageNames[stage]+' · funções orçamentárias';
- $('expenses').innerHTML=[...a.funcoes].sort((a,b)=>b[stage]-a[stage]).map(x=>bar(x.nome,x[stage],a[stage],'blue',compact(x[stage])+' · '+pct(100*x[stage]/a[stage]))).join('');
+ $('expenseDesc').textContent=stageNames[stage]+' · funções orçamentárias. Abra cada área para ver os tipos de gasto.';
+ $('expenses').innerHTML=[...a.funcoes].sort((a,b)=>b[stage]-a[stage]).map(x=>'<div class="expense-function">'+bar(x.nome,x[stage],a[stage],'blue',compact(x[stage])+' · '+pct(100*x[stage]/a[stage]))+expenseDetail(x,a,stage)+'</div>').join('');
 }
 function fiscal(){let f=data.rgf[$('fiscalPeriod').value];if(!f){$('fiscalKpis').textContent='Sem relatório fiscal validado.';return}const above=f.pessoal_pct>f.limite_pct;
  $('fiscalKpis').innerHTML=kpi('Despesa total com pessoal',f.pessoal,'12 meses encerrados no período')+kpi('Pessoal / RCL ajustada',pct(f.pessoal_pct),above?'Acima do limite máximo':'Conforme limite máximo',above)+kpi('RCL ajustada',f.rcl_ajustada,'Base de cálculo do limite')+(f.divida_liquida!=null?kpi('Dívida consolidada líquida',f.divida_liquida,'Valor líquido, não dívida bruta'):'');
@@ -141,7 +172,7 @@ function fiscal(){let f=data.rgf[$('fiscalPeriod').value];if(!f){$('fiscalKpis')
 document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==btn.dataset.tab)}));
 $('year').addEventListener('change',yearChanged);$('period').addEventListener('change',timeline);$('annualYear').addEventListener('change',annual);$('stage').addEventListener('change',annual);$('fiscalPeriod').addEventListener('change',fiscal);
 $('export').addEventListener('click',()=>{const cols=['ano','bimestre','receita','previsao','dotacao','empenhada','liquidada','paga'];const csv=[cols.join(';'),...shownHistory.map(r=>cols.map(k=>String(r[k]).replace('.',',')).join(';'))].join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='rio-grande-rreo.csv';a.click();URL.revokeObjectURL(u)});
-fetch('data/dashboard.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()}).then(d=>{data=d;
+Promise.all([fetch('data/dashboard.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()}),fetch('detalhamento-base.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,seed])=>{d.detalhamento={...seed,...d.detalhamento};data=d;
  $('updated').textContent='Última coleta: '+new Date(d.atualizado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
  const years=[...new Set(Object.values(d.rreo).map(x=>x.ano))].sort((a,b)=>b-a);if(!years.length)throw Error('Nenhum RREO validado');
  options('year',years.map(y=>[y,y]),years[0]);yearChanged();
