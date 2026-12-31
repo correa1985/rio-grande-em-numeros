@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2026-12-31T12:28:40+00:00",
+  "atualizado_em": "2026-12-31T12:44:52+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -1396,13 +1396,51 @@
       "prudencial_pct": 51.3,
       "alerta_pct": 48.6,
       "divida_liquida": -22737357.85
+    },
+    "2026-1": {
+      "ano": 2026,
+      "quadrimestre": 1,
+      "pessoal": 614913522.14,
+      "pessoal_pct": 55.73,
+      "rcl_ajustada": 1103357040.95,
+      "limite_pct": 54,
+      "prudencial_pct": 51.3,
+      "alerta_pct": 48.6,
+      "divida_liquida": 16251965.8
+    },
+    "2025-1": {
+      "ano": 2025,
+      "quadrimestre": 1,
+      "pessoal": 531214376.13,
+      "pessoal_pct": 53.22,
+      "rcl_ajustada": 998078008.07,
+      "limite_pct": 54,
+      "prudencial_pct": 51.3,
+      "alerta_pct": 48.6,
+      "divida_liquida": 7412717.65
+    },
+    "2025-2": {
+      "ano": 2025,
+      "quadrimestre": 2,
+      "pessoal": 559043646.85,
+      "pessoal_pct": 54.09,
+      "rcl_ajustada": 1033564799.21,
+      "limite_pct": 54,
+      "prudencial_pct": 51.3,
+      "alerta_pct": 48.6,
+      "divida_liquida": 4213837.43
+    },
+    "2025-3": {
+      "ano": 2025,
+      "quadrimestre": 3,
+      "pessoal": 579163126.82,
+      "pessoal_pct": 55.28,
+      "rcl_ajustada": 1047684742.12,
+      "limite_pct": 54,
+      "prudencial_pct": 51.3,
+      "alerta_pct": 48.6,
+      "divida_liquida": 156167441.47
     }
   },
-  "avisos": [
-    "rreo 2017-6: ValueError: Esperado um registro único: {'cod_conta': 'DespesasPagasDemonstrativoSimplificadoBalancoOrcamentario'}; 0 encontrados",
-    "dca 2017: ValueError: Esperado um registro único: {'cod_conta': 'ReceitasExcetoIntraOrcamentarias', 'coluna': 'Receitas Brutas Realizadas'}; 0 encontrados",
-    "rreo 2018-6: ValueError: Esperado um registro único: {'cod_conta': 'DespesasPagasDemonstrativoSimplificadoBalancoOrcamentario'}; 0 encontrados",
-    "dca 2018: ValueError: Esperado um registro único: {'cod_conta': 'ReceitasExcetoIntraOrcamentarias', 'coluna': 'Receitas Brutas Realizadas'}; 0 encontrados",
-    "rreo 2019-6: ValueError: Esperado um registro único: {'cod_conta': 'DespesasPagasDemonstrativoSimplificadoBalancoOrcamentario'}; 0 encontrados"
-  ]
+  "avisos": []
 }
