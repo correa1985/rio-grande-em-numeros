@@ -6,12 +6,13 @@
 <title>Rio Grande em Números — Transparência municipal</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<script defer src="fornecedores.js"></script>
 </head>
 <body>
 <header class="top"><div class="header-inner"><a class="brand" href="./"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Rio Grande <strong>em Números</strong><small>Portal independente de transparência</small></span></a><a class="btn ghost" href="#metodologia">Sobre o projeto</a></div></header>
 <main>
 <section class="hero"><div><span class="eyebrow">RIO GRANDE · RIO GRANDE DO SUL</span><h1>As contas da cidade,<br>mais perto de você.</h1><p>Acompanhe a arrecadação, as despesas e os indicadores fiscais com dados oficiais.</p></div><div class="source"><span class="dot"></span><div><b>Fontes: Tesouro Nacional e TCE-RS</b><small id="updated">Carregando dados…</small></div></div></section>
-<nav class="tabs" aria-label="Navegação do painel"><button class="active" data-tab="overview">Visão geral</button><button data-tab="annual">Receitas e despesas</button><button data-tab="fiscal">Gestão fiscal</button></nav>
+<nav class="tabs" aria-label="Navegação do painel"><button class="active" data-tab="overview">Visão geral</button><button data-tab="annual">Receitas e despesas</button><button data-tab="fiscal">Gestão fiscal</button><button data-tab="suppliers">Fornecedores e compras</button></nav>
 <div class="help-hint"><span class="help-hint-icon" aria-hidden="true">?</span><span>Não conhece algum termo? Toque no <b>?</b> ao lado do número para entender o que ele significa.</span></div>
 <div id="error" class="message" hidden role="alert"></div>
 <section id="overview" class="panel">
@@ -31,6 +32,28 @@
 <div class="section-head"><div><h2 data-help-static="fiscal">Responsabilidade fiscal</h2><p>Poder Executivo · Relatório de Gestão Fiscal</p></div><div class="controls"><label>Período<select id="fiscalPeriod"></select></label></div></div>
 <div id="fiscalKpis" class="kpis"></div><article class="card"><h3 data-help-static="fiscal_chart">Despesa com pessoal</h3><p>Participação na RCL ajustada e limites da LRF</p><div id="fiscalLimits" class="bars"></div></article>
 </section>
+<section id="suppliers" class="panel" hidden>
+<div class="section-head"><div><h2>Fornecedores e compras</h2><p>Explore os empenhos da cidade por área, tipo de gasto e credor.</p></div><button class="btn" id="supClear">Limpar filtros</button></div>
+<p id="supStatus" role="status">Carregando dados do TCE-RS…</p>
+<div id="supBody" class="panel" hidden>
+<article class="card"><div class="sup-filters">
+<label>Ano<select id="supYear"></select></label>
+<label>Etapa da despesa<select id="supStage"><option value="2">Paga — dinheiro desembolsado</option><option value="1">Liquidada — obrigação conferida</option><option value="0">Empenhada — valor comprometido</option></select></label>
+<label>Órgão<select id="supOrg"></select></label>
+<label>Secretaria / unidade<select id="supSecret"></select></label>
+<label>Área de atuação<select id="supArea"></select></label>
+<label>Finalidade (subfunção)<select id="supSub"></select></label>
+<label>Tipo de gasto<select id="supGroup"></select></label>
+<label>Buscar credor (nome ou CNPJ)<input id="supQuery" type="search" placeholder="Ex.: nome da empresa"></label>
+<label>Buscar compra (rubrica, ação ou nº empenho)<input id="supItem" type="search" placeholder="Ex.: combustível"></label>
+</div><div id="supScope" class="sup-scope"></div></article>
+<div id="supKpis" class="kpis"></div>
+<article class="card"><h3>Em que foi usado o dinheiro? <span id="supSubHelp"></span></h3><p>Finalidades do gasto (todos os credores). Toque para filtrar.</p><div id="supSubrows" class="sup-list"></div></article>
+<article class="card"><div class="section-head"><div><h3>Credores com CNPJ <span id="supCredHelp"></span></h3><p>Ordenados pelo valor da etapa selecionada.</p></div><button class="btn" id="supExport">Baixar empenhos filtrados (CSV)</button></div><div id="supRanking" class="sup-list"></div><div id="supRankPages" class="sup-pages"></div></article>
+<article id="supHistoryCard" class="card" hidden><h3>Histórico do credor <span id="supHistHelp"></span></h3><p id="supHistoryName"></p><div id="supHistory" class="sup-list"></div></article>
+<article class="card" id="supRecordsCard"><div class="section-head"><div><h3>Empenhos encontrados <span id="supEmpHelp"></span></h3><p id="supCount"></p></div><button class="btn" id="supUnselect" hidden>Ver todos os credores</button></div><div id="supRecords" class="sup-list"></div><div id="supRecordPages" class="sup-pages"></div></article>
+<article class="card"><h3>Como conferir os dados?</h3><p>Fonte: empenhos do TCE-RS / SIAPC. Inclui somente empenhos e operações do próprio exercício, sem operações intraorçamentárias. Pagamentos de empenhos de anos anteriores não entram. Valores líquidos de anulações; as três etapas não devem ser somadas. Os totais podem diferir do SICONFI e dos balancetes por recorte, remessa e retificações. Nos registros individuais não mostramos pessoas físicas, folha de pessoal, CPFs ou histórico em texto livre. A lista de CNPJs inclui empresas e outras pessoas jurídicas, e não necessariamente todos os fornecedores. O link direto do contrato aparece somente quando a referência e o CNPJ conferem com a base LicitaCon; a ausência de link não significa ausência de contrato.</p><p id="supSources"></p><p><a href="https://portal.tce.rs.gov.br/aplicprod/f?p=50500:1" target="_blank" rel="noopener noreferrer">Pesquisar contratos no LicitaCon Cidadão</a> · <a href="https://pncp.gov.br/app/contratos" target="_blank" rel="noopener noreferrer">Portal Nacional de Contratações Públicas</a></p></article>
+</div></section>
 <section id="metodologia" class="about"><div><h2>Sobre o projeto</h2><p>Iniciativa independente de transparência e cidadania, desenvolvida com auxílio de inteligência artificial. Não possui vínculo institucional com a Prefeitura Municipal do Rio Grande.</p></div><div><h3>Metodologia e fontes</h3><p>Os relatórios RREO, RGF e DCA são obtidos diretamente da API SICONFI. Não somamos níveis hierárquicos ou períodos acumulados. Os dados são nominais, declarados pelo ente e sujeitos a retificações. O ano corrente pode estar incompleto.</p><p>As receitas e despesas anuais detalhadas excluem operações intraorçamentárias. O RREO possui outro recorte; seus valores não devem ser comparados diretamente à DCA. Empenhos são compromissos, liquidações representam obrigações verificadas e pagamentos representam desembolsos.</p><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">API SICONFI</a> · <a href="https://transparencia.riogrande.rs.gov.br/">Portal oficial municipal</a> · <a href="https://dados.tce.rs.gov.br/">Dados Abertos TCE-RS</a><p>O detalhamento por tipo de gasto usa os balancetes de despesa de dezembro do TCE-RS (SIAPC), agrupados por função e natureza, excluindo operações intraorçamentárias (modalidade 91). As categorias são simplificadas para facilitar a compreensão. Os valores são declarados pelos órgãos, sujeitos a revisão e não necessariamente auditados. Se o total por função difere do SICONFI, as cifras das duas fontes são apresentadas sem ratear a diferença.</p><p>Mandatos: resultados do TRE-RS de <a href="https://resultados.tre-rs.jus.br/eleicoes/2016/1turno/RS88153.html">2016</a>, <a href="https://resultados.tre-rs.jus.br/eleicoes/2020/426/RS88153.html">2020</a> e <a href="https://resultados.tre-rs.jus.br/eleicoes/2024/619/RS88153.html">2024</a>. A legenda corresponde à eleição do titular, não necessariamente à filiação em cada dia do mandato. Essa informação não representa apoio político. Símbolos: <a href="https://commons.wikimedia.org/wiki/File:PT_(Brazil)_logo.svg">PT</a> e <a href="https://commons.wikimedia.org/wiki/File:Movimento_Democr%C3%A1tico_Brasileiro_(2017).svg">MDB</a> (Wikimedia Commons).</p></div></section>
 </main><footer>Rio Grande em Números <span>•</span> Dados públicos, interpretação transparente <span>•</span> Desenvolvido com auxílio de IA</footer>
 <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle" aria-describedby="helpMeaning">
@@ -43,3 +66,4 @@
 </dialog>
 </body>
 </html>
+

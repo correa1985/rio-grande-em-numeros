@@ -48,3 +48,28 @@
 .card .detail-source{font-size:11px;line-height:1.55;margin:0;color:var(--muted)}
 .card .detail-unavailable{font-size:12px;margin:3px 0;color:var(--muted)}
 @media(max-width:420px){.expense-detail-body{padding:10px}.detail-term{font-size:12px}.detail-item-head{gap:5px}.detail-item-head strong{font-size:12px}}
+
+
+/* Fornecedores: detalhamento responsivo. */
+.sup-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
+.sup-filters label{font-size:12px;font-weight:650;color:var(--muted);display:grid;gap:6px;min-width:0}
+.sup-filters select,.sup-filters input{width:100%;min-width:0;border:1px solid #c7d7df;border-radius:8px;background:white;color:var(--ink);padding:10px;font:inherit;font-size:14px}
+.sup-scope{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6}
+.sup-list{display:grid;gap:10px}
+.sup-list button.sup-row{width:100%;font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.sup-list button.sup-row:hover,.sup-list button.sup-row.selected{background:#e8f4f1;border-color:#83b9ad}
+.sup-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sup-row-head b{overflow-wrap:anywhere;font-size:14px;flex:1;min-width:130px}
+.sup-row-head strong{font-size:14px;white-space:nowrap;color:var(--ink)}
+.sup-meta{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.sup-pages{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;font-size:13px;color:var(--muted)}
+.sup-entry{border:1px solid var(--line);padding:14px;border-radius:10px;min-width:0;display:grid;gap:8px}
+.sup-entry h4{font-size:15px;margin:0;overflow-wrap:anywhere}
+.sup-entry .sup-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.sup-values div{display:grid;gap:4px;min-width:0}
+.sup-values small{color:var(--muted);font-size:11px}
+.sup-values strong{font-size:clamp(11px,2vw,15px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sup-values .current{color:var(--green)}
+.sup-links{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
+.sup-drill{background:transparent;border:0;color:var(--green);font:inherit;font-weight:650;font-size:12px;padding:8px 0 2px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){.sup-filters{grid-template-columns:1fr}.sup-row-head{gap:6px}.sup-row-head b{flex-basis:100%}.sup-entry{padding:11px}.sup-values strong{font-size:12px}}
