@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from detail import refresh_detail
+from supplier import refresh_suppliers
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/data/dashboard.json"
@@ -151,9 +152,11 @@ def main():
             collect("dca",str(y),lambda y=y:parse_dca(fetch("dca",an_exercicio=y),y))
     if not success:raise SystemExit("Nenhum relatório validado; preservando arquivo publicado.")
     refresh_detail(data,args.ano)
+    refresh_suppliers(args.ano)
     data["atualizado_em"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     data["avisos"]=errors
     OUT.parent.mkdir(parents=True,exist_ok=True)
     temp=OUT.with_suffix(".tmp");temp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");temp.replace(OUT)
 
 if __name__=="__main__": main()
+
