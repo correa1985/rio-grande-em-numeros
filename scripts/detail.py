@@ -8,11 +8,9 @@ import datetime as dt
 import io
 import json
 import re
-import time
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
-from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 BASE = "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa"
@@ -58,24 +56,18 @@ def cents(v):
 
 def orgs(year):
     # DATC possui balancetes de 2019–2023; o arquivo de 2024 retorna 404
-    # (extinto, e não é necessário à conciliação de 2024). Para outros
+    # (os demais órgãos conciliam com SICONFI em 2024). Para outros
     # exercícios, publicar somente o que foi de fato obtido.
     return ["55600","55601","88224"]+(["55602"] if year<=2023 else [])
 
 def read_remote(year,org):
     url=f"{BASE}/{year}/{org}.csv"
-    for attempt in range(3):
-        try:
-            with urlopen(Request(url,headers={"User-Agent":"RioGrandeEmNumeros/1.0 (public data)","Accept":"text/csv"}),timeout=45) as r:
-                raw=r.read(25_000_001)
-            if len(raw)>25_000_000: raise ValueError("Arquivo acima do limite")
-            return raw.decode("utf-8-sig")
-        except HTTPError as e:
-            if e.code==404: raise
-            if attempt==2: raise
-        except Exception:
-            if attempt==2: raise
-        time.sleep(3*(attempt+1))
+    # Sem várias tentativas demoradas: a próxima coleta diária tentará
+    # novamente, preservando a última base válida quando a API estiver fora.
+    with urlopen(Request(url,headers={"User-Agent":"RioGrandeEmNumeros/1.0 (public data)","Accept":"text/csv"}),timeout=10) as r:
+        raw=r.read(25_000_001)
+    if len(raw)>25_000_000: raise ValueError("Arquivo acima do limite")
+    return raw.decode("utf-8-sig")
 
 def collect(year, read=read_remote):
     by=defaultdict(lambda:defaultdict(lambda:{s:0 for s in STAGES}))
@@ -111,7 +103,18 @@ def collect(year, read=read_remote):
 
 def refresh_detail(data,current_year,read=read_remote):
     details=data.setdefault("detalhamento",{})
-    for key in sorted(data["dca"],reverse=True):
+    seed=Path(__file__).resolve().parents[1]/"site/detalhamento-base.json"
+    if seed.exists():
+        for year,record in json.loads(seed.read_text(encoding="utf-8")).items():
+            details.setdefault(year,record)
+    # No início, o histórico já foi validado e incluído na base inicial.
+    # Faz no máximo uma coleta por execução, com prioridade ao ano recente.
+    eligible=[key for key in sorted(data["dca"],reverse=True)
+              if key not in details or int(key)>=current_year-1]
+    # Se houver vários anos em aberto, alterna para permitir recuperar lacunas.
+    if len(eligible)>1:
+        eligible=[eligible[dt.date.today().toordinal()%len(eligible)]]
+    for key in eligible:
         year=int(key)
         if key in details and year<current_year-1:continue
         try:
