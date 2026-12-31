@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portal independente de transparência municipal de Rio Grande/RS. Dados públicos do Tesouro Nacional, desenvolvidos com auxílio de IA.">
+<title>Rio Grande em Números — Transparência municipal</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="header-inner"><a class="brand" href="./"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Rio Grande <strong>em Números</strong><small>Portal independente de transparência</small></span></a><a class="btn ghost" href="#metodologia">Sobre o projeto</a></div></header>
+<main>
+<section class="hero"><div><span class="eyebrow">RIO GRANDE · RIO GRANDE DO SUL</span><h1>As contas da cidade,<br>mais perto de você.</h1><p>Acompanhe a arrecadação, as despesas e os indicadores fiscais com dados oficiais.</p></div><div class="source"><span class="dot"></span><div><b>Fonte: Tesouro Nacional</b><small id="updated">Carregando dados…</small></div></div></section>
+<nav class="tabs" aria-label="Navegação do painel"><button class="active" data-tab="overview">Visão geral</button><button data-tab="annual">Receitas e despesas</button><button data-tab="fiscal">Gestão fiscal</button></nav>
+<div id="error" class="message" hidden role="alert"></div>
+<section id="overview" class="panel">
+<div class="section-head"><div><h2>Execução orçamentária</h2><p id="periodDesc">RREO · valores acumulados no exercício</p></div><div class="controls"><label>Exercício<select id="year"></select></label><label>Até o bimestre<select id="period"></select></label></div></div>
+<div class="kpis" id="overviewKpis"></div>
+<div class="split"><article class="card"><h3>Receita e despesas</h3><p>Valores acumulados · R$</p><div id="comparison" class="bars"></div><div id="compareNote" class="note"></div></article><article class="card"><h3>Execução do orçamento</h3><p>Realizado / previsão ou dotação atualizada</p><div id="execution" class="bars"></div></article></div>
+<article class="card"><div class="section-head"><div><h3>Histórico de arrecadação e gastos</h3><p>Períodos equivalentes ao bimestre selecionado</p></div><button class="btn" id="export">Baixar CSV</button></div><div id="history" class="history"></div></article>
+</section>
+<section id="annual" class="panel" hidden>
+<div class="section-head"><div><h2>Composição das contas anuais</h2><p>Declaração de Contas Anuais (DCA) · sem operações intraorçamentárias</p></div><div class="controls"><label>Exercício encerrado<select id="annualYear"></select></label><label>Estágio da despesa<select id="stage"><option value="empenhada">Empenhada</option><option value="liquidada">Liquidada</option><option value="paga">Paga</option></select></label></div></div>
+<div id="annualKpis" class="kpis"></div>
+<div class="split"><article class="card"><h3>De onde vem o dinheiro</h3><p>Receitas brutas realizadas · por origem</p><div id="revenue" class="bars"></div></article><article class="card"><h3>Para onde vai o dinheiro</h3><p id="expenseDesc">Despesas por função</p><div id="expenses" class="bars"></div></article></div>
+</section>
+<section id="fiscal" class="panel" hidden>
+<div class="section-head"><div><h2>Responsabilidade fiscal</h2><p>Poder Executivo · Relatório de Gestão Fiscal</p></div><div class="controls"><label>Período<select id="fiscalPeriod"></select></label></div></div>
+<div id="fiscalKpis" class="kpis"></div><article class="card"><h3>Despesa com pessoal</h3><p>Participação na RCL ajustada e limites da LRF</p><div id="fiscalLimits" class="bars"></div></article>
+</section>
+<section id="metodologia" class="about"><div><h2>Sobre o projeto</h2><p>Iniciativa independente de transparência e cidadania, desenvolvida com auxílio de inteligência artificial. Não possui vínculo institucional com a Prefeitura Municipal do Rio Grande.</p></div><div><h3>Metodologia e fontes</h3><p>Os relatórios RREO, RGF e DCA são obtidos diretamente da API SICONFI. Não somamos níveis hierárquicos ou períodos acumulados. Os dados são nominais, declarados pelo ente e sujeitos a retificações. O ano corrente pode estar incompleto.</p><p>As receitas e despesas anuais detalhadas excluem operações intraorçamentárias. O RREO possui outro recorte; seus valores não devem ser comparados diretamente à DCA. Empenhos são compromissos, liquidações representam obrigações verificadas e pagamentos representam desembolsos.</p><a href="https://apidatalake.tesouro.gov.br/docs/siconfi/">API SICONFI</a> · <a href="https://transparencia.riogrande.rs.gov.br/">Portal oficial municipal</a> · <a href="https://dados.tce.rs.gov.br/">Dados Abertos TCE-RS</a></div></section>
+</main><footer>Rio Grande em Números <span>•</span> Dados públicos, interpretação transparente <span>•</span> Desenvolvido com auxílio de IA</footer>
+</body>
+</html>
