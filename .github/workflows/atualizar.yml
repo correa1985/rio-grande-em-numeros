@@ -1,0 +1,61 @@
+name: Atualizar dados e publicar
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      historico:
+        description: 'Buscar também o histórico desde 2017'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/**'
+      - '.github/workflows/atualizar.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: rio-grande-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Coletar e validar relatórios
+        run: |
+          if [ "${{ inputs.historico }}" = "true" ]; then
+            python scripts/update.py --historico
+          else
+            python scripts/update.py
+          fi
+      - name: Preservar última base válida
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/dashboard.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualização automática SICONFI"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
