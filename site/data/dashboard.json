@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2026-12-31T13:01:27+00:00",
+  "atualizado_em": "2026-12-31T13:27:24+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -1442,5 +1442,6261 @@
       "divida_liquida": 156167441.47
     }
   },
-  "avisos": []
+  "avisos": [],
+  "detalhamento": {
+    "2025": {
+      "ano": 2025,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2025/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2025/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2025/88224.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 26809974.13,
+            "liquidada": 26191041.57,
+            "paga": 25408887.08
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1791914.33,
+              "liquidada": 1791914.33,
+              "paga": 1791914.33
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 686572.02,
+              "liquidada": 596714.12,
+              "paga": 311896.12
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 425701.3,
+              "liquidada": 384464.07,
+              "paga": 361534.93
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 19586103.41,
+              "liquidada": 19586103.41,
+              "paga": 19194088.59
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3990110.71,
+              "liquidada": 3502273.28,
+              "paga": 3419880.75
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 329572.36,
+              "liquidada": 329572.36,
+              "paga": 329572.36
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 153741767.28,
+            "liquidada": 148829727.36,
+            "paga": 144532048.26
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 7627494.39,
+              "liquidada": 7053894.39,
+              "paga": 6516079.55
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 43928.38,
+              "liquidada": 37328.38,
+              "paga": 34769.49
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3116618.34,
+              "liquidada": 2455641.79,
+              "paga": 2219227.63
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 163320.46,
+              "liquidada": 158952.15,
+              "paga": 120047.51
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 114352913.16,
+              "liquidada": 114030048.46,
+              "paga": 112873851.13
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 24996472.0,
+              "liquidada": 21670618.99,
+              "paga": 19437055.04
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2936285.51,
+              "liquidada": 2936285.51,
+              "paga": 2905528.25
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 504735.04,
+              "liquidada": 486957.69,
+              "paga": 425489.66
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 3703348.36,
+            "liquidada": 3267701.72,
+            "paga": 3240895.3
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 232767.2,
+              "liquidada": 70352.4,
+              "paga": 52202.4
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 17484.88,
+              "liquidada": 7000.0,
+              "paga": 7000.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 432912.19,
+              "liquidada": 430350.18,
+              "paga": 421901.08
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 838987.57,
+              "liquidada": 837999.73,
+              "paga": 837820.53
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 381196.52,
+              "liquidada": 121999.41,
+              "paga": 121971.29
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 1800000.0,
+              "liquidada": 1800000.0,
+              "paga": 1800000.0
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 9900963.79,
+            "liquidada": 9335024.77,
+            "paga": 8890794.11
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 5869.6,
+              "liquidada": 5869.6,
+              "paga": 5869.6
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 220225.2,
+              "liquidada": 220225.2,
+              "paga": 75340.2
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 116721.08,
+              "liquidada": 68808.48,
+              "paga": 68808.48
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 889162.91,
+              "liquidada": 819754.62,
+              "paga": 734264.53
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 139300.0,
+              "liquidada": 139300.0,
+              "paga": 139300.0
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 93517.87,
+              "liquidada": 93517.87,
+              "paga": 93517.87
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2947994.19,
+              "liquidada": 2522967.24,
+              "paga": 2309111.67
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 5278546.69,
+              "liquidada": 5278546.69,
+              "paga": 5278546.69
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 209626.25,
+              "liquidada": 186035.07,
+              "paga": 186035.07
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 117425204.99,
+            "liquidada": 117425204.99,
+            "paga": 117425204.99
+          },
+          "grupos": [
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 117409697.64,
+              "liquidada": 117409697.64,
+              "paga": 117409697.64
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 15507.35,
+              "liquidada": 15507.35,
+              "paga": 15507.35
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 217830080.29,
+            "liquidada": 198508760.0,
+            "paga": 193993100.78
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 1795457.2,
+              "liquidada": 1785382.2,
+              "paga": 1785382.2
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 7462255.12,
+              "liquidada": 6802310.74,
+              "paga": 6295326.42
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 6770562.53,
+              "liquidada": 5019017.26,
+              "paga": 4687563.5
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 2843317.61,
+              "liquidada": 1085742.49,
+              "paga": 1058342.03
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 6114608.42,
+              "liquidada": 4310611.86,
+              "paga": 3992723.48
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 8975411.08,
+              "liquidada": 3563215.58,
+              "paga": 3563215.58
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 752916.64,
+              "liquidada": 752645.34,
+              "paga": 752645.34
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 110614869.85,
+              "liquidada": 110466263.25,
+              "paga": 109285656.12
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 46810855.71,
+              "liquidada": 41464213.99,
+              "paga": 40150289.63
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 21022485.08,
+              "liquidada": 19685332.37,
+              "paga": 18953013.47
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 4667341.05,
+              "liquidada": 3574024.92,
+              "paga": 3468943.01
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 291125258.28,
+            "liquidada": 284638689.37,
+            "paga": 273692707.8
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 16149939.9,
+              "liquidada": 15103939.9,
+              "paga": 14063301.27
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 231.96,
+              "liquidada": 231.96,
+              "paga": 231.96
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1808063.66,
+              "liquidada": 405156.57,
+              "paga": 227588.33
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 14171581.69,
+              "liquidada": 12070001.09,
+              "paga": 11140046.75
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 1271829.67,
+              "liquidada": 1094755.91,
+              "paga": 947746.58
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 24983.08,
+              "liquidada": 24983.08,
+              "paga": 19583.08
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 196034853.52,
+              "liquidada": 196034853.52,
+              "paga": 195891745.35
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 58320618.91,
+              "liquidada": 56561726.45,
+              "paga": 48145640.59
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 3130198.26,
+              "liquidada": 3130198.26,
+              "paga": 3130198.26
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 212957.63,
+              "liquidada": 212842.63,
+              "paga": 126625.63
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 22835.16,
+            "liquidada": 25.3,
+            "paga": 25.3
+          },
+          "grupos": [
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 22835.16,
+              "liquidada": 25.3,
+              "paga": 25.3
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 5516114.58,
+            "liquidada": 5291353.7,
+            "paga": 4833832.18
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 786295.52,
+              "liquidada": 786295.52,
+              "paga": 786295.52
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 28557.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 160700.98,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 80475.97,
+              "liquidada": 77704.56,
+              "paga": 69266.76
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 34977.29,
+              "liquidada": 27631.02,
+              "paga": 27631.02
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 480552.64,
+              "liquidada": 480552.64,
+              "paga": 324468.0
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 23279.39,
+              "liquidada": 23279.39,
+              "paga": 23279.39
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 65508.02,
+              "liquidada": 40237.8,
+              "paga": 31560.77
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 3838578.77,
+              "liquidada": 3838578.77,
+              "paga": 3557591.72
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 17189.0,
+              "liquidada": 17074.0,
+              "paga": 13739.0
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 99920962.23,
+            "liquidada": 87504137.72,
+            "paga": 78170101.46
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 447300.0,
+              "liquidada": 437850.0,
+              "paga": 264600.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 11996.0,
+              "liquidada": 11996.0,
+              "paga": 11996.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 116214.4,
+              "liquidada": 83714.4,
+              "paga": 83714.4
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4302710.62,
+              "liquidada": 3731461.63,
+              "paga": 3441534.36
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 15152059.79,
+              "liquidada": 11854444.25,
+              "paga": 11840827.08
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 2044.38,
+              "liquidada": 2044.38,
+              "paga": 2044.38
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 76780943.15,
+              "liquidada": 68274933.17,
+              "paga": 59417691.35
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 3107693.89,
+              "liquidada": 3107693.89,
+              "paga": 3107693.89
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 378450.28,
+            "liquidada": 251826.51,
+            "paga": 188544.85
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 3650.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 13274.27,
+              "liquidada": 4275.0,
+              "paga": 4275.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 939.4,
+              "liquidada": 939.4,
+              "paga": 939.4
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 208950.61,
+              "liquidada": 181601.11,
+              "paga": 147194.45
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 151636.0,
+              "liquidada": 65011.0,
+              "paga": 36136.0
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 1516071.04,
+            "liquidada": 1315423.35,
+            "paga": 1251681.47
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 12472.28,
+              "liquidada": 11576.58,
+              "paga": 11576.58
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 170164.3,
+              "liquidada": 133191.6,
+              "paga": 132357.5
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 49299.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 450.46,
+              "liquidada": 450.46,
+              "paga": 450.46
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1204909.7,
+              "liquidada": 1095929.41,
+              "paga": 1036871.63
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 78775.3,
+              "liquidada": 74275.3,
+              "paga": 70425.3
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 695584.4,
+            "liquidada": 691195.4,
+            "paga": 495327.53
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 76814.42,
+              "liquidada": 72737.42,
+              "paga": 31524.68
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 35989.8,
+              "liquidada": 35677.8,
+              "paga": 35053.8
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 582780.18,
+              "liquidada": 582780.18,
+              "paga": 428749.05
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 112206802.31,
+            "liquidada": 111378940.27,
+            "paga": 111300752.6
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 130.93,
+              "liquidada": 130.93,
+              "paga": 130.93
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1091309.97,
+              "liquidada": 991309.97,
+              "paga": 964778.3
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 67969882.83,
+              "liquidada": 67969882.83,
+              "paga": 67969882.83
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 11480702.77,
+              "liquidada": 10752840.73,
+              "paga": 10701184.73
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 31664775.81,
+              "liquidada": 31664775.81,
+              "paga": 31664775.81
+            }
+          ]
+        }
+      }
+    },
+    "2024": {
+      "ano": 2024,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2024/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2024/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2024/88224.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 21864602.72,
+            "liquidada": 21819346.51,
+            "paga": 21783262.98
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1573816.4,
+              "liquidada": 1573816.4,
+              "paga": 1573816.4
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 2352.3,
+              "liquidada": 2352.3,
+              "paga": 2352.3
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 169028.43,
+              "liquidada": 145289.09,
+              "paga": 144982.31
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 16762.51,
+              "liquidada": 16762.51,
+              "paga": 13882.51
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 16866564.89,
+              "liquidada": 16866564.89,
+              "paga": 16838121.76
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3058114.86,
+              "liquidada": 3036597.99,
+              "paga": 3032144.37
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 177963.33,
+              "liquidada": 177963.33,
+              "paga": 177963.33
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 139342164.36,
+            "liquidada": 135774187.53,
+            "paga": 130398254.28
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 7244541.33,
+              "liquidada": 6683600.2,
+              "paga": 6678165.7
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 79978.0,
+              "liquidada": 71098.0,
+              "paga": 71098.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3701483.78,
+              "liquidada": 3174873.01,
+              "paga": 2639139.36
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 6895.8,
+              "liquidada": 6895.8,
+              "paga": 6895.8
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 152966.53,
+              "liquidada": 148736.75,
+              "paga": 135968.79
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 104230269.24,
+              "liquidada": 104157079.04,
+              "paga": 102132554.28
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 22287901.4,
+              "liquidada": 19974454.45,
+              "paga": 17264209.24
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1023235.39,
+              "liquidada": 1023235.39,
+              "paga": 1023235.39
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 614892.89,
+              "liquidada": 534214.89,
+              "paga": 446987.72
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 16280955.35,
+            "liquidada": 12370887.98,
+            "paga": 11050599.97
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 1501751.62,
+              "liquidada": 1449452.62,
+              "paga": 1358235.12
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 126462.68,
+              "liquidada": 82109.18,
+              "paga": 64660.48
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 2076283.73,
+              "liquidada": 1890998.77,
+              "paga": 1890998.77
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 13812.0,
+              "liquidada": 13792.0,
+              "paga": 13792.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 10344320.6,
+              "liquidada": 7766210.69,
+              "paga": 6554588.88
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 118324.72,
+              "liquidada": 118324.72,
+              "paga": 118324.72
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 2100000.0,
+              "liquidada": 1050000.0,
+              "paga": 1050000.0
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 10602178.28,
+            "liquidada": 9570066.45,
+            "paga": 9043110.56
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 12708.0,
+              "liquidada": 12708.0,
+              "paga": 12708.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 146873.14,
+              "liquidada": 146873.14,
+              "paga": 146873.14
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 527656.48,
+              "liquidada": 204495.72,
+              "paga": 199695.72
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 1068287.02,
+              "liquidada": 737300.36,
+              "paga": 686770.21
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 190.24,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 626832.04,
+              "liquidada": 626832.04,
+              "paga": 626832.04
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3731636.37,
+              "liquidada": 3370885.8,
+              "paga": 2993324.14
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 4334500.22,
+              "liquidada": 4334500.22,
+              "paga": 4246672.22
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 153494.77,
+              "liquidada": 136471.17,
+              "paga": 130235.09
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 106989320.69,
+            "liquidada": 106989320.69,
+            "paga": 106989320.69
+          },
+          "grupos": [
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 106989320.69,
+              "liquidada": 106989320.69,
+              "paga": 106989320.69
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 190450897.71,
+            "liquidada": 180151532.91,
+            "paga": 172727198.44
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 741684.8,
+              "liquidada": 432230.39,
+              "paga": 432230.39
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 6963416.85,
+              "liquidada": 6251976.23,
+              "paga": 5745394.26
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 6386688.13,
+              "liquidada": 5516467.0,
+              "paga": 5023087.45
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1824474.33,
+              "liquidada": 1057979.26,
+              "paga": 1044552.26
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 5237665.32,
+              "liquidada": 3847147.97,
+              "paga": 3804801.03
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 955992.28,
+              "liquidada": 489541.41,
+              "paga": 335385.97
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 1607572.37,
+              "liquidada": 1605571.37,
+              "paga": 1139005.55
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 101743842.0,
+              "liquidada": 101743842.0,
+              "paga": 99350862.23
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 40281210.93,
+              "liquidada": 36482150.01,
+              "paga": 34017888.16
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 21430012.56,
+              "liquidada": 20018396.75,
+              "paga": 19286077.85
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 3278338.14,
+              "liquidada": 2706230.52,
+              "paga": 2547913.29
+            }
+          ]
+        },
+        "11": {
+          "total": {
+            "empenhada": 199.28,
+            "liquidada": 199.28,
+            "paga": 199.28
+          },
+          "grupos": [
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 199.28,
+              "liquidada": 199.28,
+              "paga": 199.28
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 275107636.96,
+            "liquidada": 270381128.14,
+            "paga": 249533156.48
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 13668192.53,
+              "liquidada": 13668192.53,
+              "paga": 13668192.53
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 353581.21,
+              "liquidada": 153243.03,
+              "paga": 146943.03
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 11480284.82,
+              "liquidada": 10922807.26,
+              "paga": 10023041.39
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 6368381.02,
+              "liquidada": 5222981.17,
+              "paga": 4808056.66
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 147864.47,
+              "liquidada": 147864.47,
+              "paga": 144835.47
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 182079429.83,
+              "liquidada": 182079429.83,
+              "paga": 170459686.99
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 58162366.04,
+              "liquidada": 55350552.93,
+              "paga": 47583025.35
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2686984.02,
+              "liquidada": 2686984.02,
+              "paga": 2608966.52
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 160553.02,
+              "liquidada": 149072.9,
+              "paga": 90408.54
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 322648.08,
+            "liquidada": 0.0,
+            "paga": 0.0
+          },
+          "grupos": [
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 322648.08,
+              "liquidada": 0.0,
+              "paga": 0.0
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 6036557.32,
+            "liquidada": 4528084.14,
+            "paga": 4207506.25
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 81523.92,
+              "liquidada": 81523.92,
+              "paga": 81523.92
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 11880.7,
+              "liquidada": 5831.0,
+              "paga": 0.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 2670.62,
+              "liquidada": 2670.62,
+              "paga": 2670.62
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 84245.44,
+              "liquidada": 62771.78,
+              "paga": 55253.23
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 1279785.84,
+              "liquidada": 206414.37,
+              "paga": 175043.37
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 324838.42,
+              "liquidada": 324358.5,
+              "paga": 311782.5
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 60356.74,
+              "liquidada": 60356.74,
+              "paga": 60356.74
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 387064.46,
+              "liquidada": 334576.03,
+              "paga": 330704.43
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 3795721.18,
+              "liquidada": 3442721.18,
+              "paga": 3184921.44
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 8470.0,
+              "liquidada": 6860.0,
+              "paga": 5250.0
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 113850986.43,
+            "liquidada": 86241758.0,
+            "paga": 78900740.52
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1038164.17,
+              "liquidada": 798934.75,
+              "paga": 769484.95
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4504221.16,
+              "liquidada": 3903805.82,
+              "paga": 3729322.52
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 46233311.7,
+              "liquidada": 28089387.64,
+              "paga": 22406780.3
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 444.04,
+              "liquidada": 444.04,
+              "paga": 444.04
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 61374845.36,
+              "liquidada": 52749185.75,
+              "paga": 51294708.71
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 700000.0,
+              "liquidada": 700000.0,
+              "paga": 700000.0
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 1170054.89,
+            "liquidada": 1088635.28,
+            "paga": 1063932.73
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 8320.0,
+              "liquidada": 1050.0,
+              "paga": 1050.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 22541.28,
+              "liquidada": 18392.53,
+              "paga": 18392.53
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 35815.01,
+              "liquidada": 35815.01,
+              "paga": 35815.01
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 180679.65,
+              "liquidada": 161608.79,
+              "paga": 139983.5
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 892550.71,
+              "liquidada": 841620.71,
+              "paga": 841620.71
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 30148.24,
+              "liquidada": 30148.24,
+              "paga": 27070.98
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 1285566.37,
+            "liquidada": 1201427.93,
+            "paga": 1104547.12
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 101400.36,
+              "liquidada": 85018.06,
+              "paga": 72729.81
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 61084.89,
+              "liquidada": 61084.89,
+              "paga": 61084.89
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 617.83,
+              "liquidada": 617.83,
+              "paga": 617.83
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 854485.39,
+              "liquidada": 797276.81,
+              "paga": 734049.37
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 139843.6,
+              "liquidada": 139843.6,
+              "paga": 139843.6
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 128134.3,
+              "liquidada": 117586.74,
+              "paga": 96221.62
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 176668.11,
+            "liquidada": 170498.86,
+            "paga": 162222.62
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 22966.35,
+              "liquidada": 17108.68,
+              "paga": 9455.6
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3701.76,
+              "liquidada": 3390.18,
+              "paga": 2767.02
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 150000.0,
+              "liquidada": 150000.0,
+              "paga": 150000.0
+            }
+          ]
+        },
+        "27": {
+          "total": {
+            "empenhada": 803175.15,
+            "liquidada": 549529.63,
+            "paga": 527937.79
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 453450.5,
+              "liquidada": 441597.42,
+              "paga": 422451.86
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 28529.84,
+              "liquidada": 28529.84,
+              "paga": 26083.56
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 321194.81,
+              "liquidada": 79402.37,
+              "paga": 79402.37
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 64743831.7,
+            "liquidada": 63413433.03,
+            "paga": 61966116.25
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 91562.24,
+              "liquidada": 91562.24,
+              "paga": 91562.24
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1158439.33,
+              "liquidada": 1048481.48,
+              "paga": 1032968.01
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 33723941.53,
+              "liquidada": 33723941.53,
+              "paga": 33723941.53
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 11672652.52,
+              "liquidada": 10872334.14,
+              "paga": 10590611.25
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 18097236.08,
+              "liquidada": 17677113.64,
+              "paga": 16527033.22
+            }
+          ]
+        }
+      }
+    },
+    "2023": {
+      "ano": 2023,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2023/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2023/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2023/88224.csv"
+        },
+        {
+          "nome": "DATC",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2023/55602.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 20657227.09,
+            "liquidada": 20513149.84,
+            "paga": 20495745.36
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1083808.17,
+              "liquidada": 1083808.17,
+              "paga": 1083808.17
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 287048.75,
+              "liquidada": 277663.77,
+              "paga": 277663.77
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 247092.5,
+              "liquidada": 206176.5,
+              "paga": 205936.5
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 32313.55,
+              "liquidada": 29760.83,
+              "paga": 29760.83
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 15846697.32,
+              "liquidada": 15846509.47,
+              "paga": 15846256.69
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2979952.21,
+              "liquidada": 2888916.51,
+              "paga": 2872004.81
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 180314.59,
+              "liquidada": 180314.59,
+              "paga": 180314.59
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 141561905.59,
+            "liquidada": 132247062.53,
+            "paga": 127847027.37
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 5972393.98,
+              "liquidada": 5378393.98,
+              "paga": 5362854.78
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 111470.77,
+              "liquidada": 74620.77,
+              "paga": 68171.52
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3274779.81,
+              "liquidada": 2907594.56,
+              "paga": 2852229.44
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 301697.39,
+              "liquidada": 301697.39,
+              "paga": 301697.39
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 11238656.69,
+              "liquidada": 8474331.14,
+              "paga": 8291446.94
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 97426631.16,
+              "liquidada": 95048914.73,
+              "paga": 94040404.6
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 21951874.97,
+              "liquidada": 18843965.1,
+              "paga": 15790963.97
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 646349.96,
+              "liquidada": 646349.96,
+              "paga": 599349.96
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 638050.86,
+              "liquidada": 571194.9,
+              "paga": 539908.77
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 511314.28,
+            "liquidada": 511314.28,
+            "paga": 112366.86
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 92391.75,
+              "liquidada": 92391.75,
+              "paga": 92391.75
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 413946.04,
+              "liquidada": 413946.04,
+              "paga": 14998.62
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 4976.49,
+              "liquidada": 4976.49,
+              "paga": 4976.49
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 7213365.97,
+            "liquidada": 6467095.04,
+            "paga": 5978576.8
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 18719.2,
+              "liquidada": 18719.2,
+              "paga": 18719.2
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 230665.64,
+              "liquidada": 121824.04,
+              "paga": 121824.04
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 200706.86,
+              "liquidada": 103792.33,
+              "paga": 96470.96
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 1038004.26,
+              "liquidada": 849522.4,
+              "paga": 824061.97
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 7300.0,
+              "liquidada": 7300.0,
+              "paga": 7300.0
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 71886.31,
+              "liquidada": 71886.31,
+              "paga": 71886.31
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2579301.58,
+              "liquidada": 2256225.61,
+              "paga": 1875635.52
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2973480.43,
+              "liquidada": 2966040.0,
+              "paga": 2893640.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 93301.69,
+              "liquidada": 71785.15,
+              "paga": 69038.8
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 100102111.8,
+            "liquidada": 100102111.8,
+            "paga": 99873731.45
+          },
+          "grupos": [
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 2130932.66,
+              "liquidada": 2130932.66,
+              "paga": 1902552.31
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 97952735.37,
+              "liquidada": 97952735.37,
+              "paga": 97952735.37
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 18443.77,
+              "liquidada": 18443.77,
+              "paga": 18443.77
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 188288737.7,
+            "liquidada": 178925783.39,
+            "paga": 173935980.52
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 229540.67,
+              "liquidada": 229540.67,
+              "paga": 229540.67
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 5335797.39,
+              "liquidada": 4765297.39,
+              "paga": 4765297.39
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 10023835.63,
+              "liquidada": 9652934.22,
+              "paga": 9448493.49
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 721638.96,
+              "liquidada": 432777.86,
+              "paga": 432777.86
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4388829.83,
+              "liquidada": 3729422.38,
+              "paga": 3704948.49
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 3037598.57,
+              "liquidada": 2047833.16,
+              "paga": 1964723.52
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 321198.97,
+              "liquidada": 251199.01,
+              "paga": 244240.25
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 98736045.1,
+              "liquidada": 98736045.1,
+              "paga": 96688911.45
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 41158436.82,
+              "liquidada": 36266870.5,
+              "paga": 34840198.1
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 21683011.04,
+              "liquidada": 20317751.98,
+              "paga": 19329699.3
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 2652804.72,
+              "liquidada": 2496111.12,
+              "paga": 2287150.0
+            }
+          ]
+        },
+        "11": {
+          "total": {
+            "empenhada": 73363.5,
+            "liquidada": 73363.5,
+            "paga": 73363.5
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 2487.8,
+              "liquidada": 2487.8,
+              "paga": 2487.8
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 88.1,
+              "liquidada": 88.1,
+              "paga": 88.1
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 68722.6,
+              "liquidada": 68722.6,
+              "paga": 68722.6
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 2065.0,
+              "liquidada": 2065.0,
+              "paga": 2065.0
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 262266075.61,
+            "liquidada": 260125315.01,
+            "paga": 247133503.12
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 3845.76,
+              "liquidada": 3845.76,
+              "paga": 3845.76
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 10617322.85,
+              "liquidada": 10617322.85,
+              "paga": 9589173.11
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1556873.91,
+              "liquidada": 1549548.91,
+              "paga": 1487358.91
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 10724778.0,
+              "liquidada": 10691663.25,
+              "paga": 10573465.67
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 8014999.77,
+              "liquidada": 6136102.32,
+              "paga": 5874241.8
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 200337.26,
+              "liquidada": 191507.1,
+              "paga": 171983.4
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 175591389.6,
+              "liquidada": 175591389.6,
+              "paga": 171000191.21
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 52687689.49,
+              "liquidada": 52475096.25,
+              "paga": 45740609.2
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2706466.16,
+              "liquidada": 2706466.16,
+              "paga": 2552337.85
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 162372.81,
+              "liquidada": 162372.81,
+              "paga": 140296.21
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 712746.79,
+            "liquidada": 183996.08,
+            "paga": 183996.08
+          },
+          "grupos": [
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 712746.79,
+              "liquidada": 183996.08,
+              "paga": 183996.08
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 8684585.49,
+            "liquidada": 2789732.77,
+            "paga": 2759075.81
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 674740.0,
+              "liquidada": 674740.0,
+              "paga": 674740.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 3256.77,
+              "liquidada": 3256.77,
+              "paga": 3256.77
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 44573.86,
+              "liquidada": 39973.86,
+              "paga": 39973.86
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 74346.61,
+              "liquidada": 68862.6,
+              "paga": 66777.85
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 5868864.68,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 316845.02,
+              "liquidada": 316845.02,
+              "paga": 305345.02
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 80352.34,
+              "liquidada": 80352.34,
+              "paga": 80352.34
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 187091.36,
+              "liquidada": 171187.33,
+              "paga": 155200.12
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1415811.06,
+              "liquidada": 1415811.06,
+              "paga": 1415811.06
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 18703.79,
+              "liquidada": 18703.79,
+              "paga": 17618.79
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 115312633.73,
+            "liquidada": 103897108.76,
+            "paga": 96920299.13
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 571901.47,
+              "liquidada": 541259.04,
+              "paga": 541259.04
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 5993410.14,
+              "liquidada": 5062215.8,
+              "paga": 4728338.56
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 11118714.43,
+              "liquidada": 6792086.02,
+              "paga": 6409968.82
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 2226.36,
+              "liquidada": 2069.36,
+              "paga": 2069.36
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 74762223.45,
+              "liquidada": 68635320.66,
+              "paga": 62374505.47
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 22864157.88,
+              "liquidada": 22864157.88,
+              "paga": 22864157.88
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 957306.36,
+            "liquidada": 887211.5,
+            "paga": 833856.02
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 8589.6,
+              "liquidada": 6015.6,
+              "paga": 1276.8
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 11123.0,
+              "liquidada": 11123.0,
+              "paga": 11123.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 31713.7,
+              "liquidada": 31514.0,
+              "paga": 24524.8
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 603.58,
+              "liquidada": 603.58,
+              "paga": 603.58
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 283671.88,
+              "liquidada": 222723.92,
+              "paga": 181096.44
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 606311.8,
+              "liquidada": 606311.8,
+              "paga": 606311.8
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 15292.8,
+              "liquidada": 8919.6,
+              "paga": 8919.6
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 2093036.25,
+            "liquidada": 1346259.16,
+            "paga": 1284735.42
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 3950.0,
+              "liquidada": 3950.0,
+              "paga": 3950.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 136242.81,
+              "liquidada": 116242.81,
+              "paga": 116242.81
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 169031.93,
+              "liquidada": 60065.66,
+              "paga": 60065.66
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 382.32,
+              "liquidada": 382.32,
+              "paga": 382.32
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1417076.55,
+              "liquidada": 808431.13,
+              "paga": 761013.19
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 248000.0,
+              "liquidada": 248000.0,
+              "paga": 248000.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 118352.64,
+              "liquidada": 109187.24,
+              "paga": 95081.44
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 760445.68,
+            "liquidada": 623636.69,
+            "paga": 549038.33
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 618.9,
+              "liquidada": 618.9,
+              "paga": 618.9
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 15171.4,
+              "liquidada": 15171.4,
+              "paga": 15171.4
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 190128.98,
+              "liquidada": 127619.17,
+              "paga": 127619.17
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 304536.4,
+              "liquidada": 230237.22,
+              "paga": 155638.86
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 249990.0,
+              "liquidada": 249990.0,
+              "paga": 249990.0
+            }
+          ]
+        },
+        "26": {
+          "total": {
+            "empenhada": 30884.16,
+            "liquidada": 30884.16,
+            "paga": 30884.16
+          },
+          "grupos": [
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 30539.16,
+              "liquidada": 30539.16,
+              "paga": 30539.16
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 345.0,
+              "liquidada": 345.0,
+              "paga": 345.0
+            }
+          ]
+        },
+        "27": {
+          "total": {
+            "empenhada": 422378.44,
+            "liquidada": 405179.48,
+            "paga": 405179.48
+          },
+          "grupos": [
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 267032.65,
+              "liquidada": 249833.69,
+              "paga": 249833.69
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1387.0,
+              "liquidada": 1387.0,
+              "paga": 1387.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 153958.79,
+              "liquidada": 153958.79,
+              "paga": 153958.79
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 84618593.17,
+            "liquidada": 77186525.06,
+            "paga": 77181245.06
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 362918.28,
+              "liquidada": 110901.83,
+              "paga": 110901.83
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1243573.62,
+              "liquidada": 1143573.62,
+              "paga": 1143573.62
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 62798999.55,
+              "liquidada": 56004669.49,
+              "paga": 56004669.49
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 99359.89,
+              "liquidada": 99029.89,
+              "paga": 93749.89
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 20113741.83,
+              "liquidada": 19828350.23,
+              "paga": 19828350.23
+            }
+          ]
+        }
+      }
+    },
+    "2022": {
+      "ano": 2022,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2022/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2022/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2022/88224.csv"
+        },
+        {
+          "nome": "DATC",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2022/55602.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 18519216.04,
+            "liquidada": 18449007.04,
+            "paga": 18441749.23
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 991699.32,
+              "liquidada": 991699.32,
+              "paga": 991699.32
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 72225.44,
+              "liquidada": 72225.44,
+              "paga": 72225.44
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 188571.09,
+              "liquidada": 165837.74,
+              "paga": 165657.74
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 13929.33,
+              "liquidada": 13929.33,
+              "paga": 13929.33
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 14426076.52,
+              "liquidada": 14426076.52,
+              "paga": 14420709.18
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2664857.3,
+              "liquidada": 2617381.65,
+              "paga": 2615671.18
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 161857.04,
+              "liquidada": 161857.04,
+              "paga": 161857.04
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 140709086.15,
+            "liquidada": 133641284.28,
+            "paga": 127794527.35
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 5510285.83,
+              "liquidada": 5247533.61,
+              "paga": 5218368.02
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 7655.0,
+              "liquidada": 7655.0,
+              "paga": 1440.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 4021402.42,
+              "liquidada": 4016589.46,
+              "paga": 857889.46
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 5718201.72,
+              "liquidada": 4501094.67,
+              "paga": 4468895.92
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 1235554.16,
+              "liquidada": 1220757.84,
+              "paga": 1220757.84
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 7488944.47,
+              "liquidada": 7274566.99,
+              "paga": 7258985.29
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 91612426.77,
+              "liquidada": 91414295.56,
+              "paga": 90737896.11
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 23645581.28,
+              "liquidada": 18747812.03,
+              "paga": 16899125.69
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1024971.86,
+              "liquidada": 825971.86,
+              "paga": 773471.86
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 444062.64,
+              "liquidada": 385007.26,
+              "paga": 357697.16
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 74880.45,
+            "liquidada": 26291.55,
+            "paga": 25605.58
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 4541.79,
+              "liquidada": 4541.79,
+              "paga": 4541.79
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 25495.68,
+              "liquidada": 11129.68,
+              "paga": 10443.78
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 44842.98,
+              "liquidada": 10620.08,
+              "paga": 10620.01
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 6800366.74,
+            "liquidada": 6366066.7,
+            "paga": 5895257.23
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 5413.6,
+              "liquidada": 5413.6,
+              "paga": 606.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 190897.0,
+              "liquidada": 190897.0,
+              "paga": 116217.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 126005.6,
+              "liquidada": 116620.46,
+              "paga": 108101.78
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 813567.54,
+              "liquidada": 689005.41,
+              "paga": 623664.55
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 137.1,
+              "liquidada": 137.1,
+              "paga": 137.1
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 74675.36,
+              "liquidada": 74675.36,
+              "paga": 74675.36
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2286107.7,
+              "liquidada": 1992643.86,
+              "paga": 1768462.81
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 3221165.39,
+              "liquidada": 3221165.39,
+              "paga": 3141566.96
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 82397.45,
+              "liquidada": 75508.52,
+              "paga": 61825.67
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 85325395.5,
+            "liquidada": 85325395.5,
+            "paga": 85132466.89
+          },
+          "grupos": [
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 85305652.41,
+              "liquidada": 85305652.41,
+              "paga": 85112723.8
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 19743.09,
+              "liquidada": 19743.09,
+              "paga": 19743.09
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 176503508.87,
+            "liquidada": 165416714.68,
+            "paga": 161690371.39
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 488775.65,
+              "liquidada": 488775.65,
+              "paga": 480156.44
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4748895.37,
+              "liquidada": 4372358.01,
+              "paga": 4372358.01
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 7783082.4,
+              "liquidada": 7111964.1,
+              "paga": 6748998.34
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1870895.74,
+              "liquidada": 1071267.52,
+              "paga": 993857.06
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 5095854.69,
+              "liquidada": 3939524.34,
+              "paga": 3377162.56
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 1503296.02,
+              "liquidada": 416655.65,
+              "paga": 272779.92
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 1239974.32,
+              "liquidada": 1233414.32,
+              "paga": 1228374.32
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 87997685.1,
+              "liquidada": 87997685.1,
+              "paga": 87491519.47
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 61941218.46,
+              "liquidada": 55391173.51,
+              "paga": 53396848.61
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2500000.0,
+              "liquidada": 2500000.0,
+              "paga": 2500000.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 1333831.12,
+              "liquidada": 893896.48,
+              "paga": 828316.66
+            }
+          ]
+        },
+        "11": {
+          "total": {
+            "empenhada": 20851.04,
+            "liquidada": 20851.04,
+            "paga": 20851.04
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 18711.04,
+              "liquidada": 18711.04,
+              "paga": 18711.04
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 2140.0,
+              "liquidada": 2140.0,
+              "paga": 2140.0
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 216013500.76,
+            "liquidada": 200710564.59,
+            "paga": 195656165.62
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 182785.96,
+              "liquidada": 182785.96,
+              "paga": 182785.96
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 9080763.74,
+              "liquidada": 9065719.74,
+              "paga": 8394039.74
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 3846100.74,
+              "liquidada": 2296300.43,
+              "paga": 1994914.06
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 8918257.97,
+              "liquidada": 7384649.68,
+              "paga": 6638629.88
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 4552447.37,
+              "liquidada": 1665910.64,
+              "paga": 1665910.64
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 25030.54,
+              "liquidada": 21203.93,
+              "paga": 10855.64
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 137164585.37,
+              "liquidada": 134177857.71,
+              "paga": 134085717.37
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 51145387.93,
+              "liquidada": 44872615.36,
+              "paga": 41738100.59
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1043183.0,
+              "liquidada": 991783.0,
+              "paga": 927795.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 54958.14,
+              "liquidada": 51738.14,
+              "paga": 17416.74
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 6678.85,
+            "liquidada": 3818.85,
+            "paga": 3818.85
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 3779.8,
+              "liquidada": 3779.8,
+              "paga": 3779.8
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 39.05,
+              "liquidada": 39.05,
+              "paga": 39.05
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2860.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 3100864.53,
+            "liquidada": 1615305.42,
+            "paga": 1457171.52
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 108800.0,
+              "liquidada": 108800.0,
+              "paga": 108800.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 34011.0,
+              "liquidada": 12238.26,
+              "paga": 2959.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 17164.2,
+              "liquidada": 17164.2,
+              "paga": 17164.2
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 82573.57,
+              "liquidada": 61361.56,
+              "paga": 51029.3
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 1197642.51,
+              "liquidada": 41587.92,
+              "paga": 41587.92
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 102006.92,
+              "liquidada": 102006.92,
+              "paga": 45830.54
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 71512.72,
+              "liquidada": 71512.72,
+              "paga": 71512.72
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 399300.5,
+              "liquidada": 360668.14,
+              "paga": 283322.14
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1063737.8,
+              "liquidada": 815850.39,
+              "paga": 810850.39
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 24115.31,
+              "liquidada": 24115.31,
+              "paga": 24115.31
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 115224301.63,
+            "liquidada": 96114976.88,
+            "paga": 91757883.56
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 306999.4,
+              "liquidada": 143076.5,
+              "paga": 63536.5
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 8589281.02,
+              "liquidada": 7344899.77,
+              "paga": 6964226.49
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 15909948.58,
+              "liquidada": 5375500.61,
+              "paga": 5226736.17
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 2802.94,
+              "liquidada": 2712.94,
+              "paga": 2712.94
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 59735173.08,
+              "liquidada": 52623154.7,
+              "paga": 48896824.8
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 30680096.61,
+              "liquidada": 30625632.36,
+              "paga": 30603846.66
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 383530.62,
+            "liquidada": 183939.39,
+            "paga": 154057.93
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 3535.25,
+              "liquidada": 3535.25,
+              "paga": 0.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 33312.0,
+              "liquidada": 33312.0,
+              "paga": 33312.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 23367.73,
+              "liquidada": 23367.73,
+              "paga": 15717.63
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 88.78,
+              "liquidada": 88.78,
+              "paga": 88.78
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 34135.18,
+              "liquidada": 22583.95,
+              "paga": 3887.84
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 289091.68,
+              "liquidada": 101051.68,
+              "paga": 101051.68
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 2451058.81,
+            "liquidada": 1897665.33,
+            "paga": 1799652.83
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 15605.0,
+              "liquidada": 15605.0,
+              "paga": 15605.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 250511.0,
+              "liquidada": 100511.0,
+              "paga": 68811.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 111349.43,
+              "liquidada": 100541.15,
+              "paga": 78862.07
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 322825.13,
+              "liquidada": 61762.97,
+              "paga": 61762.97
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 304014.07,
+              "liquidada": 304014.07,
+              "paga": 304014.07
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 939527.4,
+              "liquidada": 813374.41,
+              "paga": 784822.56
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 420050.0,
+              "liquidada": 420050.0,
+              "paga": 420050.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 87176.78,
+              "liquidada": 81806.73,
+              "paga": 65725.16
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 183878.24,
+            "liquidada": 146995.73,
+            "paga": 145004.84
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 720.0,
+              "liquidada": 720.0,
+              "paga": 720.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 249.99,
+              "liquidada": 249.99,
+              "paga": 0.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 24986.38,
+              "liquidada": 12262.58,
+              "paga": 11056.08
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 7050.0,
+              "liquidada": 7050.0,
+              "paga": 7050.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 92525.42,
+              "liquidada": 71008.16,
+              "paga": 70473.76
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 58346.45,
+              "liquidada": 55705.0,
+              "paga": 55705.0
+            }
+          ]
+        },
+        "26": {
+          "total": {
+            "empenhada": 2290972.26,
+            "liquidada": 2286672.26,
+            "paga": 2189092.61
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 1194659.41,
+              "liquidada": 1192009.41,
+              "paga": 1127564.82
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1054667.85,
+              "liquidada": 1053017.85,
+              "paga": 1020582.79
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 41645.0,
+              "liquidada": 41645.0,
+              "paga": 40945.0
+            }
+          ]
+        },
+        "27": {
+          "total": {
+            "empenhada": 3587241.16,
+            "liquidada": 2531797.47,
+            "paga": 1986058.98
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 50811.99,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 23660.08,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 3510669.09,
+              "liquidada": 2529697.47,
+              "paga": 1983958.98
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 2100.0,
+              "liquidada": 2100.0,
+              "paga": 2100.0
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 67566177.71,
+            "liquidada": 67461177.7,
+            "paga": 67050187.4
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1233903.88,
+              "liquidada": 1128903.87,
+              "paga": 1128903.87
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 50356854.9,
+              "liquidada": 50356854.9,
+              "paga": 50356854.9
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 135276.49,
+              "liquidada": 135276.49,
+              "paga": 120190.07
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 15793245.79,
+              "liquidada": 15793245.79,
+              "paga": 15397341.91
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 46896.65,
+              "liquidada": 46896.65,
+              "paga": 46896.65
+            }
+          ]
+        }
+      }
+    },
+    "2021": {
+      "ano": 2021,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2021/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2021/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2021/88224.csv"
+        },
+        {
+          "nome": "DATC",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2021/55602.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 17136531.66,
+            "liquidada": 17093976.51,
+            "paga": 17056562.13
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 663398.07,
+              "liquidada": 663398.07,
+              "paga": 663398.07
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 96657.58,
+              "liquidada": 85530.82,
+              "paga": 85530.82
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 227221.8,
+              "liquidada": 210011.26,
+              "paga": 206652.53
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 14972.0,
+              "liquidada": 14972.0,
+              "paga": 14972.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 151318.46,
+              "liquidada": 151291.41,
+              "paga": 151291.41
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 13593809.72,
+              "liquidada": 13593809.72,
+              "paga": 13579076.46
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2298201.4,
+              "liquidada": 2284010.6,
+              "paga": 2264688.21
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 90952.63,
+              "liquidada": 90952.63,
+              "paga": 90952.63
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 119407296.22,
+            "liquidada": 114478665.79,
+            "paga": 110830320.92
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4586321.21,
+              "liquidada": 4198325.84,
+              "paga": 4186937.11
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 186847.35,
+              "liquidada": 143653.99,
+              "paga": 126337.21
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3727525.01,
+              "liquidada": 3191899.69,
+              "paga": 2754400.91
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 196560.38,
+              "liquidada": 141738.86,
+              "paga": 141738.86
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 10171290.76,
+              "liquidada": 10167767.06,
+              "paga": 9419135.44
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 82627257.05,
+              "liquidada": 81154993.77,
+              "paga": 80615185.6
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 17484817.47,
+              "liquidada": 15171287.09,
+              "paga": 13314421.03
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 255550.09,
+              "liquidada": 147550.09,
+              "paga": 142262.74
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 171126.9,
+              "liquidada": 161449.4,
+              "paga": 129902.02
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 27951.0,
+            "liquidada": 27512.0,
+            "paga": 27512.0
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1852.0,
+              "liquidada": 1852.0,
+              "paga": 1852.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4939.0,
+              "liquidada": 4800.0,
+              "paga": 4800.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1160.0,
+              "liquidada": 860.0,
+              "paga": 860.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 20000.0,
+              "liquidada": 20000.0,
+              "paga": 20000.0
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 5652838.73,
+            "liquidada": 5171652.9,
+            "paga": 4653649.79
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 49830.0,
+              "liquidada": 49830.0,
+              "paga": 49500.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 84226.82,
+              "liquidada": 71779.0,
+              "paga": 40132.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 83166.83,
+              "liquidada": 59260.13,
+              "paga": 47937.33
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 630643.42,
+              "liquidada": 461472.33,
+              "paga": 340013.9
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 370.61,
+              "liquidada": 370.61,
+              "paga": 119.81
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 60499.8,
+              "liquidada": 60499.8,
+              "paga": 60499.8
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2408604.84,
+              "liquidada": 2138860.62,
+              "paga": 1811782.54
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2273192.15,
+              "liquidada": 2273192.15,
+              "paga": 2253192.15
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 62304.26,
+              "liquidada": 56388.26,
+              "paga": 50472.26
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 82269506.04,
+            "liquidada": 82269506.04,
+            "paga": 82105437.4
+          },
+          "grupos": [
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 82269506.04,
+              "liquidada": 82269506.04,
+              "paga": 82105437.4
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 146583452.19,
+            "liquidada": 137357543.33,
+            "paga": 135017048.44
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 400876.64,
+              "liquidada": 355877.34,
+              "paga": 354449.34
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4322032.84,
+              "liquidada": 3930305.18,
+              "paga": 3930305.18
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 4949400.48,
+              "liquidada": 4515865.31,
+              "paga": 3755022.79
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1585580.52,
+              "liquidada": 1316138.28,
+              "paga": 1140904.38
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3972868.92,
+              "liquidada": 3116086.25,
+              "paga": 2998682.66
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 922695.25,
+              "liquidada": 25514.78,
+              "paga": 25514.78
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 334232.0,
+              "liquidada": 333932.0,
+              "paga": 333871.6
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 83136101.36,
+              "liquidada": 82892966.2,
+              "paga": 82545120.02
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 46447016.89,
+              "liquidada": 40458863.76,
+              "paga": 39574289.46
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 53882.49,
+              "liquidada": 53882.49,
+              "paga": 53882.49
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 458764.8,
+              "liquidada": 358111.74,
+              "paga": 305005.74
+            }
+          ]
+        },
+        "11": {
+          "total": {
+            "empenhada": 134913.05,
+            "liquidada": 134913.05,
+            "paga": 134913.05
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 37977.2,
+              "liquidada": 37977.2,
+              "paga": 37977.2
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 92733.3,
+              "liquidada": 92733.3,
+              "paga": 92733.3
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 4202.55,
+              "liquidada": 4202.55,
+              "paga": 4202.55
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 209972594.73,
+            "liquidada": 183081660.4,
+            "paga": 164793771.97
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 8251417.7,
+              "liquidada": 8234137.7,
+              "paga": 8231043.5
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 7978059.01,
+              "liquidada": 1047035.37,
+              "paga": 678957.77
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 8083446.78,
+              "liquidada": 4947501.27,
+              "paga": 3916584.64
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 6292390.58,
+              "liquidada": 2340897.08,
+              "paga": 2340897.08
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 42966.97,
+              "liquidada": 41020.87,
+              "paga": 32880.05
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 147219086.03,
+              "liquidada": 139836131.6,
+              "paga": 125741909.2
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 31470739.66,
+              "liquidada": 26000448.51,
+              "paga": 23217506.73
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 631118.0,
+              "liquidada": 631118.0,
+              "paga": 631118.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 3370.0,
+              "liquidada": 3370.0,
+              "paga": 2875.0
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 239823.61,
+            "liquidada": 226742.86,
+            "paga": 185374.15
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 16830.0,
+              "liquidada": 16830.0,
+              "paga": 16830.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 795.0,
+              "liquidada": 795.0,
+              "paga": 795.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 12411.58,
+              "liquidada": 12411.58,
+              "paga": 11000.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 70987.03,
+              "liquidada": 66906.28,
+              "paga": 43949.15
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 138800.0,
+              "liquidada": 129800.0,
+              "paga": 112800.0
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 2809881.75,
+            "liquidada": 1999160.78,
+            "paga": 1976581.81
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 18934.0,
+              "liquidada": 17296.0,
+              "paga": 17296.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 54624.0,
+              "liquidada": 42752.15,
+              "paga": 40611.91
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 680773.14,
+              "liquidada": 37969.18,
+              "paga": 37969.18
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 687640.22,
+              "liquidada": 548225.79,
+              "paga": 527787.06
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1367910.39,
+              "liquidada": 1352917.66,
+              "paga": 1352917.66
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 59933789.55,
+            "liquidada": 49380571.72,
+            "paga": 44332436.38
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 135774.33,
+              "liquidada": 135774.33,
+              "paga": 118774.33
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3402332.82,
+              "liquidada": 2970514.36,
+              "paga": 2430293.8
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 9381808.89,
+              "liquidada": 3914400.65,
+              "paga": 3867670.21
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 3004.58,
+              "liquidada": 3004.58,
+              "paga": 3004.58
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 47007978.2,
+              "liquidada": 42353987.07,
+              "paga": 37909802.73
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2890.73,
+              "liquidada": 2890.73,
+              "paga": 2890.73
+            }
+          ]
+        },
+        "16": {
+          "total": {
+            "empenhada": 12674.59,
+            "liquidada": 0.0,
+            "paga": 0.0
+          },
+          "grupos": [
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 12674.59,
+              "liquidada": 0.0,
+              "paga": 0.0
+            }
+          ]
+        },
+        "17": {
+          "total": {
+            "empenhada": 2575644.91,
+            "liquidada": 1779548.41,
+            "paga": 1749647.5
+          },
+          "grupos": [
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 2267745.46,
+              "liquidada": 1589473.64,
+              "paga": 1563440.67
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 307899.45,
+              "liquidada": 190074.77,
+              "paga": 186206.83
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 108098.28,
+            "liquidada": 103027.9,
+            "paga": 95922.3
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 14898.0,
+              "liquidada": 14898.0,
+              "paga": 14898.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 83631.34,
+              "liquidada": 79692.46,
+              "paga": 72779.86
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 841.53,
+              "liquidada": 841.53,
+              "paga": 841.53
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 8267.1,
+              "liquidada": 7135.6,
+              "paga": 6942.6
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 460.31,
+              "liquidada": 460.31,
+              "paga": 460.31
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 930597.11,
+            "liquidada": 740114.08,
+            "paga": 670883.86
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 43628.93,
+              "liquidada": 38144.13,
+              "paga": 29252.13
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 62640.92,
+              "liquidada": 59241.06,
+              "paga": 57134.43
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 307.41,
+              "liquidada": 307.41,
+              "paga": 307.41
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 777019.85,
+              "liquidada": 604796.48,
+              "paga": 550739.89
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 47000.0,
+              "liquidada": 37625.0,
+              "paga": 33450.0
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 872844.13,
+            "liquidada": 865155.85,
+            "paga": 663958.2
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 5940.4,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 54920.52,
+              "liquidada": 53172.64,
+              "paga": 1920.99
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 414.53,
+              "liquidada": 414.53,
+              "paga": 414.53
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 720736.0,
+              "liquidada": 720736.0,
+              "paga": 570790.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 90832.68,
+              "liquidada": 90832.68,
+              "paga": 90832.68
+            }
+          ]
+        },
+        "26": {
+          "total": {
+            "empenhada": 1753622.02,
+            "liquidada": 1753622.02,
+            "paga": 1729197.28
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 878459.12,
+              "liquidada": 878459.12,
+              "paga": 857137.65
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 834057.9,
+              "liquidada": 834057.9,
+              "paga": 831514.63
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 41105.0,
+              "liquidada": 41105.0,
+              "paga": 40545.0
+            }
+          ]
+        },
+        "27": {
+          "total": {
+            "empenhada": 2225762.34,
+            "liquidada": 184265.47,
+            "paga": 179265.47
+          },
+          "grupos": [
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 2177380.05,
+              "liquidada": 135883.18,
+              "paga": 135883.18
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 4780.0,
+              "liquidada": 4780.0,
+              "paga": 4780.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 43602.29,
+              "liquidada": 43602.29,
+              "paga": 38602.29
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 61048792.8,
+            "liquidada": 60922059.44,
+            "paga": 60906734.83
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1218283.54,
+              "liquidada": 1117758.01,
+              "paga": 1114901.51
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 46042568.34,
+              "liquidada": 46042326.98,
+              "paga": 46040998.17
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 149694.24,
+              "liquidada": 144846.24,
+              "paga": 144846.24
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 13614423.57,
+              "liquidada": 13593305.1,
+              "paga": 13582165.8
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 23823.11,
+              "liquidada": 23823.11,
+              "paga": 23823.11
+            }
+          ]
+        }
+      }
+    },
+    "2020": {
+      "ano": 2020,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2020/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2020/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2020/88224.csv"
+        },
+        {
+          "nome": "DATC",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2020/55602.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 18373421.15,
+            "liquidada": 18120274.67,
+            "paga": 17874690.81
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 794518.37,
+              "liquidada": 794518.37,
+              "paga": 794518.37
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 174878.84,
+              "liquidada": 90451.71,
+              "paga": 90451.71
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 168544.59,
+              "liquidada": 150681.59,
+              "paga": 148146.31
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 62243.86,
+              "liquidada": 30044.55,
+              "paga": 30044.55
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 142729.55,
+              "liquidada": 137357.28,
+              "paga": 130855.62
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 14645736.42,
+              "liquidada": 14643640.81,
+              "paga": 14478215.66
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2370678.54,
+              "liquidada": 2259614.38,
+              "paga": 2188492.61
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 14090.98,
+              "liquidada": 13965.98,
+              "paga": 13965.98
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 129488028.79,
+            "liquidada": 122668178.0,
+            "paga": 117845658.33
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 12443.0,
+              "liquidada": 12348.0,
+              "paga": 0.0
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4716099.21,
+              "liquidada": 4384499.21,
+              "paga": 4384499.21
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 3048259.82,
+              "liquidada": 2856095.82,
+              "paga": 2856095.82
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3781831.73,
+              "liquidada": 3168674.95,
+              "paga": 3150885.86
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 436525.94,
+              "liquidada": 39041.98,
+              "paga": 39041.98
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 9605966.65,
+              "liquidada": 9354055.51,
+              "paga": 7339065.55
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 86421382.7,
+              "liquidada": 86198708.94,
+              "paga": 85592086.19
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 21041022.04,
+              "liquidada": 16230937.49,
+              "paga": 14398226.78
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 331724.16,
+              "liquidada": 331724.16,
+              "paga": 0.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 92773.54,
+              "liquidada": 92091.94,
+              "paga": 85756.94
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 50523.0,
+            "liquidada": 44467.0,
+            "paga": 44467.0
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 15522.0,
+              "liquidada": 15522.0,
+              "paga": 15522.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 35001.0,
+              "liquidada": 28945.0,
+              "paga": 28945.0
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 8304957.93,
+            "liquidada": 7575481.54,
+            "paga": 6834204.84
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 741.3,
+              "liquidada": 741.3,
+              "paga": 741.3
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 20900.0,
+              "liquidada": 16720.0,
+              "paga": 12540.0
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 486319.4,
+              "liquidada": 466699.4,
+              "paga": 392644.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 25832.98,
+              "liquidada": 19429.79,
+              "paga": 18922.67
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 1302454.92,
+              "liquidada": 1129495.77,
+              "paga": 1128017.52
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 18888.52,
+              "liquidada": 18888.52,
+              "paga": 18888.52
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 10746.4,
+              "liquidada": 10506.6,
+              "paga": 9787.2
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 783243.9,
+              "liquidada": 783243.9,
+              "paga": 783243.9
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3460247.31,
+              "liquidada": 2956415.98,
+              "paga": 2465569.45
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2166663.19,
+              "liquidada": 2159880.0,
+              "paga": 1990390.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 28920.01,
+              "liquidada": 13460.28,
+              "paga": 13460.28
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 79746035.73,
+            "liquidada": 79746035.73,
+            "paga": 79562892.48
+          },
+          "grupos": [
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 79746035.73,
+              "liquidada": 79746035.73,
+              "paga": 79562892.48
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 137850273.47,
+            "liquidada": 127973533.44,
+            "paga": 124134453.69
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 781684.48,
+              "liquidada": 36291.29,
+              "paga": 36291.29
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4368128.9,
+              "liquidada": 3996536.94,
+              "paga": 3996536.94
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 7127759.53,
+              "liquidada": 5382559.15,
+              "paga": 4944898.18
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1073851.8,
+              "liquidada": 801768.3,
+              "paga": 753988.1
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4927824.73,
+              "liquidada": 3275594.15,
+              "paga": 2990634.72
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 3912637.03,
+              "liquidada": 3300734.71,
+              "paga": 3300734.71
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 295011.93,
+              "liquidada": 268106.79,
+              "paga": 268106.79
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 85370484.54,
+              "liquidada": 85230118.59,
+              "paga": 83331378.89
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 29556668.57,
+              "liquidada": 25259941.86,
+              "paga": 24095752.41
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 71521.1,
+              "liquidada": 71521.1,
+              "paga": 71521.1
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 364700.86,
+              "liquidada": 350360.56,
+              "paga": 344610.56
+            }
+          ]
+        },
+        "11": {
+          "total": {
+            "empenhada": 58848.28,
+            "liquidada": 58848.28,
+            "paga": 58848.28
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 37028.16,
+              "liquidada": 37028.16,
+              "paga": 37028.16
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 18500.0,
+              "liquidada": 18500.0,
+              "paga": 18500.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3320.12,
+              "liquidada": 3320.12,
+              "paga": 3320.12
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 178524845.3,
+            "liquidada": 172429787.38,
+            "paga": 167266757.75
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 4443.92,
+              "liquidada": 4443.92,
+              "paga": 4443.92
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 7596562.85,
+              "liquidada": 7596562.85,
+              "paga": 7578575.87
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1124654.61,
+              "liquidada": 954925.1,
+              "paga": 951240.89
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3894811.77,
+              "liquidada": 3485832.78,
+              "paga": 3425426.73
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 5803808.54,
+              "liquidada": 757198.29,
+              "paga": 757198.29
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 31337.99,
+              "liquidada": 30873.99,
+              "paga": 20639.57
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 129913333.67,
+              "liquidada": 129913333.67,
+              "paga": 129830523.94
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 28733346.06,
+              "liquidada": 28264070.89,
+              "paga": 23446442.15
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1422545.89,
+              "liquidada": 1422545.89,
+              "paga": 1252266.39
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 2967351.27,
+            "liquidada": 1965804.0,
+            "paga": 1415712.61
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 246245.04,
+              "liquidada": 246245.04,
+              "paga": 168751.26
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 480.0,
+              "liquidada": 480.0,
+              "paga": 480.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 883110.67,
+              "liquidada": 883004.67,
+              "paga": 510111.15
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1370763.31,
+              "liquidada": 369322.04,
+              "paga": 369253.16
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 466752.25,
+              "liquidada": 466752.25,
+              "paga": 367117.04
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 1303842.8,
+            "liquidada": 1096953.27,
+            "paga": 840140.87
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 20296.62,
+              "liquidada": 20296.62,
+              "paga": 20296.62
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 98.73,
+              "liquidada": 98.73,
+              "paga": 98.73
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 18385.48,
+              "liquidada": 15963.31,
+              "paga": 15963.31
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 585025.94,
+              "liquidada": 398738.74,
+              "paga": 376461.19
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 4999.0,
+              "liquidada": 4999.0,
+              "paga": 4999.0
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 34243.28,
+              "liquidada": 34243.28,
+              "paga": 34243.28
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 339391.64,
+              "liquidada": 321211.48,
+              "paga": 293103.74
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 300827.11,
+              "liquidada": 300827.11,
+              "paga": 94400.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 575.0,
+              "liquidada": 575.0,
+              "paga": 575.0
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 70038882.38,
+            "liquidada": 52727440.13,
+            "paga": 47594127.06
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 126843.38,
+              "liquidada": 126327.58,
+              "paga": 126327.58
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 2770238.09,
+              "liquidada": 2231043.69,
+              "paga": 2042031.87
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 19045912.39,
+              "liquidada": 6736584.59,
+              "paga": 5856534.46
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 3530.37,
+              "liquidada": 3530.37,
+              "paga": 3530.37
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 46138098.44,
+              "liquidada": 41675694.19,
+              "paga": 37611443.07
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1954259.71,
+              "liquidada": 1954259.71,
+              "paga": 1954259.71
+            }
+          ]
+        },
+        "16": {
+          "total": {
+            "empenhada": 569630.21,
+            "liquidada": 60000.0,
+            "paga": 13367.2
+          },
+          "grupos": [
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 44395.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 10000.0,
+              "liquidada": 10000.0,
+              "paga": 0.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 515235.21,
+              "liquidada": 50000.0,
+              "paga": 13367.2
+            }
+          ]
+        },
+        "17": {
+          "total": {
+            "empenhada": 15134359.32,
+            "liquidada": 12963780.9,
+            "paga": 12481843.96
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 325640.64,
+              "liquidada": 320632.0,
+              "paga": 254132.0
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 3701305.73,
+              "liquidada": 1853364.68,
+              "paga": 1438070.24
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 3495933.98,
+              "liquidada": 3178305.25,
+              "paga": 3178162.75
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 7611478.97,
+              "liquidada": 7611478.97,
+              "paga": 7611478.97
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 624655.09,
+            "liquidada": 590708.39,
+            "paga": 589111.39
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 25617.89,
+              "liquidada": 24499.33,
+              "paga": 24499.33
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 1300.0,
+              "liquidada": 1300.0,
+              "paga": 1300.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 224848.95,
+              "liquidada": 192020.81,
+              "paga": 190423.81
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 372888.25,
+              "liquidada": 372888.25,
+              "paga": 372888.25
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 781590.99,
+            "liquidada": 732327.37,
+            "paga": 705954.64
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 2987.0,
+              "liquidada": 2987.0,
+              "paga": 2987.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 43441.84,
+              "liquidada": 43413.7,
+              "paga": 43322.7
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 1868.0,
+              "liquidada": 1868.0,
+              "paga": 1868.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 686769.15,
+              "liquidada": 641483.67,
+              "paga": 618526.94
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 4900.0,
+              "liquidada": 4900.0,
+              "paga": 4900.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 41625.0,
+              "liquidada": 37675.0,
+              "paga": 34350.0
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 1250777.58,
+            "liquidada": 1244617.58,
+            "paga": 1165417.58
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 2976.0,
+              "liquidada": 2976.0,
+              "paga": 2976.0
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 10188.87,
+              "liquidada": 10188.87,
+              "paga": 10188.87
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 6160.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 989781.0,
+              "liquidada": 989781.0,
+              "paga": 910581.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 241671.71,
+              "liquidada": 241671.71,
+              "paga": 241671.71
+            }
+          ]
+        },
+        "26": {
+          "total": {
+            "empenhada": 2093467.77,
+            "liquidada": 2035440.33,
+            "paga": 1974543.03
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 916873.23,
+              "liquidada": 886405.79,
+              "paga": 836920.97
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1125894.54,
+              "liquidada": 1098334.54,
+              "paga": 1086922.06
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 50700.0,
+              "liquidada": 50700.0,
+              "paga": 50700.0
+            }
+          ]
+        },
+        "27": {
+          "total": {
+            "empenhada": 1209845.27,
+            "liquidada": 683291.23,
+            "paga": 513883.33
+          },
+          "grupos": [
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 1059455.27,
+              "liquidada": 532901.23,
+              "paga": 363493.33
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 16390.0,
+              "liquidada": 16390.0,
+              "paga": 16390.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 134000.0,
+              "liquidada": 134000.0,
+              "paga": 134000.0
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 38570953.54,
+            "liquidada": 38469559.69,
+            "paga": 38469391.44
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1328287.7,
+              "liquidada": 1226893.85,
+              "paga": 1226893.85
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 25248397.53,
+              "liquidada": 25248397.53,
+              "paga": 25248229.28
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 167838.74,
+              "liquidada": 167838.74,
+              "paga": 167838.74
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 11815456.37,
+              "liquidada": 11815456.37,
+              "paga": 11815456.37
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 10973.2,
+              "liquidada": 10973.2,
+              "paga": 10973.2
+            }
+          ]
+        }
+      }
+    },
+    "2019": {
+      "ano": 2019,
+      "mes": 12,
+      "fonte": "TCE-RS / SIAPC",
+      "fontes": [
+        {
+          "nome": "Prefeitura",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2019/55600.csv"
+        },
+        {
+          "nome": "Câmara Municipal",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2019/55601.csv"
+        },
+        {
+          "nome": "PREVIRG",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2019/88224.csv"
+        },
+        {
+          "nome": "DATC",
+          "url": "https://dados.tce.rs.gov.br/dados/municipal/balancete-despesa/2019/55602.csv"
+        }
+      ],
+      "coletado_em": "2026-12-31T13:19:44+00:00",
+      "funcoes": {
+        "01": {
+          "total": {
+            "empenhada": 19123334.54,
+            "liquidada": 18676488.48,
+            "paga": 18567519.57
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 784520.25,
+              "liquidada": 784520.25,
+              "paga": 784520.25
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 59365.37,
+              "liquidada": 59365.37,
+              "paga": 59365.37
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 261899.52,
+              "liquidada": 254870.38,
+              "paga": 247981.8
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 323598.51,
+              "liquidada": 142823.94,
+              "paga": 142823.94
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 165988.89,
+              "liquidada": 153044.65,
+              "paga": 148384.54
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 14756802.71,
+              "liquidada": 14593057.72,
+              "paga": 14593057.72
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2681641.15,
+              "liquidada": 2599288.03,
+              "paga": 2501867.81
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 89518.14,
+              "liquidada": 89518.14,
+              "paga": 89518.14
+            }
+          ]
+        },
+        "04": {
+          "total": {
+            "empenhada": 118523726.34,
+            "liquidada": 116464008.77,
+            "paga": 114790363.32
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 12277.62,
+              "liquidada": 12277.62,
+              "paga": 12277.62
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4405047.62,
+              "liquidada": 4405047.62,
+              "paga": 4035620.96
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1066537.11,
+              "liquidada": 1057166.89,
+              "paga": 1027787.74
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3402738.09,
+              "liquidada": 3038788.12,
+              "paga": 2990310.91
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 11498.82,
+              "liquidada": 11498.82,
+              "paga": 11498.82
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 7528161.13,
+              "liquidada": 7421006.82,
+              "paga": 7319323.93
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 81801917.61,
+              "liquidada": 81711384.38,
+              "paga": 81165977.1
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 19169524.0,
+              "liquidada": 17682599.34,
+              "paga": 17110168.28
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 883936.77,
+              "liquidada": 883936.77,
+              "paga": 883936.77
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 242087.57,
+              "liquidada": 240302.39,
+              "paga": 233461.19
+            }
+          ]
+        },
+        "06": {
+          "total": {
+            "empenhada": 333649.1,
+            "liquidada": 333649.1,
+            "paga": 333649.1
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 3704.6,
+              "liquidada": 3704.6,
+              "paga": 3704.6
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 4944.5,
+              "liquidada": 4944.5,
+              "paga": 4944.5
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 325000.0,
+              "liquidada": 325000.0,
+              "paga": 325000.0
+            }
+          ]
+        },
+        "08": {
+          "total": {
+            "empenhada": 5134306.39,
+            "liquidada": 4787747.83,
+            "paga": 4649759.31
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 10304.65,
+              "liquidada": 10304.65,
+              "paga": 10304.65
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 4524.26,
+              "liquidada": 4524.26,
+              "paga": 4524.26
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 41324.0,
+              "liquidada": 41324.0,
+              "paga": 27480.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 131994.6,
+              "liquidada": 20949.62,
+              "paga": 19672.76
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 465162.43,
+              "liquidada": 392947.86,
+              "paga": 379094.48
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 14032.23,
+              "liquidada": 12649.83,
+              "paga": 11314.23
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 323691.8,
+              "liquidada": 323691.8,
+              "paga": 323691.8
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 2032420.47,
+              "liquidada": 1870848.86,
+              "paga": 1788745.18
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 2094530.35,
+              "liquidada": 2094530.35,
+              "paga": 2069530.35
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 16321.6,
+              "liquidada": 15976.6,
+              "paga": 15401.6
+            }
+          ]
+        },
+        "09": {
+          "total": {
+            "empenhada": 71101993.88,
+            "liquidada": 71101993.88,
+            "paga": 70869266.25
+          },
+          "grupos": [
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 71101993.88,
+              "liquidada": 71101993.88,
+              "paga": 70869266.25
+            }
+          ]
+        },
+        "10": {
+          "total": {
+            "empenhada": 113291411.58,
+            "liquidada": 107206925.02,
+            "paga": 105425893.31
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 3397886.53,
+              "liquidada": 3397886.53,
+              "paga": 3109863.26
+            },
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 5544008.97,
+              "liquidada": 4373751.33,
+              "paga": 4144788.65
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 1553552.37,
+              "liquidada": 840967.38,
+              "paga": 514754.98
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 1991105.19,
+              "liquidada": 1513245.63,
+              "paga": 1436049.52
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 2026347.81,
+              "liquidada": 1565715.78,
+              "paga": 1565715.78
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 324768.2,
+              "liquidada": 321466.24,
+              "paga": 320672.24
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 73319445.47,
+              "liquidada": 72225542.9,
+              "paga": 71889405.84
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 24673512.41,
+              "liquidada": 22540246.05,
+              "paga": 22019350.36
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 46746.2,
+              "liquidada": 46746.2,
+              "paga": 46746.2
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 414038.43,
+              "liquidada": 381356.98,
+              "paga": 378546.48
+            }
+          ]
+        },
+        "11": {
+          "total": {
+            "empenhada": 84610.53,
+            "liquidada": 66110.53,
+            "paga": 66110.53
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 33666.23,
+              "liquidada": 33666.23,
+              "paga": 33666.23
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 2882.61,
+              "liquidada": 2882.61,
+              "paga": 2882.61
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 18500.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 85.96,
+              "liquidada": 85.96,
+              "paga": 85.96
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 29475.73,
+              "liquidada": 29475.73,
+              "paga": 29475.73
+            }
+          ]
+        },
+        "12": {
+          "total": {
+            "empenhada": 182438586.31,
+            "liquidada": 179285744.72,
+            "paga": 174154580.11
+          },
+          "grupos": [
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 7479874.43,
+              "liquidada": 7479874.43,
+              "paga": 6848737.61
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 241261.09,
+              "liquidada": 237889.73,
+              "paga": 217683.78
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4989163.19,
+              "liquidada": 4989163.19,
+              "paga": 4911855.18
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 5234866.46,
+              "liquidada": 2933353.16,
+              "paga": 2933353.16
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 55865.42,
+              "liquidada": 53165.42,
+              "paga": 40974.02
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 125850919.09,
+              "liquidada": 125850919.09,
+              "paga": 125198138.3
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 37646272.2,
+              "liquidada": 36806015.27,
+              "paga": 33071390.96
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 937447.1,
+              "liquidada": 932447.1,
+              "paga": 932447.1
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 2917.33,
+              "liquidada": 2917.33,
+              "paga": 0.0
+            }
+          ]
+        },
+        "13": {
+          "total": {
+            "empenhada": 1304664.39,
+            "liquidada": 1033577.91,
+            "paga": 1031337.91
+          },
+          "grupos": [
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 940.77,
+              "liquidada": 940.77,
+              "paga": 940.77
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 44805.86,
+              "liquidada": 44805.86,
+              "paga": 44805.86
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 1610.0,
+              "liquidada": 1610.0,
+              "paga": 1570.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1137307.76,
+              "liquidada": 875221.28,
+              "paga": 873021.28
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 120000.0,
+              "liquidada": 111000.0,
+              "paga": 111000.0
+            }
+          ]
+        },
+        "14": {
+          "total": {
+            "empenhada": 2615407.09,
+            "liquidada": 2341234.47,
+            "paga": 2312817.15
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 18152.0,
+              "liquidada": 18152.0,
+              "paga": 18152.0
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 5803.3,
+              "liquidada": 5803.3,
+              "paga": 5803.3
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 26324.47,
+              "liquidada": 26298.81,
+              "paga": 24714.05
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 897019.76,
+              "liquidada": 698621.41,
+              "paga": 698621.41
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 29756.72,
+              "liquidada": 29756.72,
+              "paga": 29756.72
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1382780.76,
+              "liquidada": 1307032.15,
+              "paga": 1281349.59
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 248134.0,
+              "liquidada": 248134.0,
+              "paga": 248134.0
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 7436.08,
+              "liquidada": 7436.08,
+              "paga": 6286.08
+            }
+          ]
+        },
+        "15": {
+          "total": {
+            "empenhada": 64671387.93,
+            "liquidada": 47077463.08,
+            "paga": 44822396.23
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 14648.52,
+              "liquidada": 4958.02,
+              "paga": 4958.02
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 605374.13,
+              "liquidada": 404374.13,
+              "paga": 147084.13
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 4032119.6,
+              "liquidada": 3877016.84,
+              "paga": 3670126.54
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 23747498.37,
+              "liquidada": 10042049.84,
+              "paga": 10025603.67
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 121515.1,
+              "liquidada": 121165.1,
+              "paga": 121165.1
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 36050347.15,
+              "liquidada": 32597933.62,
+              "paga": 30823493.24
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 99885.06,
+              "liquidada": 29965.53,
+              "paga": 29965.53
+            }
+          ]
+        },
+        "16": {
+          "total": {
+            "empenhada": 139388.69,
+            "liquidada": 128692.69,
+            "paga": 116467.32
+          },
+          "grupos": [
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 12225.37,
+              "liquidada": 12225.37,
+              "paga": 0.0
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 127163.32,
+              "liquidada": 116467.32,
+              "paga": 116467.32
+            }
+          ]
+        },
+        "17": {
+          "total": {
+            "empenhada": 19625735.6,
+            "liquidada": 14473289.41,
+            "paga": 13291218.86
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 766450.0,
+              "liquidada": 766450.0,
+              "paga": 766450.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 169580.46,
+              "liquidada": 96249.5,
+              "paga": 96249.5
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 10778183.13,
+              "liquidada": 6015686.36,
+              "paga": 5978287.46
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 7911522.01,
+              "liquidada": 7594903.55,
+              "paga": 6450231.9
+            }
+          ]
+        },
+        "18": {
+          "total": {
+            "empenhada": 1620657.37,
+            "liquidada": 1480143.41,
+            "paga": 1453652.0
+          },
+          "grupos": [
+            {
+              "id": "distribuicao",
+              "nome": "Distribuição gratuita de materiais, bens ou serviços",
+              "empenhada": 4110.3,
+              "liquidada": 4110.3,
+              "paga": 4110.3
+            },
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 3436.18,
+              "liquidada": 3436.18,
+              "paga": 3436.18
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 78279.62,
+              "liquidada": 75644.12,
+              "paga": 69863.42
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 555.41,
+              "liquidada": 555.41,
+              "paga": 555.41
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 458280.72,
+              "liquidada": 440402.26,
+              "paga": 420726.55
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 1070233.48,
+              "liquidada": 950233.48,
+              "paga": 950233.48
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 5761.66,
+              "liquidada": 5761.66,
+              "paga": 4726.66
+            }
+          ]
+        },
+        "20": {
+          "total": {
+            "empenhada": 1143991.12,
+            "liquidada": 752357.81,
+            "paga": 733616.98
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 169000.0,
+              "liquidada": 0.0,
+              "paga": 0.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 55301.03,
+              "liquidada": 34336.46,
+              "paga": 31592.46
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 877590.09,
+              "liquidada": 680646.35,
+              "paga": 668574.52
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 42100.0,
+              "liquidada": 37375.0,
+              "paga": 33450.0
+            }
+          ]
+        },
+        "23": {
+          "total": {
+            "empenhada": 1426823.53,
+            "liquidada": 1196035.35,
+            "paga": 1188940.3
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 299.0,
+              "liquidada": 299.0,
+              "paga": 299.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 2244.1,
+              "liquidada": 2244.1,
+              "paga": 2244.1
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 251687.81,
+              "liquidada": 66257.63,
+              "paga": 59162.58
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 5208.92,
+              "liquidada": 158.92,
+              "paga": 158.92
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1030013.7,
+              "liquidada": 989705.7,
+              "paga": 989705.7
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 137370.0,
+              "liquidada": 137370.0,
+              "paga": 137370.0
+            }
+          ]
+        },
+        "26": {
+          "total": {
+            "empenhada": 3520641.16,
+            "liquidada": 3520641.16,
+            "paga": 3301249.49
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 4898.0,
+              "liquidada": 4898.0,
+              "paga": 4898.0
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 1659382.68,
+              "liquidada": 1659382.68,
+              "paga": 1480371.62
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 1779985.48,
+              "liquidada": 1779985.48,
+              "paga": 1741609.87
+            },
+            {
+              "id": "viagens",
+              "nome": "Diárias, passagens e locomoção",
+              "empenhada": 76375.0,
+              "liquidada": 76375.0,
+              "paga": 74370.0
+            }
+          ]
+        },
+        "27": {
+          "total": {
+            "empenhada": 570297.76,
+            "liquidada": 510246.1,
+            "paga": 492346.1
+          },
+          "grupos": [
+            {
+              "id": "equipamentos",
+              "nome": "Equipamentos e bens permanentes",
+              "empenhada": 16862.72,
+              "liquidada": 16862.72,
+              "paga": 16862.72
+            },
+            {
+              "id": "materiais",
+              "nome": "Materiais de consumo e insumos",
+              "empenhada": 6927.1,
+              "liquidada": 6927.1,
+              "paga": 6927.1
+            },
+            {
+              "id": "obras",
+              "nome": "Obras e instalações",
+              "empenhada": 299495.49,
+              "liquidada": 239443.83,
+              "paga": 239443.83
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 16529.15,
+              "liquidada": 16529.15,
+              "paga": 16529.15
+            },
+            {
+              "id": "servicos",
+              "nome": "Serviços contratados e terceirização",
+              "empenhada": 43000.0,
+              "liquidada": 43000.0,
+              "paga": 43000.0
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 187483.3,
+              "liquidada": 187483.3,
+              "paga": 169583.3
+            }
+          ]
+        },
+        "28": {
+          "total": {
+            "empenhada": 36820115.54,
+            "liquidada": 36801916.21,
+            "paga": 36687139.84
+          },
+          "grupos": [
+            {
+              "id": "anteriores",
+              "nome": "Despesas de exercícios anteriores",
+              "empenhada": 438380.18,
+              "liquidada": 420180.85,
+              "paga": 420180.85
+            },
+            {
+              "id": "beneficios",
+              "nome": "Benefícios e auxílios",
+              "empenhada": 1271545.82,
+              "liquidada": 1271545.82,
+              "paga": 1164247.79
+            },
+            {
+              "id": "divida",
+              "nome": "Juros e amortização da dívida",
+              "empenhada": 25352424.57,
+              "liquidada": 25352424.57,
+              "paga": 25352424.57
+            },
+            {
+              "id": "outros",
+              "nome": "Outras despesas",
+              "empenhada": 135385.26,
+              "liquidada": 135385.26,
+              "paga": 135385.26
+            },
+            {
+              "id": "pessoal",
+              "nome": "Pessoal e encargos",
+              "empenhada": 9588111.84,
+              "liquidada": 9588111.84,
+              "paga": 9583259.18
+            },
+            {
+              "id": "transferencias",
+              "nome": "Transferências a outras entidades",
+              "empenhada": 34267.87,
+              "liquidada": 34267.87,
+              "paga": 31642.19
+            }
+          ]
+        }
+      }
+    }
+  }
 }
