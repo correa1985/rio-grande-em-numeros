@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from detail import refresh_detail
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/data/dashboard.json"
@@ -149,6 +150,7 @@ def main():
             collect("rreo",f"{y}-6",lambda y=y:parse_rreo(fetch("rreo",an_exercicio=y,nr_periodo=6,co_tipo_demonstrativo="RREO",no_anexo="RREO-Anexo 14"),y,6))
             collect("dca",str(y),lambda y=y:parse_dca(fetch("dca",an_exercicio=y),y))
     if not success:raise SystemExit("Nenhum relatório validado; preservando arquivo publicado.")
+    refresh_detail(data,args.ano)
     data["atualizado_em"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     data["avisos"]=errors
     OUT.parent.mkdir(parents=True,exist_ok=True)
