@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# site/ contém os arquivos públicos do portal e deve ser versionado.
 
 # mypy
 .mypy_cache/
