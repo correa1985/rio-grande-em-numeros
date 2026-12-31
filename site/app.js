@@ -9,7 +9,7 @@ let data,shownHistory=[];
 const stageNames={empenhada:'Empenhada',liquidada:'Liquidada',paga:'Paga'};
 function options(id,arr,preferred){const el=$(id);el.innerHTML=arr.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');if(arr.some(x=>String(x[0])===String(preferred)))el.value=preferred;}
 const kpi=(label,v,note='',warning=false)=>'<div class="kpi '+(warning?'warning':'')+'"><div class="label">'+esc(label)+'</div><strong title="'+esc(typeof v==='number'?fmt.format(v):v)+'">'+esc(typeof v==='number'?compact(v):v)+'</strong><small>'+esc(note)+'</small></div>';
-function bar(label,value,max,klass='',detail=''){const width=max>0?Math.max(0,Math.min(100,value/max*100)):0;return '<div class="bar-row"><div class="bar-label"><span>'+esc(label)+'</span><b title="'+esc(fmt.format(value))+'">'+esc(detail||compact(value))+'</b></div><div class="track" aria-hidden="true"><div class="fill '+klass+'" style="width:'+width+'%"></div></div></div>';}
+function bar(label,value,max,klass='',detail='',tooltip=fmt.format(value)){const width=max>0?Math.max(0,Math.min(100,value/max*100)):0;return '<div class="bar-row"><div class="bar-label"><span>'+esc(label)+'</span><b title="'+esc(tooltip)+'">'+esc(detail||compact(value))+'</b></div><div class="track" aria-hidden="true"><div class="fill '+klass+'" style="width:'+width+'%"></div></div></div>';}
 function timeline(){
  const y=Number($('year').value), b=Number($('period').value), r=data.rreo[y+'-'+b];
  if(!r)return;
@@ -33,7 +33,7 @@ function annual(){const a=data.dca[$('annualYear').value];if(!a){$('annualKpis')
 function fiscal(){let f=data.rgf[$('fiscalPeriod').value];if(!f){$('fiscalKpis').textContent='Sem relatório fiscal validado.';return}const above=f.pessoal_pct>f.limite_pct;
  $('fiscalKpis').innerHTML=kpi('Despesa total com pessoal',f.pessoal,'12 meses encerrados no período')+kpi('Pessoal / RCL ajustada',pct(f.pessoal_pct),above?'Acima do limite máximo':'Conforme limite máximo',above)+kpi('RCL ajustada',f.rcl_ajustada,'Base de cálculo do limite')+(f.divida_liquida!=null?kpi('Dívida consolidada líquida',f.divida_liquida,'Valor líquido, não dívida bruta'):'');
  const max=Math.max(65,f.pessoal_pct,f.limite_pct);
- $('fiscalLimits').innerHTML=bar('Pessoal / RCL ajustada',f.pessoal_pct,max,above?'orange':'',pct(f.pessoal_pct))+bar('Limite de alerta',f.alerta_pct,max,'blue',pct(f.alerta_pct))+bar('Limite prudencial',f.prudencial_pct,max,'blue',pct(f.prudencial_pct))+bar('Limite máximo',f.limite_pct,max,'blue',pct(f.limite_pct));
+ $('fiscalLimits').innerHTML=bar('Pessoal / RCL ajustada',f.pessoal_pct,max,above?'orange':'',pct(f.pessoal_pct),pct(f.pessoal_pct))+bar('Limite de alerta',f.alerta_pct,max,'blue',pct(f.alerta_pct),pct(f.alerta_pct))+bar('Limite prudencial',f.prudencial_pct,max,'blue',pct(f.prudencial_pct),pct(f.prudencial_pct))+bar('Limite máximo',f.limite_pct,max,'blue',pct(f.limite_pct),pct(f.limite_pct));
 }
 document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==btn.dataset.tab)}));
 $('year').addEventListener('change',yearChanged);$('period').addEventListener('change',timeline);$('annualYear').addEventListener('change',annual);$('stage').addEventListener('change',annual);$('fiscalPeriod').addEventListener('change',fiscal);
