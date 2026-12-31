@@ -6,7 +6,7 @@
 <title>Rio Grande em Números — Transparência municipal</title>
 <link rel="stylesheet" href="style.css?v=20261231-4">
 <script defer src="app.js?v=20261231-4"></script>
-<script defer src="fornecedores.js?v=20261231-4"></script>
+<script defer src="fornecedores.js?v=20261231-5"></script>
 </head>
 <body>
 <header class="top"><div class="header-inner"><a class="brand" href="./"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Rio Grande <strong>em Números</strong><small>Portal independente de transparência</small></span></a><a class="btn ghost" href="#metodologia">Sobre o projeto</a></div></header>
@@ -46,7 +46,7 @@
 <label>Tipo de gasto<select id="supGroup"></select></label>
 <label>Buscar credor (nome ou CNPJ)<input id="supQuery" type="search" placeholder="Ex.: nome da empresa"></label>
 <label>Buscar compra (rubrica, ação ou nº empenho)<input id="supItem" type="search" placeholder="Ex.: combustível"></label>
-</div><div id="supScope" class="sup-scope"></div></article>
+</div><p id="supFacetHint" class="sup-scope" aria-live="polite">Os filtros se ajustam automaticamente às outras seleções e à etapa da despesa.</p><div id="supScope" class="sup-scope"></div></article>
 <div id="supKpis" class="kpis"></div>
 <article class="card"><h3>Em que foi usado o dinheiro? <span id="supSubHelp"></span></h3><p>Finalidades do gasto (todos os credores). Toque para filtrar.</p><div id="supSubrows" class="sup-list"></div></article>
 <article class="card"><div class="section-head"><div><h3>Credores com CNPJ <span id="supCredHelp"></span></h3><p>Ordenados pelo valor da etapa selecionada.</p></div><button class="btn" id="supExport">Baixar empenhos filtrados (CSV)</button></div><div id="supRanking" class="sup-list"></div><div id="supRankPages" class="sup-pages"></div></article>

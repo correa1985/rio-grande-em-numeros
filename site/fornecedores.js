@@ -26,17 +26,67 @@ const info=(title,topic,value='',context='')=>helpButton(title,topic,value,conte
 const setOptions=(id,arr,preferred='')=>options(id,[['','Todos'],...arr],preferred);
 const opts=list=>list.map((r,i)=>[i,Array.isArray(r)?r[1]:r]).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
 function codeOpts(list){return [...new Map(list.map(x=>[x[0],x[1]])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'))}
-function matched(r,offset){
- return ids.every((id,i)=>{const v=$(id).value;if(v==='')return true;let x=r[i+offset];return id==='supArea'?d.areas[x][0]===v:id==='supSub'?d.subfuncoes[x][0]===v:id==='supGroup'?d.grupos[x][0]===v:x===Number(v)});
+// Values are scoped to a year; codes (rather than indexes) identify areas,
+// subfunctions and expense groups, even if the source contains synonyms.
+function facetValue(r,offset,i){
+ const x=r[i+offset];
+ switch(ids[i]){
+  case 'supArea':return String(d.areas[x][0]);
+  case 'supSub':return String(d.subfuncoes[x][0]);
+  case 'supGroup':return String(d.grupos[x][0]);
+  default:return String(x);
+ }
+}
+function filterValues(){return ids.map(id=>$(id).value)}
+function matched(r,offset,values=filterValues()){
+ return values.every((v,i)=>v===''||facetValue(r,offset,i)===v);
 }
 function fields(r){return [d.empresas[r[0]][1],d.empresas[r[0]][0],d.rubricas[r[6]][1],d.projetos[r[7]],r[8],d.areas[r[2]][1],d.subfuncoes[r[3]][1],d.secretarias[r[4]],d.grupos[r[5]][1]]}
-function filterRows(r){
- if(!matched(r,1))return false;
- const [name,doc,rub,proj,nr]=fields(r),q=norm($('supQuery').value),item=norm($('supItem').value);
- const digits=q.replace(/\D/g,'');
- if(q&&!norm(name).includes(q)&&!(digits.length>=3&&/^[\d.\/\-\s]+$/.test(q)&&doc.includes(digits)))return false;
- if(item&&!norm([rub,proj,nr].join(' ')).includes(item))return false;
+function searchTerms(){
+ const q=norm($('supQuery').value),item=norm($('supItem').value),digits=q.replace(/\D/g,'');
+ return {q,item,digits,isDoc:digits.length>=3&&/^[\d.\/\-\s]+$/.test(q)};
+}
+function textMatches(r,{q,item,digits,isDoc}){
+ if(q){const [doc,name]=d.empresas[r[0]];if(!norm(name).includes(q)&&!(isDoc&&doc.includes(digits)))return false}
+ if(item&&!norm([d.rubricas[r[6]][1],d.projetos[r[7]],r[8]].join(' ')).includes(item))return false;
  return true;
+}
+function catalogs(){
+ return [d.fontes.map((f,i)=>[i,f.nome]),codeOpts(d.areas),codeOpts(d.subfuncoes),opts(d.secretarias),codeOpts(d.grupos)];
+}
+function refreshFacets(overrides={}){
+ const values=ids.map(id=>String(overrides[id]??$(id).value)),s=Number($('supStage').value),terms=searchTerms();
+ const sets=ids.map(()=>new Set()),all=catalogs();
+ // One pass: a row contributes to a facet if it matches all the OTHER
+ // active facets. This lets users change any filter without clearing others.
+ function add(r,offset){
+  const keys=ids.map((_,i)=>facetValue(r,offset,i));
+  let mismatched=-1;
+  for(let i=0;i<ids.length;i++){
+   if(values[i]!==''&&values[i]!==keys[i]){
+    if(mismatched!==-1)return;
+    mismatched=i;
+   }
+  }
+  if(mismatched===-1)keys.forEach((key,i)=>sets[i].add(key));
+  else sets[mismatched].add(keys[mismatched]);
+ }
+ // The official aggregate includes non-PJ expenses. Apply text searches
+ // only to individual PJ records; otherwise don't hide non-PJ categories.
+ if(!terms.q&&!terms.item)for(const r of d.totais){if(r[5+s]!==0)add(r,0)}
+ for(const r of d.registros){if(r[12+s]!==0&&textMatches(r,terms))add(r,1)}
+ let invalid=false;
+ ids.forEach((id,i)=>{
+  const catalog=all[i],value=values[i],available=sets[i],arr=catalog.filter(([v])=>available.has(String(v)));
+  if(value!==''&&!available.has(value)){
+   // Never silently stop filtering when a search or stage changes.
+   const previous=catalog.find(([v])=>String(v)===value);
+   if(previous){arr.push([previous[0],previous[1]+' (sem registros neste recorte)']);invalid=true}
+  }
+  setOptions(id,arr,value);
+ });
+ const hint=$('supFacetHint');
+ if(hint)hint.textContent=invalid?'Alguns filtros selecionados não têm registros nesta combinação. Altere-os ou toque em Limpar filtros.':'Os filtros se ajustam automaticamente às outras seleções e à etapa da despesa.';
 }
 function clearFilters(){ids.forEach(id=>$(id).value='');$('supQuery').value='';$('supItem').value='';selected=null;rankPage=recordPage=0;}
 function pageControls(id,total,page,set){
@@ -50,10 +100,11 @@ function row(label,meta,v,max,attr,extra=''){
 function card(label,value,note,topic){return '<article class="kpi"><div class="label">'+esc(label)+info(label,topic,value)+'</div><strong>'+esc(value)+'</strong><small>'+esc(note)+'</small></article>';}
 function update(){
  if(!d)return;
- const s=Number($('supStage').value);
- const ts=d.totais.filter(r=>matched(r,0)),total=sum(ts,5+s);
- const eligible=d.registros.filter(r=>matched(r,1)),corp=sum(eligible,12+s);
- const base=eligible.filter(filterRows);
+ refreshFacets();
+ const s=Number($('supStage').value),values=filterValues(),terms=searchTerms();
+ const ts=d.totais.filter(r=>matched(r,0,values)),total=sum(ts,5+s);
+ const eligible=d.registros.filter(r=>matched(r,1,values)),corp=sum(eligible,12+s);
+ const base=eligible.filter(r=>r[12+s]!==0&&textMatches(r,terms));
  shown=base.filter(r=>selected===null||d.empresas[r[0]][0]===selected).sort((a,b)=>b[12+s]-a[12+s]||String(a[8]).localeCompare(String(b[8])));
  const by=new Map();for(const r of base)by.set(r[0],(by.get(r[0])||0)+r[12+s]);const ranked=[...by].sort((a,b)=>b[1]-a[1]);
  $('supKpis').innerHTML=card('Despesa total no recorte',money(total),stages[s]+' · todos os credores','sup_total')+card('Valor dos credores com CNPJ',money(corp),'Antes da busca por nome ou compra','sup_pj')+card('Cobertura dos registros PJ',total>0?pct(corp/total*100):'—','Parte do valor total detalhada por CNPJ','sup_coverage')+card('Credores encontrados',num(ranked.length),'CNPJs distintos após os filtros','sup_count');
@@ -108,7 +159,7 @@ $('supClear').addEventListener('click',()=>{if(!d){load();return}clearFilters();
 [...ids,'supStage'].forEach(id=>$(id).addEventListener('change',()=>{rankPage=recordPage=0;if(id!=='supStage')selected=null;update()}));
 let timer;['supQuery','supItem'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{rankPage=recordPage=0;selected=null;update()},140)}));
 $('supUnselect').addEventListener('click',()=>{selected=null;recordPage=0;update()});
-$('supSubrows').addEventListener('click',e=>{const b=e.target.closest('[data-set-sub]');if(b){$('supSub').value=b.dataset.setSub;selected=null;rankPage=recordPage=0;update()}});
+$('supSubrows').addEventListener('click',e=>{const b=e.target.closest('[data-set-sub]');if(b){refreshFacets({supSub:b.dataset.setSub});selected=null;rankPage=recordPage=0;update()}});
 $('supRanking').addEventListener('click',e=>{const b=e.target.closest('[data-select-cnpj]');if(b){selected=b.dataset.selectCnpj;recordPage=0;update();$('supHistoryCard').scrollIntoView({block:'start',behavior:'smooth'})}});
 $('supHistory').addEventListener('click',e=>{const b=e.target.closest('[data-hist-year]');if(b)load(b.dataset.histYear,{},true)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sup-year]');if(!b)return;document.querySelector('button[data-tab="suppliers"]').click();load(b.dataset.supYear,{area:b.dataset.supArea,group:b.dataset.supGroup,stage:stageKeys.indexOf(b.dataset.supStage)});$('suppliers').scrollIntoView({block:'start',behavior:'smooth'});});
