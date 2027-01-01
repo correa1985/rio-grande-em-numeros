@@ -1,0 +1,66 @@
+import datetime as dt
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import queryon as q
+
+NOW=dt.datetime(2027,1,1,12,tzinfo=q.BRA)
+def source(n=1,org="55600",y=2026):
+    return {"CD_ORGAO":org,"NR_CONTRATO":n,"ANO_CONTRATO":y,"TP_INSTRUMENTO":"C","DS_SITUACAO":"Vigente","DS_OBJETO":"Compra de materiais","DATA_ATUALIZACAO":"2026-12-31 00:00:00","LINK_CIDADAO":"https://portal.tce.rs.gov.br/aplicprod/f?p=50500:23"}
+
+class QueryonTests(unittest.TestCase):
+    def test_pagination_and_incremental(self):
+        calls=[]
+        def fetch(endpoint,**p):
+            calls.append(p);return {0:[source(3),source(2)],2:[source(1)],4:[]}[p["offset"]]
+        with patch.object(q,"PAGE",2):
+            base=q.collect_list("contratos","55600",{},NOW,fetch)
+        self.assertEqual(len(base["rows"]),3)
+        self.assertEqual(calls[1]["offset"],2)
+        def changed(endpoint,**p):
+            self.assertIn("data_ultima_remessa",p)
+            return [{**source(2),"DS_SITUACAO":"Encerrado"}]
+        base["rows"][1]["detalhe"]={"valor_atual":123}
+        new=q.collect_list("contratos","55600",base,NOW+dt.timedelta(days=1),changed)
+        self.assertEqual(len(new["rows"]),3)
+        r=next(r for r in new["rows"] if r["numero"]=="2")
+        self.assertEqual(r["situacao"],"Encerrado")
+        self.assertTrue(r["detalhe"]["desatualizado"])
+
+    def test_empty_full_preserves_existing(self):
+        base={"rows":[q.normalize("contratos","55600",source())],"full_at":"2026-12-01T00:00:00+00:00"}
+        with self.assertRaises(ValueError):q.collect_list("contratos","55600",base,NOW,lambda *a,**k:[])
+
+    def test_no_personal_data_or_unsafe_links(self):
+        src={**source(),"DS_OBJETO":"Compra CPF 123.456.789-00 contato a@exemplo.com","LINK_CIDADAO":"javascript:alert(1)"}
+        row=q.normalize("contratos","55600",src)
+        self.assertNotIn("123.456.789",str(row));self.assertNotIn("a@exemplo.com",str(row));self.assertEqual(row["link"],"")
+        def fetch(*a,**kw):
+            return {**source(),"CONTRATADO":"Nome PF","CPF_CNPJ_CONTRATADO":"123.456.789-00","FISCAIS":[{"cpf":"12345678900"}],"VALOR_ATUAL":123}
+        detail=q.detail("contratos",row,fetch)
+        self.assertNotIn("Nome PF",str(detail));self.assertNotIn("cpf",str(detail));self.assertEqual(detail["valor_atual"],123)
+        self.assertEqual(q.company("Empresa","11.222.333/0001-81")["cnpj"],"11222333000181")
+
+    def test_catalog_metadata(self):
+        s="despesa-orcamentaria-por-empenhos-2026"
+        d=q.catalog(s,NOW,lambda url:{"success":True,"result":{"name":s,"metadata_modified":"2026-12-13T00:00:00","resources":[{"format":"ZIP"}]}})
+        self.assertEqual(d["status"],"ok");self.assertEqual(d["formatos"],["ZIP"])
+        self.assertEqual(q.catalog(s,NOW,lambda u:{"success":False,"error":{"__type":"Not Found Error"}})["status"],"sem_catalogo")
+
+    def test_failure_preserves_previous_valid_group(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"queryon.json"
+            old={"grupos":{"contratos:55600":{"rows":[q.normalize("contratos","55600",source())],"coletado_em":NOW.isoformat(),"full_at":NOW.isoformat()}}}
+            p.write_text(json.dumps(old))
+            def fail(*a,**k):raise TimeoutError
+            summary=q.refresh_queryon(2027,p,fetch=fail,catalog_fetch=fail,limits={})
+            saved=json.loads(p.read_text())
+            self.assertEqual(summary["status"],"parcial")
+            self.assertEqual(saved["grupos"]["contratos:55600"]["status"],"erro")
+            self.assertEqual(saved["grupos"]["contratos:55600"]["rows"],old["grupos"]["contratos:55600"]["rows"])
+
+if __name__=="__main__":unittest.main()
