@@ -36,11 +36,11 @@
   function row(r){
     const k=$q("qKind").value,d=detail(r), title=k==="obras"?(d.nome||"Obra "+r.numero):((tipo[r.tipo]||d.modalidade||r.tipo||labels[k])+" "+r.numero+"/"+r.ano);
     let fields=[],meta=[];
-    if(k==="contratos"){fields=[field("Valor inicial",fmt(d.valor_inicial)),field("Valor atualizado",fmt(d.valor_atual)),field("Fim da vigência",date(d.termino))];if(d.licitacao)meta.push("Licitação: "+d.licitacao);}
+    if(k==="contratos"){const pending="Aguardando coleta",hasDetail=!!d.coletado_em;fields=[field("Valor inicial",hasDetail?fmt(d.valor_inicial):pending),field("Valor atualizado",hasDetail?fmt(d.valor_atual):pending),field("Fim da vigência",hasDetail?date(d.termino):pending)];if(d.licitacao)meta.push("Licitação: "+d.licitacao);}
     if(k==="licitacoes"){fields=[field("Modalidade",d.modalidade||r.tipo||"Não informado"),field("Fase",d.fase||r.fase||"Não informado"),field("Abertura",date(d.abertura))];if(d.resultado)meta.push("Resultado: "+d.resultado);}
     if(k==="obras"){fields=[field("Valor inicial",fmt(r.valor_inicial)),field("Valor atualizado",fmt(d.valor_atual)),field("Valor medido",fmt(d.valor_medido)),field("Execução física",pct(d.execucao_fisica)),field("Execução financeira",pct(d.execucao_financeira)),field("Término (informado)",date(r.termino))];if(r.contrato)meta.push(r.contrato);if(r.licitacao)meta.push(r.licitacao);}
     const company=d.empresa||r.empresa,cnpj=d.cnpj||r.cnpj;if(company)meta.push(company+(cnpj?" · CNPJ "+cnpj:""));
-    const details=d.coletado_em?((d.desatualizado?"Detalhe anterior à última alteração: ":"Detalhe coletado em ")+date(d.coletado_em)):"Detalhe individual ainda não coletado ou indisponível";
+    const details=d.coletado_em?((d.desatualizado?"Detalhe anterior à última alteração: ":"Detalhe coletado em ")+date(d.coletado_em)):"Detalhe individual ainda não coletado. Consulte o registro oficial enquanto a coleta é concluída.";
     return '<div class="sup-entry"><div class="sup-row-head"><b>'+esc(title)+'</b><strong>'+esc(r.situacao||"Situação não informada")+'</strong></div><div class="sup-meta">'+esc((names[r.orgao]||r.orgao)+(r.atualizado_fonte?" · Atualização na fonte: "+r.atualizado_fonte:""))+'</div><h4>'+esc(r.objeto||"Objeto não informado")+'</h4>'+(meta.length?'<div class="sup-meta">'+esc(meta.join(" · "))+'</div>':'')+'<div class="sup-values">'+fields.join("")+'</div><div class="sup-meta">'+esc(details)+'</div><div class="sup-links">'+[safeLink(r.link,"Registro oficial"),safeLink(d.link_contrato,"Contrato oficial"),safeLink(d.link_licitacao,"Licitação oficial")].filter(Boolean).join(" · ")+'</div></div>';
   }
   function render(){
@@ -52,7 +52,7 @@
     const errors=groups.filter(([,g])=>g.status!=="ok");
     $q("qScope").textContent=(k==="obras"?"Todas as obras disponibilizadas pela fonte, incluindo exercícios anteriores.":"Registros de 2026 em diante, inclusive retificações de exercícios anteriores.")+" Os filtros se ajustam aos registros disponíveis.";
     $q("qStatus").textContent=(errors.length?"Coleta parcial: "+errors.map(([key])=>names[key.split(":")[1]]).join(", ")+". Bases anteriores preservadas. ":"")+"Última tentativa: "+date(data.tentativa_em)+".";
-    $q("qKpis").innerHTML=stat(labels[k],filtered.length.toLocaleString("pt-BR"),"Registros após filtros")+stat("Com detalhe atualizado",valid.toLocaleString("pt-BR"),"Coleta progressiva");
+    $q("qKpis").innerHTML=stat(labels[k],filtered.length.toLocaleString("pt-BR"),"Registros após filtros")+stat("Com detalhe atualizado",valid.toLocaleString("pt-BR"),valid===filtered.length?"Todos os detalhes disponíveis":"Coleta progressiva");
     $q("qHeading").textContent=labels[k];$q("qCount").textContent=filtered.length.toLocaleString("pt-BR")+" registros encontrados";
     const pages=Math.max(1,Math.ceil(filtered.length/PAGE));page=Math.min(page,pages-1);
     $q("qList").innerHTML=filtered.slice(page*PAGE,(page+1)*PAGE).map(row).join("")||'<p>Nenhum registro encontrado para os filtros selecionados.</p>';
