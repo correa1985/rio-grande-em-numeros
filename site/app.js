@@ -173,7 +173,9 @@ document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click
 $('year').addEventListener('change',yearChanged);$('period').addEventListener('change',timeline);$('annualYear').addEventListener('change',annual);$('stage').addEventListener('change',annual);$('fiscalPeriod').addEventListener('change',fiscal);
 $('export').addEventListener('click',()=>{const cols=['ano','bimestre','receita','previsao','dotacao','empenhada','liquidada','paga'];const csv=[cols.join(';'),...shownHistory.map(r=>cols.map(k=>String(r[k]).replace('.',',')).join(';'))].join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='rio-grande-rreo.csv';a.click();URL.revokeObjectURL(u)});
 Promise.all([fetch('data/dashboard.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()}),fetch('detalhamento-base.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,seed])=>{d.detalhamento={...seed,...d.detalhamento};data=d;
- $('updated').textContent='Última coleta: '+new Date(d.atualizado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
+ const coleta=d.coleta_status;
+ const localDate=v=>v?new Date(v).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'Ainda não registrada';
+ $('updated').textContent=coleta?'Última tentativa: '+localDate(coleta.tentativa_em)+' · Última coleta completa: '+localDate(coleta.ultima_completa_em)+' · Tesouro: '+localDate(d.atualizado_em):'Última coleta: '+localDate(d.atualizado_em);
  const years=[...new Set(Object.values(d.rreo).map(x=>x.ano))].sort((a,b)=>b-a);if(!years.length)throw Error('Nenhum RREO validado');
  options('year',years.map(y=>[y,y]),years[0]);yearChanged();
  const ay=Object.keys(d.dca).sort().reverse();options('annualYear',ay.map(y=>[y,y]),ay[0]);annual();
