@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from detail import refresh_detail
 from supplier import refresh_suppliers
+from queryon import refresh_queryon
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/data/dashboard.json"
@@ -173,19 +174,24 @@ def main():
             collect("dca",str(y),lambda y=y:parse_dca(fetch("dca",an_exercicio=y),y))
     if not success and not OUT.exists():raise SystemExit("Nenhum relatório validado e não há base anterior.")
     details=refresh_detail(data,args.ano)
+    try:
+        procurement=refresh_queryon(args.ano)
+    except Exception as exc:
+        procurement={"status":"erro","motivo":type(exc).__name__}
+        print("Queryon indisponível:",type(exc).__name__,flush=True)
     finished=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     # O horário do Tesouro não muda quando todos os seus relatórios falham.
     if success:data["atualizado_em"]=finished
     prior_ok=suppliers.get(str(args.ano-1),{}).get("status")=="ok"
     current_ok=suppliers.get(str(args.ano),{}).get("status") in {"ok","sem_dados"}
     detail_ok=all(v.get("status")=="ok" for v in details.values())
-    complete=bool(success and not errors and prior_ok and current_ok and detail_ok)
+    complete=bool(success and not errors and prior_ok and current_ok and detail_ok and procurement.get("status")=="ok")
     previous_complete=data.get("coleta_status",{}).get("ultima_completa_em")
     data["coleta_status"]={"tentativa_em":started,"finalizada_em":finished,
         "run_id":os.environ.get("GITHUB_RUN_ID",""),"completa":complete,
         "ultima_completa_em":finished if complete else previous_complete,
         "siconfi":{"relatorios_validados":success,"erros":len(errors)},
-        "empenhos":suppliers,"detalhamento":details}
+        "empenhos":suppliers,"detalhamento":details,"queryon":procurement}
     data["avisos"]=errors
     print("Coleta completa:",str(complete),"— empenhos:",{y:v["status"] for y,v in suppliers.items()},flush=True)
     OUT.parent.mkdir(parents=True,exist_ok=True)
