@@ -75,13 +75,32 @@ def history_topics(raw):
 def element_label(code):
     word=ELEMENT_NAMES.get(code.split(".")[-1])
     return code+" — "+word if word else code+" — elemento"
+def diary_identity(x):
+    # Somente diárias civis de funções Legislativa e Administração, já públicas
+    # na fonte. Exclui contextos de atendimento individual/sensível.
+    if x["tp_pessoa"]!="PF" or x["cd_elemento"]!="3.3.90.14" or clean(x["cd_funcao"]).zfill(2) not in {"01","04"}:return None
+    name=clean(x["nm_credor"])
+    doc=clean(x["cnpj_cpf"])
+    if not name or len(name)>160 or len(name.split())<2 or not all(c.isalpha() or c in " -.'’" for c in name):return None
+    if not re.fullmatch(r"\d{1,14}",doc):return None
+    d=doc.zfill(14)
+    if not d.startswith("000") or len(set(d[3:]))==1:return None
+    cpf=d[3:]
+    if any(int(cpf[n])!=((sum(int(cpf[i])*(n+1-i) for i in range(n))*10)%11)%10 for n in (9,10)):return None
+    context=" ".join(x.get(k,"") or "" for k in ("historico","nm_projeto","ds_rubrica","ds_subfuncao"))
+    plain="".join(c for c in unicodedata.normalize("NFD",context.lower()) if not unicodedata.combining(c))
+    if re.search(r"\b(pacientes?|tratamento fora|menor de idade|criancas?|adolescentes?|beneficio assistencial|acolhimento|violencia domestica|doenca|diagnostico|sigilo|sigiloso)\b",plain):return None
+    # Documento apenas em memória durante a coleta: separa homônimos.
+    # Nenhum CPF, derivação do CPF ou texto livre entra no JSON público.
+    return cpf,name
+
 def collect(year,read,links=None):
     links=links or {}; keys=("areas","subfuncoes","secretarias","grupos","rubricas","projetos","links","elementos","programas")
     dictionaries={k:[] for k in keys}; indexes={k:{} for k in keys}
     def idx(k,v):
         if v not in indexes[k]:indexes[k][v]=len(dictionaries[k]);dictionaries[k].append(v)
         return indexes[k][v]
-    sources=[]; totals=defaultdict(lambda:[0,0,0]); records={}; anonymous={}; names=defaultdict(Counter)
+    sources=[]; totals=defaultdict(lambda:[0,0,0]); records={}; anonymous={}; diaries={}; names=defaultdict(Counter); diary_names=defaultdict(Counter)
     for oi,org in enumerate(orgs(year)):
         months=set();receipts=set();count=0
         for x in read_rows(read(year,org)):
@@ -113,6 +132,11 @@ def collect(year,read,links=None):
                 names[c][name]+=1
                 key=(c,oi,a,sub,sec,gp,rub,proj,nr,el,prog)
                 r=records.setdefault(key,["",set(),set(),[0,0,0],set()])
+            elif (identity:=diary_identity(x)):
+                private_doc,person_name=identity
+                diary_names[private_doc][person_name]+=1
+                key=(private_doc,oi,a,sub,sec,gp,rub,proj,nr,el,prog)
+                r=diaries.setdefault(key,["",set(),set(),[0,0,0],set()])
             else:
                 # Pessoal permanece apenas nos totais. Para demais despesas
                 # sem CNPJ, registros são agregados sem nome, CPF ou endereço.
@@ -136,14 +160,28 @@ def collect(year,read,links=None):
                 r[2].add((number(x["nr_licitacao"]),number(x["ano_licitacao"]),clean(x["mod_licitacao"])))
         if not count or len(months)!=1 or len(receipts)!=1 or not months<=set(range(1,13)):raise ValueError("Remessa incompleta ou múltipla "+org)
         sources.append({"codigo":org,"nome":ORGS[org],"mes":next(iter(months)),"url":f"{BASE}/{year}/{org}.csv.zip"})
+    # Se alguma operação do mesmo empenho não passou no recorte de privacidade,
+    # mantém todo o empenho sem nome (incluindo operações de liquidação/pagamento).
+    anon_diary_keys={k[1:] for k in anonymous if k[8]}
+    for key in list(diaries):
+        if key[1:] in anon_diary_keys:
+            r=diaries.pop(key)
+            k=(-1,*key[1:]);target=anonymous.setdefault(k,["",set(),set(),[0,0,0],set()])
+            if r[0] and (not target[0] or r[0]<target[0]):target[0]=r[0]
+            for j in range(3):target[3][j]+=r[3][j]
+            target[4].update(r[4])
     ids={c:i for i,c in enumerate(sorted(names))}
+    retained={k[0] for k,r in diaries.items() if any(r[3])}
+    diary_ids=sorted(retained,key=lambda k:(diary_names[k].most_common(1)[0][0].casefold(), k))
+    diary_lookup={k:i for i,k in enumerate(diary_ids)}
     def row(key,r):
         company=ids[key[0]] if key[0]!=-1 else -1
         return [company,*key[1:9],r[0],[list(x) for x in sorted(r[1])],[list(x) for x in sorted(r[2])],*r[3],key[9],key[10],sorted(r[4])]
     rows=[row(key,r) for key,r in records.items() if any(r[3])]
     others=[row(key,r) for key,r in anonymous.items() if any(r[3])]
+    daily=[row((-1,*key[1:]),r)+[diary_lookup[key[0]]] for key,r in diaries.items() if any(r[3])]
     totalrows=[[*key[:5],*v,*key[5:]] for key,v in totals.items() if any(v)]
-    out={"versao":2,"ano":year,"coletado_em":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),"fontes":sources,"empresas":[[c,names[c].most_common(1)[0][0]] for c in ids],**dictionaries,"assuntos":[t for t,p in TOPICS],"registros":rows,"anonimos":others,"totais":totalrows}
+    out={"versao":3,"ano":year,"coletado_em":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),"fontes":sources,"empresas":[[c,names[c].most_common(1)[0][0]] for c in ids],**dictionaries,"assuntos":[t for t,p in TOPICS],"registros":rows,"anonimos":others,"diarias":daily,"beneficiarios_diarias":[diary_names[k].most_common(1)[0][0] for k in diary_ids],"totais":totalrows}
     print(year,len(rows),"registros PJ",len(ids),"credores", "totais:",[sum(r[5+s] for r in totalrows)/100 for s in range(3)],"PJ:",[sum(r[12+s] for r in rows)/100 for s in range(3)],flush=True)
     return out
 def save(path,obj):
