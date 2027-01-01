@@ -1,5 +1,5 @@
-"""Agregação de empenhos do TCE-RS, sem publicar CPFs ou histórico livre."""
-import argparse,csv,datetime as dt,io,json,re,zipfile
+"""Empenhos do TCE-RS: classificação detalhada, PJ e agregados sem identificação."""
+import argparse,csv,datetime as dt,io,json,re,unicodedata,zipfile
 from collections import Counter,defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -49,13 +49,39 @@ def contract_map(read):
                     matches[(contract_key(org,x,True),c)].add(link)
         except Exception as exc:print("contratos",org,"indisponíveis:",type(exc).__name__,flush=True)
     return {k:next(iter(v)) for k,v in matches.items() if len(v)==1}
+# Rótulos dos elementos mais comuns. O código original é mantido em todos.
+ELEMENT_NAMES={"01":"Aposentadorias e reformas","03":"Pensões","04":"Contratação por tempo determinado","08":"Outros benefícios assistenciais","11":"Vencimentos e vantagens fixas — pessoal civil","13":"Obrigações patronais","14":"Diárias — civil","16":"Outras despesas variáveis — pessoal civil","18":"Auxílio financeiro a estudantes","30":"Material de consumo","31":"Premiações","32":"Material, bem ou serviço para distribuição gratuita","33":"Passagens e despesas com locomoção","35":"Serviços de consultoria","36":"Outros serviços de terceiros — pessoa física","37":"Locação de mão de obra","39":"Outros serviços de terceiros — pessoa jurídica","40":"Serviços de tecnologia da informação e comunicação — PJ","41":"Contribuições","42":"Auxílios","43":"Subvenções sociais","46":"Auxílio-alimentação","47":"Obrigações tributárias e contributivas","48":"Outros auxílios financeiros a pessoas físicas","49":"Auxílio-transporte","51":"Obras e instalações","52":"Equipamentos e material permanente","61":"Aquisição de imóveis","71":"Principal da dívida contratual resgatado","91":"Sentenças judiciais","92":"Despesas de exercícios anteriores","93":"Indenizações e restituições"}
+# Apenas termos de vocabulário controlado; nunca replicar texto livre, nomes,
+# documentos, endereços, diagnósticos ou outros dados pessoais do histórico.
+TOPICS=[
+ ("Diárias",r"\bdiarias?\b"),("Passagem aérea",r"\bpassagen[sm]\s+aereas?\b"),
+ ("Passagem rodoviária",r"\bpassagen[sm]\s+rodoviarias?\b"),("Deslocamento",r"\b(deslocamentos?|locomocao|viagem|viagens)\b"),
+ ("Curso / capacitação",r"\b(cursos?|capacitacao|treinamentos?)\b"),("Congresso",r"\bcongressos?\b"),
+ ("Seminário",r"\bseminarios?\b"),("Palestra",r"\bpalestras?\b"),("Inscrição em evento",r"\b(taxa de inscricao|inscricao em|inscricao para)\b"),
+ ("Reunião",r"\b(reuniao|reunioes)\b"),("Audiência",r"\baudiencias?\b"),("Visita técnica",r"\bvisitas? tecnicas?\b"),
+ ("Hospedagem",r"\b(hospedagem|hotel|hoteis)\b"),("Alimentação",r"\b(alimentacao|refeicoes|refeicao)\b"),
+ ("Combustível",r"\b(combustiveis?|gasolina|diesel)\b"),("Manutenção",r"\bmanutencao\b"),("Material de expediente",r"\bmaterial de expediente\b"),
+ ("Material de limpeza",r"\bmaterial de limpeza\b"),("Obras / reforma",r"\b(obras?|reformas?)\b"),("Locação",r"\blocacao\b"),
+ ("Energia elétrica",r"\benergia eletrica\b"),("Água / esgoto",r"\b(agua e esgoto|abastecimento de agua)\b"),
+ ("Serviço de transporte",r"\b(servico de transporte|transporte escolar)\b"),("Serviços de limpeza",r"\b(servicos? de limpeza|limpeza urbana)\b"),
+ ("Equipamentos",r"\bequipamentos?\b"),("Material de consumo",r"\bmaterial de consumo\b"),
+]
+TOPIC_PATTERNS=[re.compile(p) for _,p in TOPICS]
+@lru_cache(maxsize=50000)
+def history_topics(raw):
+    if not raw:return ()
+    plain="".join(c for c in unicodedata.normalize("NFD",raw.lower()) if not unicodedata.combining(c))
+    return tuple(i for i,pattern in enumerate(TOPIC_PATTERNS) if pattern.search(plain))
+def element_label(code):
+    word=ELEMENT_NAMES.get(code.split(".")[-1])
+    return code+" — "+word if word else code+" — elemento"
 def collect(year,read,links=None):
-    links=links or {}; keys=("areas","subfuncoes","secretarias","grupos","rubricas","projetos","links")
+    links=links or {}; keys=("areas","subfuncoes","secretarias","grupos","rubricas","projetos","links","elementos","programas")
     dictionaries={k:[] for k in keys}; indexes={k:{} for k in keys}
     def idx(k,v):
         if v not in indexes[k]:indexes[k][v]=len(dictionaries[k]);dictionaries[k].append(v)
         return indexes[k][v]
-    sources=[]; totals=defaultdict(lambda:[0,0,0]); records={}; names=defaultdict(Counter)
+    sources=[]; totals=defaultdict(lambda:[0,0,0]); records={}; anonymous={}; names=defaultdict(Counter)
     for oi,org in enumerate(orgs(year)):
         months=set();receipts=set();count=0
         for x in read_rows(read(year,org)):
@@ -75,19 +101,34 @@ def collect(year,read,links=None):
             sub=idx("subfuncoes",(clean(x["cd_subfuncao"]).zfill(3),clean(x["ds_subfuncao"])))
             sec=idx("secretarias",clean(x["nome_orgao_orcamentario"]) or ORGS[org])
             gp=idx("grupos",(g,GROUPS[g]))
-            totals[oi,a,sub,sec,gp][op]+=v
+            rub=idx("rubricas",(clean(x["cd_rubrica"]),clean(x["ds_rubrica"]) or "Rubrica não informada"))
+            proj=idx("projetos",clean(x["nm_projeto"]) or "Ação não informada")
+            el=idx("elementos",(elem,element_label(elem)))
+            prog=idx("programas",(clean(x.get("cd_programa")),clean(x.get("ds_programa")) or "Programa não informado"))
+            totals[oi,a,sub,sec,gp,el,rub,prog,proj][op]+=v
             c=corporate_id(x["cnpj_cpf"]) if x["tp_pessoa"]=="PJ" and g!="pessoal" else None
-            if not c:continue
-            name=clean(x["nm_credor"])
-            if not name:continue
-            names[c][name]+=1
-            rub=idx("rubricas",(clean(x["cd_rubrica"]),clean(x["ds_rubrica"])))
-            proj=idx("projetos",clean(x["nm_projeto"]));nr=clean(x["nr_empenho"])
-            key=(c,oi,a,sub,sec,gp,rub,proj,nr)
-            r=records.setdefault(key,["",set(),set(),[0,0,0]])
+            name=clean(x["nm_credor"]) if c else ""
+            nr=clean(x["nr_empenho"])
+            if c and name:
+                names[c][name]+=1
+                key=(c,oi,a,sub,sec,gp,rub,proj,nr,el,prog)
+                r=records.setdefault(key,["",set(),set(),[0,0,0],set()])
+            else:
+                # Pessoal permanece apenas nos totais. Para demais despesas
+                # sem CNPJ, registros são agregados sem nome, CPF ou endereço.
+                # Diárias/locomoção conservam referência do empenho e data,
+                # sem divulgar o beneficiário; outros itens são agregados.
+                if g=="pessoal":continue
+                nr=nr if g=="viagens" else ""
+                key=(-1,oi,a,sub,sec,gp,rub,proj,nr,el,prog)
+                r=anonymous.setdefault(key,["",set(),set(),[0,0,0],set()])
             date=x["dt_empenho"]
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}",date) and (not r[0] or date<r[0]):r[0]=date
+            if nr and re.fullmatch(r"\d{4}-\d{2}-\d{2}",date) and (not r[0] or date<r[0]):r[0]=date
             r[3][op]+=v
+            # Classificação do histórico apenas para empenhos e descrições
+            # efetivamente identificadas; valores não são estimados.
+            r[4].update(history_topics(x.get("historico","")))
+            if not (c and name):continue
             if meaningful(x["nr_contrato"]) and meaningful(x["ano_contrato"]):
                 link=links.get((contract_key(org,x),c))
                 r[1].add((number(x["nr_contrato"]),number(x["ano_contrato"]),idx("links",link) if link else -1))
@@ -96,9 +137,13 @@ def collect(year,read,links=None):
         if not count or len(months)!=1 or len(receipts)!=1 or not months<=set(range(1,13)):raise ValueError("Remessa incompleta ou múltipla "+org)
         sources.append({"codigo":org,"nome":ORGS[org],"mes":next(iter(months)),"url":f"{BASE}/{year}/{org}.csv.zip"})
     ids={c:i for i,c in enumerate(sorted(names))}
-    rows=[[ids[key[0]],*key[1:],r[0],[list(x) for x in sorted(r[1])],[list(x) for x in sorted(r[2])],*r[3]] for key,r in records.items() if any(r[3])]
-    totalrows=[[*key,*v] for key,v in totals.items() if any(v)]
-    out={"ano":year,"coletado_em":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),"fontes":sources,"empresas":[[c,names[c].most_common(1)[0][0]] for c in ids],**dictionaries,"registros":rows,"totais":totalrows}
+    def row(key,r):
+        company=ids[key[0]] if key[0]!=-1 else -1
+        return [company,*key[1:9],r[0],[list(x) for x in sorted(r[1])],[list(x) for x in sorted(r[2])],*r[3],key[9],key[10],sorted(r[4])]
+    rows=[row(key,r) for key,r in records.items() if any(r[3])]
+    others=[row(key,r) for key,r in anonymous.items() if any(r[3])]
+    totalrows=[[*key[:5],*v,*key[5:]] for key,v in totals.items() if any(v)]
+    out={"versao":2,"ano":year,"coletado_em":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),"fontes":sources,"empresas":[[c,names[c].most_common(1)[0][0]] for c in ids],**dictionaries,"assuntos":[t for t,p in TOPICS],"registros":rows,"anonimos":others,"totais":totalrows}
     print(year,len(rows),"registros PJ",len(ids),"credores", "totais:",[sum(r[5+s] for r in totalrows)/100 for s in range(3)],"PJ:",[sum(r[12+s] for r in rows)/100 for s in range(3)],flush=True)
     return out
 def save(path,obj):
