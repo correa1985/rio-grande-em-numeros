@@ -73,3 +73,11 @@
 .sup-links{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
 .sup-drill{background:transparent;border:0;color:var(--green);font:inherit;font-weight:650;font-size:12px;padding:8px 0 2px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:540px){.sup-filters{grid-template-columns:1fr}.sup-row-head{gap:6px}.sup-row-head b{flex-basis:100%}.sup-entry{padding:11px}.sup-values strong{font-size:12px}}
+
+/* Ajuda dos filtros e indicadores da consulta de contratações. */
+.q-filter{display:grid;gap:6px;min-width:0;align-content:start}
+.q-filter>.with-help{min-height:34px;gap:7px}
+.q-field-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+#procurement .sup-meta.with-help .info-btn,#procurement .sup-entry h4 .info-btn,#procurement .q-field-head .info-btn{width:26px;height:26px;min-width:26px;min-height:26px;font-size:13px}
+#procurement .q-field-head small{overflow-wrap:anywhere}
+@media(max-width:540px){#procurement .sup-entry .sup-values{grid-template-columns:repeat(2,minmax(0,1fr))}#procurement .sup-meta.with-help .info-btn,#procurement .sup-entry h4 .info-btn,#procurement .q-field-head .info-btn{width:32px;height:32px;min-width:32px;min-height:32px}}
