@@ -3,10 +3,12 @@ import argparse
 import datetime as dt
 import json
 import math
+import os
 import re
 import sys
 import time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from detail import refresh_detail
@@ -117,13 +119,32 @@ def parse_rgf(rows, year, period):
 def new_data():
     return {"municipio":"Rio Grande","uf":"RS","ibge":ENTE,"atualizado_em":None,"rreo":{},"dca":{},"rgf":{},"avisos":[]}
 
+BRASIL=ZoneInfo("America/Sao_Paulo")
+
+def successful_run_today(data, now=None):
+    """ID da última coleta operacionalmente completa de hoje, se existir."""
+    now=now or dt.datetime.now(BRASIL)
+    status=data.get("coleta_status",{})
+    run_id=str(status.get("run_id",""))
+    if not status.get("completa") or not run_id.isdigit():return ""
+    try:
+        stamp=dt.datetime.fromisoformat(status["tentativa_em"])
+        return run_id if stamp.astimezone(BRASIL).date()==now.astimezone(BRASIL).date() else ""
+    except (KeyError,TypeError,ValueError):return ""
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--historico",action="store_true",help="Busca anos anteriores desde 2017")
-    ap.add_argument("--ano",type=int,default=dt.date.today().year)
+    ap.add_argument("--ano",type=int,default=dt.datetime.now(BRASIL).year)
+    ap.add_argument("--verificar-coleta-hoje",action="store_true",help="Imprime ID da coleta completa de hoje, sem consultar APIs")
     args=ap.parse_args()
     data=json.loads(OUT.read_text()) if OUT.exists() else new_data()
+    if args.verificar_coleta_hoje:
+        print(successful_run_today(data));return
+    started=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     errors=[]; success=0
+    # Independente do Tesouro e antes do ano novo: nunca bloqueia a busca de 2026.
+    suppliers=refresh_suppliers(args.ano)
     def collect(key,ident,fn):
         nonlocal success
         try:
@@ -137,24 +158,36 @@ def main():
             errors.append(msg);print(msg,file=sys.stderr,flush=True)
     years=range(args.ano-1,args.ano+1)
     # Reconsultar ano atual e anterior para capturar retificações.
-    for y in reversed(list(years)):
+    for y in years:
         for p in range(1,7):
             collect("rreo",f"{y}-{p}",lambda y=y,p=p:parse_rreo(fetch("rreo",an_exercicio=y,nr_periodo=p,co_tipo_demonstrativo="RREO",no_anexo="RREO-Anexo 14"),y,p))
-    for y in reversed(list(years)):
-        if y==args.ano and dt.date.today().month<2: continue
+    for y in years:
+        if y==args.ano and dt.datetime.now(BRASIL).month<2: continue
         collect("dca",str(y),lambda y=y:parse_dca(fetch("dca",an_exercicio=y),y))
-    for y in reversed(list(years)):
+    for y in years:
         for p in range(1,4):
             collect("rgf",f"{y}-{p}",lambda y=y,p=p:parse_rgf(fetch("rgf",an_exercicio=y,nr_periodo=p,in_periodicidade="Q",co_tipo_demonstrativo="RGF",co_esfera="M",co_poder="E"),y,p))
     if args.historico:
         for y in range(2017,args.ano-1):
             collect("rreo",f"{y}-6",lambda y=y:parse_rreo(fetch("rreo",an_exercicio=y,nr_periodo=6,co_tipo_demonstrativo="RREO",no_anexo="RREO-Anexo 14"),y,6))
             collect("dca",str(y),lambda y=y:parse_dca(fetch("dca",an_exercicio=y),y))
-    if not success:raise SystemExit("Nenhum relatório validado; preservando arquivo publicado.")
-    refresh_detail(data,args.ano)
-    refresh_suppliers(args.ano)
-    data["atualizado_em"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    if not success and not OUT.exists():raise SystemExit("Nenhum relatório validado e não há base anterior.")
+    details=refresh_detail(data,args.ano)
+    finished=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    # O horário do Tesouro não muda quando todos os seus relatórios falham.
+    if success:data["atualizado_em"]=finished
+    prior_ok=suppliers.get(str(args.ano-1),{}).get("status")=="ok"
+    current_ok=suppliers.get(str(args.ano),{}).get("status") in {"ok","sem_dados"}
+    detail_ok=all(v.get("status")=="ok" for v in details.values())
+    complete=bool(success and not errors and prior_ok and current_ok and detail_ok)
+    previous_complete=data.get("coleta_status",{}).get("ultima_completa_em")
+    data["coleta_status"]={"tentativa_em":started,"finalizada_em":finished,
+        "run_id":os.environ.get("GITHUB_RUN_ID",""),"completa":complete,
+        "ultima_completa_em":finished if complete else previous_complete,
+        "siconfi":{"relatorios_validados":success,"erros":len(errors)},
+        "empenhos":suppliers,"detalhamento":details}
     data["avisos"]=errors
+    print("Coleta completa:",str(complete),"— empenhos:",{y:v["status"] for y,v in suppliers.items()},flush=True)
     OUT.parent.mkdir(parents=True,exist_ok=True)
     temp=OUT.with_suffix(".tmp");temp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");temp.replace(OUT)
 

@@ -107,13 +107,13 @@ def refresh_detail(data,current_year,read=read_remote):
     if seed.exists():
         for year,record in json.loads(seed.read_text(encoding="utf-8")).items():
             details.setdefault(year,record)
-    # No início, o histórico já foi validado e incluído na base inicial.
-    # Faz no máximo uma coleta por execução, com prioridade ao ano recente.
-    eligible=[key for key in sorted(data["dca"],reverse=True)
-              if key not in details or int(key)>=current_year-1]
-    # Se houver vários anos em aberto, alterna para permitir recuperar lacunas.
-    if len(eligible)>1:
-        eligible=[eligible[dt.date.today().toordinal()%len(eligible)]]
+    # Reconsulta ambos os exercícios quando a DCA estiver disponível;
+    # uma eventual lacuna histórica não impede as atualizações recentes.
+    recent=[str(y) for y in (current_year-1,current_year) if str(y) in data["dca"]]
+    older=[key for key in sorted(data["dca"],reverse=True)
+           if int(key)<current_year-1 and key not in details]
+    eligible=recent+older[:1]
+    results={}
     for key in eligible:
         year=int(key)
         if key in details and year<current_year-1:continue
@@ -127,6 +127,9 @@ def refresh_detail(data,current_year,read=read_remote):
                     if sum(cents(str(x[s])) for x in f["grupos"])!=cents(str(f["total"][s])):
                         raise ValueError("Grupos não conciliam com total TCE-RS")
             details[key]=detail
+            results[key]={"status":"ok","coletado_em":detail["coletado_em"]}
             print("detalhamento",key,"OK",flush=True)
         except Exception as exc:
+            results[key]={"status":"erro","motivo":type(exc).__name__}
             print("detalhamento",key,"sem atualização; mantendo última versão:",type(exc).__name__,exc,flush=True)
+    return results

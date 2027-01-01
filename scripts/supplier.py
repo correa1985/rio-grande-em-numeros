@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request,urlopen
+from urllib.error import HTTPError
 from detail import ORGS,GROUPS,category,cents,orgs
 
 ROOT=Path(__file__).resolve().parents[1]/"site"
@@ -195,15 +196,14 @@ def make_index():
             c=d["empresas"][r[0]][0];values=history.setdefault(c,{}).setdefault(y,[0,0,0])
             for j in range(3):values[j]+=r[12+j]
     save(ROOT/"fornecedores-indice.json",{"anos":years,"historico":history})
-def refresh_suppliers(current_year):
-    # Mais recente alternado com anterior; mantém as versões publicadas em caso de erro.
-    y=current_year-(dt.date.today().toordinal()%2)
-    if not (ROOT/f"fornecedores-{current_year}.json").exists():y=current_year
+def refresh_supplier_year(y, links):
+    """Consulta um exercício sem afetar o resultado dos demais."""
     path=ROOT/f"fornecedores-{y}.json"
     try:
         files={o:download(f"{BASE}/{y}/{o}.csv.zip") for o in orgs(y)}
-        links=contract_map(lambda o:download(f"{CONTRACTS}/{o}.csv.zip"))
-        d=collect(y,lambda yr,o:files[o],links)
+        if links[0] is None:
+            links[0]=contract_map(lambda o:download(f"{CONTRACTS}/{o}.csv.zip"))
+        d=collect(y,lambda yr,o:files[o],links[0])
         if path.exists():
             old=json.loads(path.read_text(encoding="utf-8"))
             previous={f["codigo"]:f["mes"] for f in old["fontes"]}
@@ -221,7 +221,18 @@ def refresh_suppliers(current_year):
                         if link not in d["links"]:d["links"].append(link)
                         ref[2]=d["links"].index(link)
         save(path,d);make_index()
-    except Exception as exc:print("fornecedores",y,"sem atualização; mantendo última versão:",type(exc).__name__,str(exc),flush=True)
+        return {"status":"ok","coletado_em":d["coletado_em"]}
+    except Exception as exc:
+        print("fornecedores",y,"sem atualização; mantendo última versão:",type(exc).__name__,str(exc),flush=True)
+        # O exercício recém-iniciado pode ainda não ter arquivos públicos.
+        missing=isinstance(exc,HTTPError) and exc.code==404 and not path.exists()
+        return {"status":"sem_dados" if missing else "erro","motivo":type(exc).__name__}
+
+def refresh_suppliers(current_year):
+    """Sempre tenta o exercício anterior primeiro, mesmo sem base do atual."""
+    links=[None]
+    return {str(y):refresh_supplier_year(y,links) for y in (current_year-1,current_year)}
+
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--local",type=Path,required=True);ap.add_argument("--anos",type=int,nargs="+",default=list(range(2019,2027)));args=ap.parse_args()
     links=contract_map(lambda o:(args.local/f"contratos-{o}.zip").read_bytes())
