@@ -19,12 +19,12 @@ const data={tentativa_em:"2027-01-01T10:00:00Z",grupos:{
 },catalogo:{}};
 async function boot(source=data){
   const fields={qKind:element("todos")};const get=id=>fields[id]??=element();let listener,blob,downloads=[],fetches=0;
-  const context={document:{getElementById:get,querySelector(){return{addEventListener(type,f){listener=f;}}},createElement(type){const el=element();if(type==="a"){el.click=function(){downloads.push(this.download);};}return el;}},
+  const glossary={};const context={glossary,document:{getElementById:get,querySelector(){return{addEventListener(type,f){listener=f;}}},createElement(type){const el=element();if(type==="a"){el.click=function(){downloads.push(this.download);};}return el;}},
     fetch:async()=>{fetches++;return{ok:true,json:async()=>source};},Option:function(text,value){this.text=text;this.value=value;},
     Intl,Date,URL:class extends URL{static createObjectURL(b){blob=b;return "blob:csv";}static revokeObjectURL(){}},Blob,console};
   vm.runInNewContext(script,context);await listener();
   const select=(id,value)=>{get(id).value=value;get(id).onchange()};const search=(v)=>{get("qSearch").value=v;get("qSearch").oninput()};
-  return{get,select,search,getBlob:()=>blob,downloads,fetchCount:()=>fetches,activate:listener};
+  return{get,select,search,glossary,getBlob:()=>blob,downloads,fetchCount:()=>fetches,activate:listener};
 }
 test("Todos é padrão; mistura os registros e os detalhes por categoria",async()=>{
   assert.match(html,/<select id="qKind"><option value="todos" selected>Todos<\/option>/);
@@ -82,4 +82,19 @@ test("Paginação conjunta limita a 20 cartões e exporta todos os resultados",a
   assert.equal(g("qPages").children[1].textContent,"1 / 2");g("qPages").children[2].onclick();
   assert.equal((g("qList").innerHTML.match(/class="sup-entry"/g)||[]).length,5);
   g("qExport").onclick();assert.equal((await b.getBlob().text()).split("\n").length,26);
+});
+
+test("Os indicadores, campos e filtros possuem explicações específicas no glossário",async()=>{
+  const b=await boot(),g=b.get;
+  for(const topic of ["q_total","q_detalhes","q_valor_inicial","q_valor_atual","q_vigencia","q_modalidade","q_fase","q_abertura","q_fisica_estimada","q_financeira","q_termino_obra","q_situacao","q_objeto","q_coleta"]){
+    assert.match(g("qKpis").innerHTML+g("qList").innerHTML,new RegExp('data-topic="'+topic+'"'));
+    assert.equal(b.glossary[topic].length,2);
+  }
+  for(const topic of ["q_consulta","q_ano","q_orgao","q_situacao","q_busca","q_historico","q_fontes","q_catalogo"]){
+    assert.ok(html.includes('data-topic="'+topic+'"')||html.includes('data-help-static="'+topic+'"'));
+    assert.ok(b.glossary[topic]);
+  }
+  assert.match(g("qScope").textContent,/desde 2019/);
+  assert.match(g("qScope").textContent,/histórica.*pendente/);
+  assert.match(g("qSources").innerHTML,/histórico desde 2019 pendente/);
 });

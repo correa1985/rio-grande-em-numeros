@@ -134,4 +134,26 @@ class QueryonTests(unittest.TestCase):
         row["detalhe"]["execucao_fisica_metodo"]="indisponivel"
         self.assertFalse(q.needs_detail("obras",row,NOW))
 
+    def test_expanded_history_forces_full_despite_recent_snapshot(self):
+        oldrow=q.normalize("contratos","55600",source(12,y=2026))
+        oldrow["detalhe"]={"valor_atual":100,"coletado_em":NOW.isoformat()}
+        old={"rows":[oldrow],"ano_minimo":2026,"coletado_em":NOW.isoformat(),"full_at":NOW.isoformat()}
+        def fetch(endpoint,**params):
+            self.assertNotIn("data_ultima_remessa",params)
+            return [source(12,y=2026),source(2,y=2019),source(3,y=2018)]
+        g=q.collect_list("contratos","55600",old,NOW,fetch)
+        self.assertEqual(g["ano_minimo"],2019)
+        self.assertEqual(g["modo"],"completa")
+        self.assertEqual({r["ano"] for r in g["rows"]},{2019,2026})
+        self.assertEqual(next(r for r in g["rows"] if r["ano"]==2026)["detalhe"]["valor_atual"],100)
+
+    def test_history_queue_reserves_current_and_historical_budget(self):
+        rows=[q.normalize("contratos","55600",source(n,y=y)) for y in (2027,2026,2025,2024,2019) for n in range(1,5)]
+        selected=q.select_detail_rows("contratos",rows,6,2027)
+        self.assertEqual(len(selected),6)
+        self.assertEqual(sum(r["ano"]>=2026 for r in selected),4)
+        self.assertEqual(len({r["ano"] for r in selected if r["ano"]<2026}),2)
+        self.assertEqual(len({r["id"] for r in selected}),6)
+        self.assertEqual(q.select_detail_rows("contratos",rows,0,2027),[])
+
 if __name__=="__main__":unittest.main()
