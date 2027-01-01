@@ -77,6 +77,42 @@ def value(v):
     if not isinstance(v,(int,float)) or isinstance(v,bool) or not math.isfinite(v):return None
     return round(v,2)
 
+def physical_progress(x):
+    """Percentual físico oficial ou proxy ponderado por medições de quantidades.
+
+    Não usar PERC_EXEC dos prazos de lotes: indica avanço de prazo, não
+    execução física. Não copiar PC_FINANCEIRO_EXEC: inclui efeitos de preços.
+    O PC_EXECUTADO da fonte é zero inclusive em obras recebidas definitivamente;
+    zero isolado não comprova ausência de execução.
+    """
+    raw=value(x.get("PC_EXECUTADO"))
+    result={"execucao_fisica_fonte":raw,"execucao_fisica":None,
+            "execucao_fisica_estimada":None,"execucao_fisica_metodo":"indisponivel"}
+    if raw is not None and 0 < raw <= 100:
+        return {**result,"execucao_fisica":raw,"execucao_fisica_metodo":"oficial"}
+    # Medições realizadas por quantidade a preços iniciais (MDP). Não
+    # misturar reajustes, reequilíbrios, medições pendentes ou valores livres.
+    measurements=x.get("MEDICOES")
+    if not isinstance(measurements,list) or not measurements:return result
+    seen=set(); amounts=[]
+    for m in measurements:
+        if not isinstance(m,dict):return result
+        if m.get("TP_MEDICAO")!="MDP" or m.get("TP_SITUACAO")!="C":continue
+        mid=m.get("ID_MEDICAO")
+        amount=value(m.get("PRECO_MEDIDO"))
+        if not isinstance(mid,(int,str)) or str(mid) in seen or m.get("TP_PREENCHIMENTO")!="Q" or amount is None or amount<0:return result
+        seen.add(str(mid));amounts.append(amount)
+    initial,added,removed=(value(x.get(k)) for k in ("VL_INICIAL","VL_ACRESCIMO","VL_SUPRESSAO"))
+    if not amounts or initial is None or added is None or removed is None or initial<=0 or added<0 or removed>0:return result
+    base=round(initial+added+removed,2)
+    measured=round(math.fsum(amounts),2)
+    if base<=0 or measured<=0:return result
+    percent=100*measured/base
+    if percent>100.01:return result  # não mascarar inconsistências de escopo
+    return {**result,"execucao_fisica_estimada":round(min(percent,100),2),
+            "execucao_fisica_metodo":"estimativa_medicoes","valor_base_execucao_fisica":base,
+            "valor_medido_precos_iniciais":measured,"medicoes_realizadas_quantidade":len(amounts)}
+
 def date(v):
     return v[:10] if isinstance(v,str) and re.match(r"^\d{4}-\d{2}-\d{2}",v) else ""
 
@@ -117,7 +153,7 @@ def retry_ready(v,now):
 
 def needs_detail(kind,r,now):
     d=r.get("detalhe") or {}
-    return not d or bool(d.get("desatualizado")) or (kind=="obras" and age(d.get("coletado_em"),now)>=7)
+    return not d or bool(d.get("desatualizado")) or (kind=="obras" and ("execucao_fisica_metodo" not in d or age(d.get("coletado_em"),now)>=7))
 
 def collect_list(kind,org,old,now,fetch=api):
     endpoint,year_field,order,fields=CONFIG[kind]
@@ -173,7 +209,7 @@ def detail(kind,r,fetch=api):
         d={"modalidade":text(x.get("DS_TIPO_MODALIDADE"),100),"fase":text(x.get("DS_TIPO_FASE_ATUAL"),100),"resultado":text(x.get("DS_TP_RESULTADO_LICITACAO"),100),"abertura":date(x.get("DT_ABERTURA"))}
     else:
         if str(x.get("ID_OBRA"))!=r["numero"]:raise ValueError("Obra divergente")
-        d={"valor_atual":value(x.get("VL_ATUAL")),"valor_medido":value(x.get("VL_TOTAL_MEDIDO")),"execucao_fisica":value(x.get("PC_EXECUTADO")),"execucao_financeira":value(x.get("PC_FINANCEIRO_EXEC")),"link_contrato":link(x.get("LINK_CIDADAO_CONTRATO")),"link_licitacao":link(x.get("LINK_CIDADAO_LICITACAO")),"nome":text(x.get("NOME"),160),"termino":date(x.get("DT_FIM_VIGENCIA"))}
+        d={"valor_atual":value(x.get("VL_ATUAL")),"valor_medido":value(x.get("VL_TOTAL_MEDIDO")),**physical_progress(x),"execucao_financeira":value(x.get("PC_FINANCEIRO_EXEC")),"link_contrato":link(x.get("LINK_CIDADAO_CONTRATO")),"link_licitacao":link(x.get("LINK_CIDADAO_LICITACAO")),"nome":text(x.get("NOME"),160),"termino":date(x.get("DT_FIM_VIGENCIA"))}
     return {**d,"coletado_em":stamp()}
 
 def catalog(slug,now,fetch=http_json):
