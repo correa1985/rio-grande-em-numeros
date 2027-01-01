@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2027-01-01T13:41:48+00:00",
+  "atualizado_em": "2027-01-01T17:24:58+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -7700,9 +7700,9 @@
     }
   },
   "coleta_status": {
-    "tentativa_em": "2027-01-01T13:38:04+00:00",
-    "finalizada_em": "2027-01-01T13:41:48+00:00",
-    "run_id": "53146142169",
+    "tentativa_em": "2027-01-01T17:21:10+00:00",
+    "finalizada_em": "2027-01-01T17:24:58+00:00",
+    "run_id": "53172421915",
     "completa": false,
     "ultima_completa_em": null,
     "siconfi": {
@@ -7723,10 +7723,6 @@
     "queryon": {
       "status": "parcial",
       "listas": {
-        "contratos:55601": {
-          "status": "erro",
-          "registros": 7
-        },
         "contratos:88224": {
           "status": "erro",
           "registros": 2
@@ -7735,9 +7731,9 @@
           "status": "erro",
           "registros": 331
         },
-        "licitacoes:55601": {
+        "contratos:55601": {
           "status": "erro",
-          "registros": 21
+          "registros": 7
         },
         "licitacoes:88224": {
           "status": "erro",
@@ -7746,6 +7742,10 @@
         "licitacoes:55600": {
           "status": "erro",
           "registros": 769
+        },
+        "licitacoes:55601": {
+          "status": "erro",
+          "registros": 21
         },
         "obras:88224": {
           "status": "erro",
@@ -7768,8 +7768,8 @@
         "contratos_pendentes": 0
       },
       "catalogo": {
-        "balancete-de-despesa-consolidado-2026": "erro",
         "despesa-orcamentaria-por-empenhos-2026": "erro",
+        "balancete-de-despesa-consolidado-2026": "erro",
         "despesa-orcamentaria-por-empenhos-2027": "erro",
         "balancete-de-despesa-consolidado-2027": "erro"
       }
