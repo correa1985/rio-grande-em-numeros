@@ -96,4 +96,42 @@ class QueryonTests(unittest.TestCase):
             self.assertEqual(saved["grupos"]["contratos:55600"]["status"],"erro")
             self.assertEqual(saved["grupos"]["contratos:55600"]["rows"],old["grupos"]["contratos:55600"]["rows"])
 
+    def test_physical_official_precedence(self):
+        d=q.physical_progress({"PC_EXECUTADO":37.5,"PC_FINANCEIRO_EXEC":91.5})
+        self.assertEqual(d["execucao_fisica"],37.5)
+        self.assertEqual(d["execucao_fisica_metodo"],"oficial")
+        self.assertIsNone(d["execucao_fisica_estimada"])
+
+    def test_physical_zero_without_measurements_is_unknown(self):
+        d=q.physical_progress({"PC_EXECUTADO":0,"PC_FINANCEIRO_EXEC":100,"PRAZO_EXECUCAO_LOTES":[{"PERC_EXEC":225}]})
+        self.assertIsNone(d["execucao_fisica"])
+        self.assertIsNone(d["execucao_fisica_estimada"])
+        self.assertEqual(d["execucao_fisica_fonte"],0)
+        self.assertEqual(d["execucao_fisica_metodo"],"indisponivel")
+
+    def test_physical_initial_prices_and_quantity_measurements(self):
+        m=lambda i,v,**kwargs:{"ID_MEDICAO":i,"TP_MEDICAO":"MDP","TP_SITUACAO":"C","TP_PREENCHIMENTO":"Q","PRECO_MEDIDO":v,**kwargs}
+        d=q.physical_progress({"PC_EXECUTADO":0,"PC_FINANCEIRO_EXEC":65,"VL_INICIAL":1000,"VL_ACRESCIMO":200,"VL_SUPRESSAO":-100,
+            "VL_REAJUSTE":500,"VL_REEQUILIBRIO":100,"MEDICOES":[m(1,220),m(2,330),{**m(3,300),"TP_MEDICAO":"REAJ"},{**m(4,550),"TP_SITUACAO":"P"}]})
+        self.assertIsNone(d["execucao_fisica"])
+        self.assertEqual(d["execucao_fisica_estimada"],50)
+        self.assertEqual(d["valor_base_execucao_fisica"],1100)
+        self.assertEqual(d["valor_medido_precos_iniciais"],550)
+        self.assertEqual(d["medicoes_realizadas_quantidade"],2)
+        self.assertEqual(d["execucao_fisica_metodo"],"estimativa_medicoes")
+
+    def test_physical_rejects_inconsistent_or_nonquantity_measurements(self):
+        m={"ID_MEDICAO":1,"TP_MEDICAO":"MDP","TP_SITUACAO":"C","TP_PREENCHIMENTO":"Q","PRECO_MEDIDO":50}
+        x={"PC_EXECUTADO":0,"VL_INICIAL":100,"VL_ACRESCIMO":0,"VL_SUPRESSAO":0}
+        for measurements in ([m,m],[{**m,"PRECO_MEDIDO":110}],[{**m,"TP_PREENCHIMENTO":"V"}],[{**m,"PRECO_MEDIDO":None}]):
+            self.assertIsNone(q.physical_progress({**x,"MEDICOES":measurements})["execucao_fisica_estimada"])
+        self.assertIsNone(q.physical_progress({**x,"VL_INICIAL":0,"MEDICOES":[m]})["execucao_fisica_estimada"])
+        self.assertEqual(q.physical_progress({**x,"MEDICOES":[{**m,"PRECO_MEDIDO":100.004}]})["execucao_fisica_estimada"],100)
+
+    def test_physical_legacy_rows_need_refresh(self):
+        row={"detalhe":{"coletado_em":NOW.isoformat(),"execucao_fisica":0}}
+        self.assertTrue(q.needs_detail("obras",row,NOW))
+        row["detalhe"]["execucao_fisica_metodo"]="indisponivel"
+        self.assertFalse(q.needs_detail("obras",row,NOW))
+
 if __name__=="__main__":unittest.main()
