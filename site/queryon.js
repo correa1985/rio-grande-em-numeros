@@ -1,0 +1,86 @@
+/* Consulta independente de contratos, licitações e obras (Queryon TCE-RS). */
+(() => {
+  const $q=id=>document.getElementById(id);
+  const names={"55600":"Prefeitura","55601":"Câmara Municipal","88224":"PREVIRG"};
+  const labels={contratos:"Contratos",licitacoes:"Licitações",obras:"Obras públicas"};
+  const tipo={C:"Contrato",V:"Convênio",ARP:"Ata de registro de preços",N:"Nota de empenho",F:"Termo de fomento",T:"Termo de colaboração",PCE:"Pregão eletrônico"};
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const money=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+  const date=s=>s?new Date(s.length===10?s+"T12:00:00-03:00":s).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",...(s.length===10?{dateStyle:"short"}:{dateStyle:"short",timeStyle:"short"})}):"Não informado";
+  const fmt=v=>Number.isFinite(v)?money.format(v):"Não informado";
+  const pct=v=>Number.isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%":"Não informado";
+  const safeLink=(v,label)=>{try{const u=new URL(v);if(u.protocol==="https:"&&u.hostname==="portal.tce.rs.gov.br"&&u.pathname==="/aplicprod/f")return '<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';}catch(_){}return "";};
+  let data,loading=false,page=0,filtered=[];
+  const PAGE=20, facets=[["qYear","ano"],["qOrg","orgao"],["qSituation","situacao"]];
+  function detail(r){return r.detalhe||{};}
+  function rowList(){return Object.entries(data.grupos||{}).filter(([k])=>k.startsWith($q("qKind").value+":")).flatMap(([,g])=>g.rows||[]);}
+  function matches(r,ignore=""){
+    const search=norm($q("qSearch").value).trim(),d=detail(r);
+    if(search&&!norm([r.numero,r.ano,r.objeto,r.tipo,r.situacao,r.contrato,r.licitacao,r.empresa,r.cnpj,d.empresa,d.cnpj,d.modalidade,d.nome].join(" ")).includes(search)){
+      const digits=search.replace(/\D/g,"");if(!/^\d[\d./ -]+$/.test(search)||!digits||!String(d.cnpj||r.cnpj||"").includes(digits))return false;
+    }
+    return facets.every(([id,key])=>id===ignore||!$q(id).value||String(r[key]??"sem-ano")===$q(id).value);
+  }
+  function updateFacets(rows){
+    for(const [id,key] of facets){
+      const el=$q(id),previous=el.value;
+      const opts=[...new Set(rows.filter(r=>matches(r,id)).map(r=>String(r[key]??"sem-ano")).filter(v=>v!==""))];
+      opts.sort((a,b)=>key==="ano"?b.localeCompare(a):a.localeCompare(b,"pt-BR"));
+      el.replaceChildren(new Option(id==="qSituation"?"Todas":"Todos",""),...opts.map(v=>new Option(key==="orgao"?(names[v]||v):v==="sem-ano"?"Ano não informado":v,v)));
+      if(opts.includes(previous))el.value=previous;
+    }
+  }
+  function stat(label,val,desc=""){return '<div class="kpi"><div class="label">'+esc(label)+'</div><strong>'+esc(val)+'</strong><small>'+esc(desc)+'</small></div>';}
+  function field(label,val){return '<div><small>'+esc(label)+'</small><strong>'+esc(val)+'</strong></div>';}
+  function row(r){
+    const k=$q("qKind").value,d=detail(r), title=k==="obras"?(d.nome||"Obra "+r.numero):((tipo[r.tipo]||d.modalidade||r.tipo||labels[k])+" "+r.numero+"/"+r.ano);
+    let fields=[],meta=[];
+    if(k==="contratos"){fields=[field("Valor inicial",fmt(d.valor_inicial)),field("Valor atualizado",fmt(d.valor_atual)),field("Fim da vigência",date(d.termino))];if(d.licitacao)meta.push("Licitação: "+d.licitacao);}
+    if(k==="licitacoes"){fields=[field("Modalidade",d.modalidade||r.tipo||"Não informado"),field("Fase",d.fase||r.fase||"Não informado"),field("Abertura",date(d.abertura))];if(d.resultado)meta.push("Resultado: "+d.resultado);}
+    if(k==="obras"){fields=[field("Valor inicial",fmt(r.valor_inicial)),field("Valor atualizado",fmt(d.valor_atual)),field("Valor medido",fmt(d.valor_medido)),field("Execução física",pct(d.execucao_fisica)),field("Execução financeira",pct(d.execucao_financeira)),field("Término (informado)",date(r.termino))];if(r.contrato)meta.push(r.contrato);if(r.licitacao)meta.push(r.licitacao);}
+    const company=d.empresa||r.empresa,cnpj=d.cnpj||r.cnpj;if(company)meta.push(company+(cnpj?" · CNPJ "+cnpj:""));
+    const details=d.coletado_em?((d.desatualizado?"Detalhe anterior à última alteração: ":"Detalhe coletado em ")+date(d.coletado_em)):"Detalhe individual ainda não coletado ou indisponível";
+    return '<div class="sup-entry"><div class="sup-row-head"><b>'+esc(title)+'</b><strong>'+esc(r.situacao||"Situação não informada")+'</strong></div><div class="sup-meta">'+esc((names[r.orgao]||r.orgao)+(r.atualizado_fonte?" · Atualização na fonte: "+r.atualizado_fonte:""))+'</div><h4>'+esc(r.objeto||"Objeto não informado")+'</h4>'+(meta.length?'<div class="sup-meta">'+esc(meta.join(" · "))+'</div>':'')+'<div class="sup-values">'+fields.join("")+'</div><div class="sup-meta">'+esc(details)+'</div><div class="sup-links">'+[safeLink(r.link,"Registro oficial"),safeLink(d.link_contrato,"Contrato oficial"),safeLink(d.link_licitacao,"Licitação oficial")].filter(Boolean).join(" · ")+'</div></div>';
+  }
+  function render(){
+    if(!data)return;
+    const k=$q("qKind").value,rows=rowList();updateFacets(rows);
+    filtered=rows.filter(r=>matches(r)).sort((a,b)=>(b.ano||0)-(a.ano||0)||Number(b.numero)-Number(a.numero)||a.id.localeCompare(b.id));
+    const valid=filtered.filter(r=>r.detalhe&&!r.detalhe.desatualizado).length;
+    const groups=Object.entries(data.grupos||{}).filter(([key])=>key.startsWith(k+":"));
+    const errors=groups.filter(([,g])=>g.status!=="ok");
+    $q("qScope").textContent=(k==="obras"?"Todas as obras disponibilizadas pela fonte, incluindo exercícios anteriores.":"Registros de 2026 em diante, inclusive retificações de exercícios anteriores.")+" Os filtros se ajustam aos registros disponíveis.";
+    $q("qStatus").textContent=(errors.length?"Coleta parcial: "+errors.map(([key])=>names[key.split(":")[1]]).join(", ")+". Bases anteriores preservadas. ":"")+"Última tentativa: "+date(data.tentativa_em)+".";
+    $q("qKpis").innerHTML=stat(labels[k],filtered.length.toLocaleString("pt-BR"),"Registros após filtros")+stat("Com detalhe atualizado",valid.toLocaleString("pt-BR"),"Coleta progressiva");
+    $q("qHeading").textContent=labels[k];$q("qCount").textContent=filtered.length.toLocaleString("pt-BR")+" registros encontrados";
+    const pages=Math.max(1,Math.ceil(filtered.length/PAGE));page=Math.min(page,pages-1);
+    $q("qList").innerHTML=filtered.slice(page*PAGE,(page+1)*PAGE).map(row).join("")||'<p>Nenhum registro encontrado para os filtros selecionados.</p>';
+    $q("qPages").replaceChildren();
+    if(pages>1){
+      const prev=document.createElement("button"),next=document.createElement("button"),counter=document.createElement("span");
+      prev.className=next.className="btn";prev.textContent="Anterior";next.textContent="Próxima";counter.textContent=(page+1)+" / "+pages;
+      prev.disabled=page===0;next.disabled=page>=pages-1;prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};$q("qPages").append(prev,counter,next);
+    }
+    $q("qExport").disabled=!filtered.length;
+    $q("qSources").innerHTML=groups.map(([key,g])=>'<div class="sup-entry"><b>'+esc(names[key.split(":")[1]])+'</b><div class="sup-meta">'+esc((g.status==="ok"?"Coleta válida":"Falha na última tentativa")+" · "+(g.rows||[]).length+" registros · última lista válida: "+date(g.coletado_em)+(g.modo?" · consulta "+g.modo:""))+'</div></div>').join("");
+    $q("qCatalog").innerHTML=Object.entries(data.catalogo||{}).sort().map(([slug,c])=>'<div class="sup-entry"><a target="_blank" rel="noopener noreferrer" href="https://dados.tce.rs.gov.br/dataset/'+esc(encodeURIComponent(slug))+'">'+esc(slug.replaceAll("-"," "))+'</a><div class="sup-meta">'+esc(c.status==="ok"?"Metadados alterados em: "+(c.metadados_alterados_em||"Não informado"):c.status==="sem_catalogo"?"Conjunto ainda não localizado no catálogo":"Consulta indisponível; metadados anteriores preservados")+'</div></div>').join("");
+  }
+  function clear(){for(const [id] of facets)$q(id).value="";$q("qSearch").value="";page=0;render();}
+  $q("qClear").onclick=clear;$q("qKind").onchange=clear;
+  for(const [id] of facets)$q(id).onchange=()=>{page=0;render();};
+  $q("qSearch").oninput=()=>{page=0;render();};
+  $q("qExport").onclick=()=>{
+    const columns=["orgao","ano","numero","tipo","situacao","objeto","empresa","cnpj","valor_inicial","valor_atual","valor_medido","execucao_fisica","execucao_financeira","detalhe_coletado_em","detalhe_desatualizado","link"];
+    const cell=v=>'"'+String(v??"").replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
+    const rows=filtered.map(r=>{const d=detail(r);return {...r,...d,orgao:names[r.orgao],detalhe_coletado_em:d.coletado_em,detalhe_desatualizado:d.desatualizado??false};});
+    const csv=[columns.join(";"),...rows.map(r=>columns.map(c=>cell(r[c])).join(";"))].join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));a.download="rio-grande-"+$q("qKind").value+".csv";a.click();URL.revokeObjectURL(a.href);
+  };
+  document.querySelector('button[data-tab="procurement"]').addEventListener("click",async()=>{
+    if(data||loading)return;loading=true;$q("qStatus").textContent="Carregando base Queryon…";
+    try{const r=await fetch("data/queryon.json",{cache:"no-store"});if(!r.ok)throw Error();data=await r.json();render();}
+    catch(_){$q("qStatus").textContent="Base Queryon ainda indisponível. Tente novamente após a próxima coleta.";data=null;}
+    finally{loading=false;}
+  });
+})();
