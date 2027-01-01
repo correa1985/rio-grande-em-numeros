@@ -51,6 +51,39 @@ class QueryonTests(unittest.TestCase):
         self.assertEqual(d["status"],"ok");self.assertEqual(d["formatos"],["ZIP"])
         self.assertEqual(q.catalog(s,NOW,lambda u:{"success":False,"error":{"__type":"Not Found Error"}})["status"],"sem_catalogo")
 
+    def test_detail_can_recover_when_list_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"queryon.json"
+            old={"grupos":{"contratos:55600":{"rows":[q.normalize("contratos","55600",source(476)),q.normalize("contratos","55600",source(474))],"coletado_em":NOW.isoformat(),"full_at":NOW.isoformat()}}}
+            p.write_text(json.dumps(old))
+            def fetch(endpoint,**kw):
+                if endpoint=="licitacon.contrato":
+                    return {**source(int(kw["nr_contrato"])),"VALOR_ATUAL":476670.0,"DT_FINAL_VIGENCIA":"2027-02-15"}
+                raise TimeoutError
+            def missing(u):raise TimeoutError
+            summary=q.refresh_queryon(2027,p,fetch=fetch,catalog_fetch=missing,limits={"contratos":2})
+            rows=json.loads(p.read_text())["grupos"]["contratos:55600"]["rows"]
+            self.assertEqual(summary["status"],"parcial")
+            self.assertEqual(summary["detalhes"]["contratos_disponiveis"],2)
+            self.assertEqual(summary["detalhes"]["contratos_pendentes"],0)
+            self.assertTrue(all(r["detalhe"]["valor_atual"]==476670.0 for r in rows))
+
+    def test_detail_probe_stops_on_transport_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"queryon.json";p.write_text(json.dumps({"grupos":{"contratos:55600":{"rows":[q.normalize("contratos","55600",source(n)) for n in range(1,4)]}}}))
+            probes=[]
+            def fetch(endpoint,**params):
+                if endpoint=="licitacon.contrato":probes.append(params["nr_contrato"])
+                raise TimeoutError
+            summary=q.refresh_queryon(2027,p,fetch=fetch,catalog_fetch=lambda u:None,limits={"contratos":3})
+            self.assertEqual(probes,["3"])
+            self.assertEqual(summary["detalhes"]["contratos_pendentes"],3)
+            self.assertEqual(summary["detalhes"]["consultados"],1)
+
+    def test_detail_retry_after_two_hours(self):
+        self.assertFalse(q.retry_ready(NOW.isoformat(),NOW+dt.timedelta(hours=1)))
+        self.assertTrue(q.retry_ready(NOW.isoformat(),NOW+dt.timedelta(hours=3)))
+
     def test_failure_preserves_previous_valid_group(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/"queryon.json"
