@@ -1,7 +1,11 @@
 name: Atualizar dados e publicar
 on:
   schedule:
+    # Brasília (UTC-3): 06h17 e tentativas de contingência às 09h47, 12h17, 18h17.
     - cron: '17 9 * * *'
+    - cron: '47 12 * * *'
+    - cron: '17 15 * * *'
+    - cron: '17 21 * * *'
   workflow_dispatch:
     inputs:
       historico:
@@ -15,6 +19,7 @@ on:
       - 'scripts/**'
       - '.github/workflows/atualizar.yml'
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -25,19 +30,45 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      executar: ${{ steps.verificar.outputs.executar }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verificar se a coleta de hoje já foi publicada
+        id: verificar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          executar=true
+          if [ "$EVENTO" = schedule ] && [ "$CRON" != "17 9 * * *" ]; then
+            id=$(python scripts/update.py --verificar-coleta-hoje || true)
+            if [[ "$id" =~ ^[0-9]+$ ]]; then
+              resultado=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.conclusion' 2>/dev/null || true)
+              if [ "$resultado" = success ]; then
+                executar=false
+                echo "Coleta de hoje concluída e publicada na execução $id; contingência dispensada."
+              fi
+            fi
+          fi
+          echo "executar=$executar" >> "$GITHUB_OUTPUT"
       - name: Coletar e validar relatórios
+        if: steps.verificar.outputs.executar == 'true'
         run: |
           if [ "${{ inputs.historico }}" = "true" ]; then
             python scripts/update.py --historico
           else
             python scripts/update.py
           fi
+      - name: Testar consistência dos dados e da contingência
+        if: steps.verificar.outputs.executar == 'true'
+        run: python -m unittest discover -s tests
       - name: Preservar última base válida
+        if: steps.verificar.outputs.executar == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -48,11 +79,14 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5
+        if: steps.verificar.outputs.executar == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.verificar.outputs.executar == 'true'
         with:
           path: site
   deploy:
     needs: build
+    if: needs.build.outputs.executar == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
