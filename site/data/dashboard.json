@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2027-01-01T11:11:52+00:00",
+  "atualizado_em": "2027-01-01T11:29:11+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -7700,9 +7700,9 @@
     }
   },
   "coleta_status": {
-    "tentativa_em": "2027-01-01T11:08:29+00:00",
-    "finalizada_em": "2027-01-01T11:11:52+00:00",
-    "run_id": "53129875125",
+    "tentativa_em": "2027-01-01T11:25:00+00:00",
+    "finalizada_em": "2027-01-01T11:29:11+00:00",
+    "run_id": "53131662455",
     "completa": false,
     "ultima_completa_em": null,
     "siconfi": {
@@ -7735,10 +7735,6 @@
           "status": "erro",
           "registros": 2
         },
-        "licitacoes:55601": {
-          "status": "erro",
-          "registros": 21
-        },
         "licitacoes:55600": {
           "status": "erro",
           "registros": 769
@@ -7747,9 +7743,9 @@
           "status": "erro",
           "registros": 2
         },
-        "obras:55600": {
+        "licitacoes:55601": {
           "status": "erro",
-          "registros": 27
+          "registros": 21
         },
         "obras:88224": {
           "status": "erro",
@@ -7758,18 +7754,24 @@
         "obras:55601": {
           "status": "erro",
           "registros": 0
+        },
+        "obras:55600": {
+          "status": "erro",
+          "registros": 27
         }
       },
       "detalhes": {
-        "consultados": 0,
-        "falhas": 0,
-        "disponiveis": 90
+        "consultados": 2,
+        "falhas": 2,
+        "disponiveis": 382,
+        "contratos_disponiveis": 340,
+        "contratos_pendentes": 0
       },
       "catalogo": {
-        "balancete-de-despesa-consolidado-2026": "erro",
         "despesa-orcamentaria-por-empenhos-2026": "erro",
-        "despesa-orcamentaria-por-empenhos-2027": "erro",
-        "balancete-de-despesa-consolidado-2027": "erro"
+        "balancete-de-despesa-consolidado-2026": "erro",
+        "balancete-de-despesa-consolidado-2027": "erro",
+        "despesa-orcamentaria-por-empenhos-2027": "erro"
       }
     }
   }
