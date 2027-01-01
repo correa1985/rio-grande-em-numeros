@@ -14,7 +14,7 @@ python -m http.server 8000 --directory site
 Abra http://localhost:8000. Para complementar o histórico, execute `python scripts/update.py --historico`.
 
 ## Publicar
-Em Settings → Pages, selecione **GitHub Actions** como origem. Em Actions, execute o workflow “Atualizar dados e publicar” (opcional: marcar histórico). A coleta está agendada diariamente às 06h17 (Brasília, 09h17 UTC). Os relatórios faltantes ou inconsistentes não substituem a última versão validada. Observe os avisos e logs da última coleta.
+Em Settings → Pages, selecione **GitHub Actions** como origem. Em Actions, execute o workflow “Atualizar dados e publicar” (opcional: marcar histórico). A coleta principal ocorre às 06h17 (Brasília, 09h17 UTC), com contingências às 09h47, 12h17 e 18h17. As contingências são dispensadas somente após uma coleta completa do mesmo dia com execução e publicação bem-sucedidas. Empenhos do exercício anterior e do atual são consultados independentemente, sempre começando pelo anterior (2026 durante 2027). A falta de dados de 2027 não interrompe a atualização de 2026. Os relatórios faltantes ou inconsistentes não substituem a última versão validada. O painel distingue a última tentativa da última coleta completa; uma consulta válida pode retornar os mesmos valores.
 
 ## Privacidade
 O repositório e o site são públicos. Não inclua credenciais, e-mails pessoais, chaves ou dados pessoais desnecessários.
