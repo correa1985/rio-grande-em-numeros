@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2027-01-01T00:31:16+00:00",
+  "atualizado_em": "2027-01-01T10:34:56+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -7698,5 +7698,27 @@
         }
       }
     }
+  },
+  "coleta_status": {
+    "tentativa_em": "2027-01-01T10:33:34+00:00",
+    "finalizada_em": "2027-01-01T10:34:56+00:00",
+    "run_id": "53126061851",
+    "completa": false,
+    "ultima_completa_em": null,
+    "siconfi": {
+      "relatorios_validados": 7,
+      "erros": 0
+    },
+    "empenhos": {
+      "2026": {
+        "status": "erro",
+        "motivo": "URLError"
+      },
+      "2027": {
+        "status": "erro",
+        "motivo": "URLError"
+      }
+    },
+    "detalhamento": {}
   }
 }
