@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2027-01-01T11:29:11+00:00",
+  "atualizado_em": "2027-01-01T13:41:48+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -7700,9 +7700,9 @@
     }
   },
   "coleta_status": {
-    "tentativa_em": "2027-01-01T11:25:00+00:00",
-    "finalizada_em": "2027-01-01T11:29:11+00:00",
-    "run_id": "53131662455",
+    "tentativa_em": "2027-01-01T13:38:04+00:00",
+    "finalizada_em": "2027-01-01T13:41:48+00:00",
+    "run_id": "53146142169",
     "completa": false,
     "ultima_completa_em": null,
     "siconfi": {
@@ -7723,10 +7723,6 @@
     "queryon": {
       "status": "parcial",
       "listas": {
-        "contratos:55600": {
-          "status": "erro",
-          "registros": 331
-        },
         "contratos:55601": {
           "status": "erro",
           "registros": 7
@@ -7735,43 +7731,47 @@
           "status": "erro",
           "registros": 2
         },
-        "licitacoes:55600": {
+        "contratos:55600": {
           "status": "erro",
-          "registros": 769
-        },
-        "licitacoes:88224": {
-          "status": "erro",
-          "registros": 2
+          "registros": 331
         },
         "licitacoes:55601": {
           "status": "erro",
           "registros": 21
         },
-        "obras:88224": {
+        "licitacoes:88224": {
           "status": "erro",
-          "registros": 0
+          "registros": 2
         },
-        "obras:55601": {
+        "licitacoes:55600": {
+          "status": "erro",
+          "registros": 769
+        },
+        "obras:88224": {
           "status": "erro",
           "registros": 0
         },
         "obras:55600": {
           "status": "erro",
           "registros": 27
+        },
+        "obras:55601": {
+          "status": "erro",
+          "registros": 0
         }
       },
       "detalhes": {
-        "consultados": 2,
-        "falhas": 2,
-        "disponiveis": 382,
+        "consultados": 1,
+        "falhas": 1,
+        "disponiveis": 385,
         "contratos_disponiveis": 340,
         "contratos_pendentes": 0
       },
       "catalogo": {
-        "despesa-orcamentaria-por-empenhos-2026": "erro",
         "balancete-de-despesa-consolidado-2026": "erro",
-        "balancete-de-despesa-consolidado-2027": "erro",
-        "despesa-orcamentaria-por-empenhos-2027": "erro"
+        "despesa-orcamentaria-por-empenhos-2026": "erro",
+        "despesa-orcamentaria-por-empenhos-2027": "erro",
+        "balancete-de-despesa-consolidado-2027": "erro"
       }
     }
   }
