@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2027-01-01T17:24:58+00:00",
+  "atualizado_em": "2027-01-01T20:34:13+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -7700,9 +7700,9 @@
     }
   },
   "coleta_status": {
-    "tentativa_em": "2027-01-01T17:21:10+00:00",
-    "finalizada_em": "2027-01-01T17:24:58+00:00",
-    "run_id": "53172421915",
+    "tentativa_em": "2027-01-01T20:30:27+00:00",
+    "finalizada_em": "2027-01-01T20:34:13+00:00",
+    "run_id": "53195361318",
     "completa": false,
     "ultima_completa_em": null,
     "siconfi": {
@@ -7727,17 +7727,13 @@
           "status": "erro",
           "registros": 2
         },
-        "contratos:55600": {
-          "status": "erro",
-          "registros": 331
-        },
         "contratos:55601": {
           "status": "erro",
           "registros": 7
         },
-        "licitacoes:88224": {
+        "contratos:55600": {
           "status": "erro",
-          "registros": 2
+          "registros": 331
         },
         "licitacoes:55600": {
           "status": "erro",
@@ -7747,17 +7743,21 @@
           "status": "erro",
           "registros": 21
         },
+        "licitacoes:88224": {
+          "status": "erro",
+          "registros": 2
+        },
         "obras:88224": {
+          "status": "erro",
+          "registros": 0
+        },
+        "obras:55601": {
           "status": "erro",
           "registros": 0
         },
         "obras:55600": {
           "status": "erro",
           "registros": 27
-        },
-        "obras:55601": {
-          "status": "erro",
-          "registros": 0
         }
       },
       "detalhes": {
@@ -7768,8 +7768,8 @@
         "contratos_pendentes": 0
       },
       "catalogo": {
-        "despesa-orcamentaria-por-empenhos-2026": "erro",
         "balancete-de-despesa-consolidado-2026": "erro",
+        "despesa-orcamentaria-por-empenhos-2026": "erro",
         "despesa-orcamentaria-por-empenhos-2027": "erro",
         "balancete-de-despesa-consolidado-2027": "erro"
       }
