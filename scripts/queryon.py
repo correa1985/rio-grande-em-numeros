@@ -11,6 +11,7 @@ import math
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import deque
 from pathlib import Path
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
@@ -23,7 +24,7 @@ BASE = "https://portal.tce.rs.gov.br/api/qonws/q/"
 CKAN = "https://dados.tce.rs.gov.br/api/3/action/package_show?"
 OUT = Path(__file__).resolve().parents[1] / "site/data/queryon.json"
 BRA = ZoneInfo("America/Sao_Paulo")
-MIN_YEAR = 2026
+MIN_YEAR = 2019
 ORG_CODES = ("55600", "55601", "88224")
 PAGE = 500
 CONFIG = {
@@ -157,7 +158,7 @@ def needs_detail(kind,r,now):
 
 def collect_list(kind,org,old,now,fetch=api):
     endpoint,year_field,order,fields=CONFIG[kind]
-    full=kind=="obras" or not old.get("full_at") or age(old["full_at"],now)>=7
+    full=kind=="obras" or not old.get("full_at") or age(old["full_at"],now)>=7 or bool(year_field and old.get("ano_minimo")!=MIN_YEAR)
     params={"cd_orgao":org,"fields":fields,"order":order,"limit":PAGE}
     if kind!="obras":
         params.update(tp_situacao="ALL",origem="ALL")
@@ -183,12 +184,12 @@ def collect_list(kind,org,old,now,fetch=api):
             records[r["id"]]=r
         seen.update(page_ids)
         if len(rows)<PAGE:break
-        # Lista ordenada por exercício desc. Não buscar histórico anterior a 2026.
+        # Lista ordenada por exercício desc. Não buscar histórico anterior ao recorte configurado.
         if year_field and full and rows and all(year(x[year_field])<MIN_YEAR for x in rows):break
     else:raise ValueError("Limite de paginação atingido")
     # Uma lista completa vazia inesperada não pode apagar uma base existente.
     if full and previous and not records:raise ValueError("Lista completa vazia inesperada")
-    return {"status":"ok","coletado_em":now.isoformat(),"full_at":now.isoformat() if full else old["full_at"],"modo":"completa" if full else "incremental","rows":list(records.values())}
+    return {"status":"ok","coletado_em":now.isoformat(),"full_at":now.isoformat() if full else old["full_at"],"modo":"completa" if full else "incremental",**({"ano_minimo":MIN_YEAR} if year_field else {}),"rows":list(records.values())}
 
 def detail(kind,r,fetch=api):
     p={"cd_orgao":r["orgao"]}
@@ -225,6 +226,31 @@ def catalog(slug,now,fetch=http_json):
     if r.get("name")!=slug:raise ValueError("Conjunto incorreto")
     return {"status":"ok","consultado_em":now.isoformat(),"metadados_alterados_em":r.get("metadata_modified"),"formatos":sorted({str(x.get("format","")) for x in r.get("resources",[])})}
 
+def select_detail_rows(kind,candidates,limit,current_year):
+    """Completar o histórico sem deixar a coleta de 2026/2027 para trás."""
+    def take(rows,n,by_year=False):
+        queues={}
+        for r in rows:
+            key=(r["orgao"],r.get("ano") if by_year else None)
+            queues.setdefault(key,deque()).append(r)
+        picked=[]
+        while len(picked)<n and any(queues.values()):
+            for queue in queues.values():
+                if queue and len(picked)<n:picked.append(queue.popleft())
+        return picked
+    if limit<=0:return []
+    if kind=="obras":return take(candidates,limit)
+    recent=[r for r in candidates if (r.get("ano") or 0)>=current_year-1]
+    historic=[r for r in candidates if (r.get("ano") or 0)<current_year-1]
+    # Reserve parte do orçamento para anos anteriores; alterna órgãos e anos.
+    reserve=min(len(historic),limit//3)
+    selected=take(recent,limit-reserve)
+    selected+=take(historic,limit-len(selected),by_year=True)
+    if len(selected)<limit:
+        seen={r["id"] for r in selected}
+        selected+=take([r for r in recent if r["id"] not in seen],limit-len(selected))
+    return selected
+
 def refresh_queryon(current_year, path=None, fetch=api, catalog_fetch=http_json, limits=None):
     path=path or OUT; limits=DETAIL_LIMIT if limits is None else limits
     now=dt.datetime.now(BRA)
@@ -251,11 +277,7 @@ def refresh_queryon(current_year, path=None, fetch=api, catalog_fetch=http_json,
         candidates=[r for r in rows if needs_detail(k,r,now) and retry_ready(r.get("tentativa_detalhe"),now)]
         # Mais recentes primeiro, por número (não ordem lexicográfica do ID).
         candidates.sort(key=lambda r:(r.get("tentativa_detalhe",""),-(r.get("ano") or 0),-int(r["numero"]) if str(r["numero"]).isdigit() else 0,r["id"]))
-        queues={o:[r for r in candidates if r["orgao"]==o] for o in ORG_CODES}
-        selected=[]
-        while len(selected)<limits.get(k,0) and any(queues.values()):
-            for o in ORG_CODES:
-                if queues[o] and len(selected)<limits.get(k,0): selected.append(queues[o].pop(0))
+        selected=select_detail_rows(k,candidates,limits.get(k,0),current_year)
         pending.extend((k,r) for r in selected)
     # Quando todas as listas de um tipo falharam, testar primeiro um detalhe
     # já conhecido. Se for falha de transporte, evitar dezenas de timeouts.
