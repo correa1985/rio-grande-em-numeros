@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 from supplier import corporate_id
 from detail import ORGS
@@ -35,7 +35,7 @@ CONFIG = {
               "ID_OBRA,CD_ORGAO,DS_LICITACAO,DS_CONTRATO,DS_OBJETO,DS_TIPO_OBRA,DS_TP_SITUACAO_OBRA,NM_CONTRATADO,NR_DOC_CONTRATADO_FORMATADO,NR_DOC_CONTRATADO,DT_INICIO_EXECUCAO,DT_TERMINO_EXECUCAO,VL_INICIAL")
 }
 # Limites por execução: não esgotar o serviço público nem atrasar a coleta SIAPC.
-DETAIL_LIMIT = {"contratos": 70, "licitacoes": 60, "obras": 30}
+DETAIL_LIMIT = {"contratos": 140, "licitacoes": 60, "obras": 30}
 SENSITIVE = re.compile(r"\b(pacientes?|diagn[oó]stico|tratamento (?:m[eé]dico|fora)|viol[eê]ncia dom[eé]stica|menor de idade|benef[ií]cio assistencial|sigilos[oa]|segredo de justi[cç]a)\b", re.I)
 PERSON_ID = re.compile(r"(?<!\d)\d{3}[. ]?\d{3}[. ]?\d{3}[- ]?\d{2}(?!\d)")
 EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
@@ -109,6 +109,15 @@ def normalize(kind,org,x):
 def age(v,now):
     try:return (now-dt.datetime.fromisoformat(v).astimezone(now.tzinfo)).days
     except (ValueError,TypeError):return 999
+
+def retry_ready(v,now):
+    # Permitir nova tentativa na contingência seguinte, não somente amanhã.
+    try:return (now-dt.datetime.fromisoformat(v).astimezone(now.tzinfo)).total_seconds()>=7200
+    except (ValueError,TypeError):return True
+
+def needs_detail(kind,r,now):
+    d=r.get("detalhe") or {}
+    return not d or bool(d.get("desatualizado")) or (kind=="obras" and age(d.get("coletado_em"),now)>=7)
 
 def collect_list(kind,org,old,now,fetch=api):
     endpoint,year_field,order,fields=CONFIG[kind]
@@ -197,26 +206,43 @@ def refresh_queryon(current_year, path=None, fetch=api, catalog_fetch=http_json,
             except Exception as e:
                 data["grupos"][key]={**old_groups.get(key,{"rows":[]}),"status":"erro","motivo":type(e).__name__}
                 print("Queryon",key,"erro",type(e).__name__,flush=True)
-    # Registros novos/alterados primeiro; rodada seguinte processa os demais.
-    # Evitar que um detalhe indisponível bloqueie permanentemente a fila.
+    # As listas e os detalhes utilizam endpoints distintos: uma falha na
+    # primeira não deve impedir a complementação de registros já conhecidos.
     pending=[]
     for k in CONFIG:
-        rows=[r for o in ORG_CODES if data["grupos"][f"{k}:{o}"]["status"]=="ok" for r in data["grupos"][f"{k}:{o}"]["rows"]]
-        candidates=[r for r in rows if (not r.get("detalhe") or r["detalhe"].get("desatualizado") or (k=="obras" and age(r["detalhe"].get("coletado_em"),now)>=7)) and age(r.get("tentativa_detalhe"),now)>=1]
-        candidates.sort(key=lambda r:(r.get("tentativa_detalhe",""),-(r.get("ano") or 0),r["id"]))
+        groups=[data["grupos"][f"{k}:{o}"] for o in ORG_CODES]
+        rows=[r for g in groups for r in g["rows"]]
+        candidates=[r for r in rows if needs_detail(k,r,now) and retry_ready(r.get("tentativa_detalhe"),now)]
+        # Mais recentes primeiro, por número (não ordem lexicográfica do ID).
+        candidates.sort(key=lambda r:(r.get("tentativa_detalhe",""),-(r.get("ano") or 0),-int(r["numero"]) if str(r["numero"]).isdigit() else 0,r["id"]))
         queues={o:[r for r in candidates if r["orgao"]==o] for o in ORG_CODES}
         selected=[]
         while len(selected)<limits.get(k,0) and any(queues.values()):
             for o in ORG_CODES:
                 if queues[o] and len(selected)<limits.get(k,0): selected.append(queues[o].pop(0))
         pending.extend((k,r) for r in selected)
-    # Até três consultas em paralelo; detalhes não afetam a disponibilidade da lista.
-    failures=0
+    # Quando todas as listas de um tipo falharam, testar primeiro um detalhe
+    # já conhecido. Se for falha de transporte, evitar dezenas de timeouts.
+    failures=0; attempts=0; queue=[]
+    for k in CONFIG:
+        selected=[r for kind,r in pending if kind==k]
+        if selected and not any(data["grupos"][f"{k}:{o}"]["status"]=="ok" for o in ORG_CODES):
+            r=selected.pop(0); attempts+=1
+            try:
+                r["detalhe"]=detail(k,r,fetch);r.pop("tentativa_detalhe",None)
+            except Exception as e:
+                r["tentativa_detalhe"]=now.isoformat();failures+=1
+                if isinstance(e,TimeoutError) or (isinstance(e,URLError) and not isinstance(e,HTTPError)):
+                    print("Queryon detalhes",k,"fonte indisponível; próxima contingência",flush=True)
+                    selected=[]
+        queue.extend((k,r) for r in selected)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures={pool.submit(detail,k,r,fetch):(k,r) for k,r in pending}
+        futures={pool.submit(detail,k,r,fetch):(k,r) for k,r in queue}
+        attempts+=len(futures)
         for f in as_completed(futures):
             k,r=futures[f]
-            try:r["detalhe"]=f.result()
+            try:
+                r["detalhe"]=f.result();r.pop("tentativa_detalhe",None)
             except Exception: r["tentativa_detalhe"]=now.isoformat();failures+=1
     # Metadados não são o horário de atualização do conteúdo dos CSVs.
     slugs=[f"{s}-{y}" for y in (current_year-1,current_year) for s in ("despesa-orcamentaria-por-empenhos","balancete-de-despesa-consolidado")]
@@ -228,7 +254,14 @@ def refresh_queryon(current_year, path=None, fetch=api, catalog_fetch=http_json,
             except Exception as e:data["catalogo"][s]={**old.get("catalogo",{}).get(s,{}),"status":"erro","motivo":type(e).__name__}
     all_ok=all(g["status"]=="ok" for g in data["grupos"].values())
     catalog_ok=all(v["status"]=="ok" or (s.endswith(f"-{current_year}") and v["status"]=="sem_catalogo") for s,v in data["catalogo"].items())
-    summary={"status":"ok" if all_ok and catalog_ok else "parcial","listas":{k:{"status":g["status"],"registros":len(g["rows"])} for k,g in data["grupos"].items()},"detalhes":{"consultados":len(pending),"falhas":failures,"disponiveis":sum(bool(r.get("detalhe")) and not r["detalhe"].get("desatualizado") for g in data["grupos"].values() for r in g["rows"])},"catalogo":{k:v["status"] for k,v in data["catalogo"].items()}}
+    contracts=[r for o in ORG_CODES for r in data["grupos"][f"contratos:{o}"]["rows"]]
+    contracts_pending=sum(needs_detail("contratos",r,now) for r in contracts)
+    summary={"status":"ok" if all_ok and catalog_ok and not contracts_pending else "parcial",
+        "listas":{k:{"status":g["status"],"registros":len(g["rows"])} for k,g in data["grupos"].items()},
+        "detalhes":{"consultados":attempts,"falhas":failures,
+            "disponiveis":sum(bool(r.get("detalhe")) and not r["detalhe"].get("desatualizado") for g in data["grupos"].values() for r in g["rows"]),
+            "contratos_disponiveis":len(contracts)-contracts_pending,"contratos_pendentes":contracts_pending},
+        "catalogo":{k:v["status"] for k,v in data["catalogo"].items()}}
     data["resumo"]=summary
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8");tmp.replace(path)
