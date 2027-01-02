@@ -2,7 +2,7 @@
   "municipio": "Rio Grande",
   "uf": "RS",
   "ibge": 4315602,
-  "atualizado_em": "2027-01-02T02:03:55+00:00",
+  "atualizado_em": "2027-01-02T16:19:33+00:00",
   "rreo": {
     "2026-5": {
       "ano": 2026,
@@ -7700,9 +7700,9 @@
     }
   },
   "coleta_status": {
-    "tentativa_em": "2027-01-02T01:59:43+00:00",
-    "finalizada_em": "2027-01-02T02:03:55+00:00",
-    "run_id": "53232818806",
+    "tentativa_em": "2027-01-02T16:15:24+00:00",
+    "finalizada_em": "2027-01-02T16:19:33+00:00",
+    "run_id": "53323120807",
     "completa": false,
     "ultima_completa_em": null,
     "siconfi": {
@@ -7723,10 +7723,6 @@
     "queryon": {
       "status": "parcial",
       "listas": {
-        "contratos:88224": {
-          "status": "erro",
-          "registros": 22
-        },
         "contratos:55601": {
           "status": "erro",
           "registros": 51
@@ -7734,6 +7730,14 @@
         "contratos:55600": {
           "status": "erro",
           "registros": 1944
+        },
+        "contratos:88224": {
+          "status": "erro",
+          "registros": 22
+        },
+        "licitacoes:55601": {
+          "status": "erro",
+          "registros": 156
         },
         "licitacoes:88224": {
           "status": "erro",
@@ -7743,21 +7747,17 @@
           "status": "erro",
           "registros": 4584
         },
-        "licitacoes:55601": {
+        "obras:55601": {
           "status": "erro",
-          "registros": 156
-        },
-        "obras:55600": {
-          "status": "erro",
-          "registros": 27
+          "registros": 0
         },
         "obras:88224": {
           "status": "erro",
           "registros": 0
         },
-        "obras:55601": {
+        "obras:55600": {
           "status": "erro",
-          "registros": 0
+          "registros": 27
         }
       },
       "detalhes": {
